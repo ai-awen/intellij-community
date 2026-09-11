@@ -559,6 +559,7 @@ jvm_library(
         "//platform/platform-util-io-native:ide-util-io-native-tests_test_lib",
         "//platform/non-modal-welcome-screen:non-modal-welcome-screen_test_lib",
         "//platform/platform-impl/concurrency:ide-concurrency-tests_test_lib",
+        "//platform/ai-chat-sessions:ide-aiChatSessions-tests_test_lib",
         "//platform/non-modal-welcome-screen:ide-nonModalWelcomeScreen-tests_test_lib",
     ],
     deps = [
@@ -959,6 +960,7 @@ jvm_library(
         "//platform/external-process-auth-helper:externalProcessAuthHelper-tests",
         "//platform/external-process-auth-helper:externalProcessAuthHelper-tests_test_lib",
         "//platform/platform-impl/concurrency:ide-concurrency-tests",
+        "//platform/ai-chat-sessions:ide-aiChatSessions-tests",
         "//platform/non-modal-welcome-screen:ide-nonModalWelcomeScreen-tests",
         "//platform/build-scripts/usages:buildScripts-usages-tests",
         "//platform/build-scripts/usages:buildScripts-usages-tests_test_lib",

@@ -5,6 +5,7 @@ import kotlinx.collections.immutable.PersistentList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.plus
 import org.jetbrains.intellij.build.BuildPaths.Companion.COMMUNITY_ROOT
+import org.jetbrains.intellij.build.dependencies.BuildDependenciesDownloader
 import org.jetbrains.intellij.build.impl.createBuildContext
 import org.jetbrains.intellij.build.impl.qodana.QodanaProductProperties
 import org.jetbrains.intellij.build.io.copyDir
@@ -14,7 +15,10 @@ import org.jetbrains.intellij.build.productLayout.CommunityModuleSets
 import org.jetbrains.intellij.build.productLayout.CommunityProductFragments
 import org.jetbrains.intellij.build.productLayout.ProductModulesContentSpec
 import org.jetbrains.intellij.build.productLayout.productModules
+import java.nio.file.Files
 import java.nio.file.Path
+import kotlin.io.path.isDirectory
+import kotlin.io.path.listDirectoryEntries
 
 val MAVEN_ARTIFACTS_ADDITIONAL_MODULES: PersistentList<String> = persistentListOf(
   "intellij.tools.jps.build.standalone",
@@ -120,7 +124,7 @@ open class IdeaCommunityProperties(private val communityHomeDir: Path) : JetBrai
 
     @Suppress("SpellCheckingInspection")
     qodanaProductProperties = QodanaProductProperties("QDJVMC", "Qodana Community for JVM")
-    additionalVmOptions = persistentListOf("-Dllm.show.ai.promotion.window.on.start=false")
+    additionalVmOptions = persistentListOf("-Dllm.show.ai.promotion.window.on.start=false") + COMMUNITY_CHINESE_LOCALE_VM_OPTIONS
   }
 
   override val baseFileName: String
@@ -128,6 +132,27 @@ open class IdeaCommunityProperties(private val communityHomeDir: Path) : JetBrai
 
   override fun getProductContentDescriptor(): ProductModulesContentSpec = productModules {
     include(intellijCommunityBaseFragment(platformPrefix))
+  }
+
+  override fun getAdditionalPluginPaths(context: BuildContext): List<Path> {
+    if (context.options.isTestBuild) {
+      return emptyList()
+    }
+    val pluginDir = resolveLocalChineseLanguagePack(
+      communityHome = context.paths.communityHomeDir,
+      extraPath = System.getProperty(CHINESE_LANGUAGE_PACK_PATH_PROPERTY),
+      extractZip = { archive ->
+        BuildDependenciesDownloader.extractFileToCacheLocation(context.paths.communityHomeDirRoot, archive)
+      },
+    )
+    if (pluginDir == null) {
+      context.messages.warning(
+        "The Chinese language pack is missing. Copy plugins/localization-zh from an official IDEA install to " +
+        "config/localization-zh, or set -D$CHINESE_LANGUAGE_PACK_PATH_PROPERTY to that directory or zip.",
+      )
+      return emptyList()
+    }
+    return listOf(pluginDir)
   }
 
   override fun copyAdditionalFiles(targetDir: Path, context: BuildContext) {
@@ -159,6 +184,52 @@ open class IdeaCommunityProperties(private val communityHomeDir: Path) : JetBrai
   override fun getBaseArtifactName(appInfo: ApplicationInfoProperties, buildNumber: String): String = "ideaIC-$buildNumber"
 
   override fun getOutputDirectoryName(appInfo: ApplicationInfoProperties): String = "idea-ce"
+}
+
+const val CHINESE_LANGUAGE_PACK_PATH_PROPERTY: String = "intellij.build.chinese.language.pack"
+
+val COMMUNITY_CHINESE_LOCALE_VM_OPTIONS: List<String> = listOf(
+  "-Didea.default.locale=zh-CN",
+  "-Didea.plugins.honor.until.build=false",
+)
+
+fun resolveLocalChineseLanguagePack(
+  communityHome: Path,
+  extraPath: String? = null,
+  extractZip: (Path) -> Path,
+): Path? {
+  for (source in chineseLanguagePackSources(communityHome, extraPath)) {
+    when {
+      Files.isDirectory(source) -> findLanguagePackPluginDir(source)?.let { return it }
+      Files.isRegularFile(source) && source.fileName.toString().endsWith(".zip", ignoreCase = true) -> {
+        findLanguagePackPluginDir(extractZip(source))?.let { return it }
+      }
+    }
+  }
+  return null
+}
+
+fun chineseLanguagePackSources(communityHome: Path, extraPath: String? = null): List<Path> {
+  val sources = ArrayList<Path>(3)
+  extraPath?.takeIf { it.isNotBlank() }?.let { sources.add(Path.of(it)) }
+  sources.add(communityHome.resolve("config/localization-zh"))
+  sources.add(communityHome.resolve("config/localization-zh.zip"))
+  return sources
+}
+
+fun findLanguagePackPluginDir(extracted: Path): Path? {
+  if (isPluginDir(extracted)) {
+    return extracted
+  }
+  if (!extracted.isDirectory()) {
+    return null
+  }
+  return extracted.listDirectoryEntries().singleOrNull { it.isDirectory() && isPluginDir(it) }
+}
+
+private fun isPluginDir(dir: Path): Boolean {
+  val libDir = dir.resolve("lib")
+  return libDir.isDirectory() && libDir.listDirectoryEntries("*.jar").isNotEmpty()
 }
 
 @Suppress("unused")
@@ -217,6 +288,7 @@ fun intellijCommunityBaseFragment(platformPrefix: String? = null): ProductModule
   module("intellij.libraries.xmlbeans")
   module("intellij.platform.ide.newUiOnboarding")
   module("intellij.platform.ide.newUsersOnboarding")
+  module("intellij.platform.ide.aiChatSessions")
   module("intellij.ide.startup.importSettings")
   // the sqlite JDBC driver `importSettings` needs; private, so plugins bundle their own copy of it
   privateModule("intellij.libraries.sqlite")

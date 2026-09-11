@@ -848,6 +848,7 @@
         <reference ref="main.toolbar.Filename"/>
       </group>
       <group id="MainToolbarRight" searchable="false">
+        <reference ref="main.toolbar.Notifications"/>
         <reference ref="SearchEverywhere"/>
         <reference ref="SettingsEntryPoint"/>
       </group>

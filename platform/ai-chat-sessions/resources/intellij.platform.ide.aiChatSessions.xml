@@ -1,0 +1,37 @@
+<idea-plugin visibility="internal" package="com.intellij.platform.ide.aiChatSessions">
+  <dependencies>
+    <module name="intellij.libraries.gson"/>
+    <module name="intellij.platform.analysis"/>
+    <module name="intellij.platform.core"/>
+    <module name="intellij.platform.core.impl"/>
+    <module name="intellij.platform.core.ui"/>
+    <module name="intellij.platform.credentialStore"/>
+    <module name="intellij.platform.editor.ui"/>
+    <module name="intellij.platform.ide"/>
+    <module name="intellij.platform.ide.core"/>
+    <module name="intellij.platform.ide.impl"/>
+    <module name="intellij.platform.projectModel"/>
+    <module name="intellij.platform.util.ui"/>
+  </dependencies>
+
+  <resource-bundle>messages.AiChatSessionsBundle</resource-bundle>
+
+  <extensions defaultExtensionNs="com.intellij">
+    <toolWindow id="AI Chat" anchor="right" icon="AllIcons.Toolwindows.ToolWindowAskAI"
+                factoryClass="com.intellij.platform.ide.aiChatSessions.AiChatSessionsToolWindowFactory"/>
+    <fileEditorProvider implementation="com.intellij.platform.ide.aiChatSessions.AiChatSessionEditorProvider"/>
+    <fileEditorProvider implementation="com.intellij.platform.ide.aiChatSessions.AiAgentSettingsEditorProvider"/>
+    <postStartupActivity implementation="com.intellij.platform.ide.aiChatSessions.HideToolWindowBarsActivity" order="last"/>
+  </extensions>
+
+  <actions resource-bundle="messages.AiChatSessionsBundle">
+    <action id="main.toolbar.aiChatSessions" class="com.intellij.platform.ide.aiChatSessions.AiChatSessionsToolbarWidgetAction"
+            icon="AllIcons.Toolwindows.ToolWindowAskAI">
+      <add-to-group group-id="MainToolbarLeft" anchor="last"/>
+    </action>
+    <action id="AiAgentSettings" class="com.intellij.platform.ide.aiChatSessions.AiAgentSettingsAction"
+            icon="AllIcons.General.Settings">
+      <add-to-group group-id="SettingsEntryPointGroup" anchor="first"/>
+    </action>
+  </actions>
+</idea-plugin>

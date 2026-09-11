@@ -115,10 +115,6 @@
     </group>
     <!--endregion-->
 
-    <reference ref="NewUiRunWidget">
-      <add-to-group group-id="MainToolbarRight" anchor="first"/>
-    </reference>
-
     <group id="RunToolbarMainActionGroup">
       <reference ref="RedesignedRunConfigurationSelector"/>
       <group id="compositeResumeGroup" searchable="false" popup="false"/>
@@ -130,10 +126,6 @@
 
     <reference ref="AllRunConfigurationsToggle"/>
     <reference ref="RunConfigurationsActionGroup"/>
-
-    <reference ref="ExecutionTargetsToolbarGroup">
-      <add-to-group group-id="MainToolbarRight" anchor="before" relative-to-action="NewUiRunWidget"/>
-    </reference>
 
     <reference ref="ToolbarRunGroup">
       <add-to-group group-id="MainToolBar" relative-to-action="Forward" anchor="after"/>

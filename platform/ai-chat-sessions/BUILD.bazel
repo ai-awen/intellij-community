@@ -1,0 +1,143 @@
+load("@community//build:tests-options.bzl", "jps_test")
+load("@rules_jvm//:jvm.bzl", "jvm_library")
+
+jps_test(
+    name = "ide-aiChatSessions-tests_test",
+    timeout = "moderate",
+    tags = ["community-aggregator"],
+    runtime_deps = [":ide-aiChatSessions-tests_test_lib"],
+)
+
+### skip generation section `test intellij.platform.ide.aiChatSessions.tests`
+
+### auto-generated section `build intellij.platform.ide.aiChatSessions` start
+jvm_library(
+    name = "ai-chat-sessions",
+    srcs = glob(
+        [
+            "src/**/*.kt",
+            "src/**/*.java",
+            "src/**/*.form",
+        ],
+        allow_empty = True,
+    ),
+    module_name = "intellij.platform.ide.aiChatSessions",
+    resource_strip_prefix = "resources",
+    resources = glob(
+        ["resources/**/*"],
+    ),
+    visibility = ["//visibility:public"],
+    deps = [
+        # do not sort,
+        "//libraries/gson",
+        "//platform/analysis-api:analysis",
+        "//platform/core-api:core",
+        "//platform/core-impl",
+        "//platform/core-ui",
+        "//platform/credential-store",
+        "//platform/editor-ui-api:editor-ui",
+        "//platform/platform-api:ide",
+        "//platform/ide-core",
+        "//platform/platform-impl:ide-impl",
+        "//platform/projectModel-api:projectModel",
+        "//platform/util:util-ui",
+        "@lib//:kotlin-stdlib",
+    ],
+)
+
+jvm_library(
+    name = "ai-chat-sessions_test_lib",
+    testonly = True,
+    srcs = glob(
+        [],
+        allow_empty = True,
+    ),
+    module_name = "intellij.platform.ide.aiChatSessions",
+    visibility = ["//visibility:public"],
+    runtime_deps = [
+        # do not sort,
+        ":ai-chat-sessions",
+        "//libraries/gson:gson_test_lib",
+        "//platform/analysis-api:analysis_test_lib",
+        "//platform/core-api:core_test_lib",
+        "//platform/core-impl:core-impl_test_lib",
+        "//platform/core-ui:core-ui_test_lib",
+        "//platform/credential-store:credential-store_test_lib",
+        "//platform/editor-ui-api:editor-ui_test_lib",
+        "//platform/platform-api:ide_test_lib",
+        "//platform/ide-core:ide-core_test_lib",
+        "//platform/platform-impl:ide-impl_test_lib",
+        "//platform/projectModel-api:projectModel_test_lib",
+        "//platform/util:util-ui_test_lib",
+    ],
+)
+### auto-generated section `build intellij.platform.ide.aiChatSessions` end
+
+### auto-generated section `iml intellij.platform.ide.aiChatSessions` start
+exports_files(
+    [
+        "intellij.platform.ide.aiChatSessions.iml",
+        "resources/intellij.platform.ide.aiChatSessions.xml",
+    ],
+    visibility = ["//visibility:public"],
+)
+### auto-generated section `iml intellij.platform.ide.aiChatSessions` end
+
+### auto-generated section `build intellij.platform.ide.aiChatSessions.tests` start
+jvm_library(
+    name = "ide-aiChatSessions-tests",
+    srcs = glob(
+        [],
+        allow_empty = True,
+    ),
+    module_name = "intellij.platform.ide.aiChatSessions.tests",
+    visibility = ["//visibility:public"],
+)
+
+jvm_library(
+    name = "ide-aiChatSessions-tests_test_lib",
+    testonly = True,
+    srcs = glob(
+        [
+            "testSrc/**/*.kt",
+            "testSrc/**/*.java",
+            "testSrc/**/*.form",
+        ],
+        allow_empty = True,
+    ),
+    associates = ["//platform/ai-chat-sessions"],
+    visibility = ["//visibility:public"],
+    runtime_deps = [
+        # do not sort,
+        ":ide-aiChatSessions-tests",
+        "//platform/ai-chat-sessions:ai-chat-sessions_test_lib",
+        "//platform/platform-impl:ide-impl_test_lib",
+    ],
+    deps = [
+        # do not sort,
+        "//libraries/gson",
+        "//libraries/gson:gson_test_lib",
+        "@lib//:kotlin-stdlib",
+        "//libraries/junit5",
+        "//libraries/junit5:junit5_test_lib",
+        "//platform/core-api:core",
+        "//platform/core-api:core_test_lib",
+        "//platform/credential-store",
+        "//platform/credential-store:credential-store_test_lib",
+        "//platform/platform-impl:ide-impl",
+        "//platform/projectModel-api:projectModel",
+        "//platform/projectModel-api:projectModel_test_lib",
+        "//platform/testFramework/junit5",
+        "//platform/testFramework/junit5:junit5_test_lib",
+    ],
+)
+### auto-generated section `build intellij.platform.ide.aiChatSessions.tests` end
+
+### auto-generated section `iml intellij.platform.ide.aiChatSessions.tests` start
+exports_files(
+    [
+        "intellij.platform.ide.aiChatSessions.tests.iml",
+    ],
+    visibility = ["//visibility:public"],
+)
+### auto-generated section `iml intellij.platform.ide.aiChatSessions.tests` end

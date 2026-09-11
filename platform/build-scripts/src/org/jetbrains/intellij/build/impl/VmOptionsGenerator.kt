@@ -35,6 +35,7 @@ private val COMMON_VM_OPTIONS: List<String> = listOf(
   "-Djava.util.zip.use.nio.for.zip.file.access=true", // IJPL-149160
   "-Dkotlinx.coroutines.debug=off",
   "-Dskiko.rendering.useScreenMenuBar=false",
+  "-Dintellij.startup.wizard=false", // the first run keeps the region step only, so it imports no settings of another product
 )
 
 /** duplicates `RepositoryHelper.CUSTOM_BUILT_IN_PLUGIN_REPOSITORY_PROPERTY` */

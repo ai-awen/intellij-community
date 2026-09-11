@@ -80,10 +80,14 @@ internal data class LocalizationState(
     "ha", "hi", "hu", "ig", "in", "it", "ja", "kk", "kn", "ko", "ml", "mr", "my", "nb",
     "ne", "nl", "nn", "no", "or", "pa", "pl", "pt", "ro", "ru", "rw", "sd", "si", "so",
     "sv", "ta", "te", "th", "tr", "uk", "ur", "uz", "vi", "yo", "zh", "zh-CN", "zu", "other"])
-  var selectedLocale: String = DEFAULT_LOCALE,
+  var selectedLocale: String = defaultLocaleFromProduct(),
   @get:ReportValue(possibleValues = ["am", "ar", "as", "az", "bn", "cs", "da", "de", "el", "en", "es", "fa", "fr", "gu",
     "ha", "hi", "hu", "ig", "in", "it", "ja", "kk", "kn", "ko", "ml", "mr", "my", "nb",
     "ne", "nl", "nn", "no", "or", "pa", "pl", "pt", "ro", "ru", "rw", "sd", "si", "so",
     "sv", "ta", "te", "th", "tr", "uk", "ur", "uz", "vi", "yo", "zh", "zh-CN", "zu", "other"])
-  var lastSelectedLocale: String = DEFAULT_LOCALE,
+  var lastSelectedLocale: String = defaultLocaleFromProduct(),
 )
+
+private fun defaultLocaleFromProduct(): String {
+  return System.getProperty("idea.default.locale")?.takeIf { it.isNotEmpty() } ?: DEFAULT_LOCALE
+}

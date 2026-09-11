@@ -11,9 +11,12 @@ import kotlinx.coroutines.runBlocking
 import kotlin.io.path.inputStream
 import org.jetbrains.intellij.build.BuildPaths.Companion.COMMUNITY_ROOT
 import org.jetbrains.intellij.build.impl.createBuildContext
+import org.assertj.core.api.Assertions.assertThat
+import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.TestInfo
+import java.nio.file.Files
 import java.util.zip.ZipInputStream
 
 class IdeaCommunityBuildTest {
@@ -76,6 +79,38 @@ class IdeaCommunityBuildTest {
       }
 
     }
+  }
+
+  @Test
+  fun communityProductBindsChineseLanguagePack() {
+    assertThat(COMMUNITY_CHINESE_LOCALE_VM_OPTIONS).containsExactly(
+      "-Didea.default.locale=zh-CN",
+      "-Didea.plugins.honor.until.build=false",
+    )
+  }
+
+  @Test
+  fun languagePackPluginDirFindsNestedPluginLayout() {
+    val root = Files.createTempDirectory("languagePackPluginDir")
+    val pluginDir = root.resolve("zh")
+    Files.createDirectories(pluginDir.resolve("lib"))
+    Files.writeString(pluginDir.resolve("lib/zh.jar"), "placeholder")
+    assertEquals(pluginDir, findLanguagePackPluginDir(root))
+  }
+
+  @Test
+  fun resolveLocalChineseLanguagePackReadsConfigDirectory() {
+    val communityHome = Files.createTempDirectory("communityHome")
+    val pluginDir = communityHome.resolve("config/localization-zh")
+    Files.createDirectories(pluginDir.resolve("lib"))
+    Files.writeString(pluginDir.resolve("lib/zh.jar"), "placeholder")
+    assertEquals(pluginDir, resolveLocalChineseLanguagePack(communityHome) { error("zip extract is not used") })
+  }
+
+  @Test
+  fun resolveLocalChineseLanguagePackReturnsNullWhenMissing() {
+    val communityHome = Files.createTempDirectory("communityHomeWithoutPack")
+    assertThat(resolveLocalChineseLanguagePack(communityHome) { error("zip extract is not used") }).isNull()
   }
 
   @Test

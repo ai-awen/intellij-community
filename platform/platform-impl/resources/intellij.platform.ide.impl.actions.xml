@@ -563,6 +563,8 @@
     <action id="CustomizeUI" class="com.intellij.ide.actions.CustomizeUIAction"/>
     <action id="RestartIde" class="com.intellij.ide.actions.RestartIdeAction"/>
     <action id="main.toolbar.Project" class="com.intellij.openapi.wm.impl.headertoolbar.ProjectToolbarWidgetAction"/>
+    <action id="main.toolbar.Notifications" class="com.intellij.notification.impl.widget.NotificationsToolbarAction"
+            icon="AllIcons.Toolwindows.Notifications"/>
     <!--suppress PluginXmlCapitalization -->
     <action id="main.toolbar.Filename" class="com.intellij.openapi.wm.impl.headertoolbar.FilenameToolbarWidgetAction"/>
     <action id="$SearchWeb" class="com.intellij.ide.actions.SearchWebAction"/>

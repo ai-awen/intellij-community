@@ -232,7 +232,7 @@ private class LanguageAndRegionDialog(
 
 internal fun getLanguageAndRegionDialogIfNeeded(): (suspend () -> Boolean)? {
   val locale = Locale.getDefault()
-  val matchingLocale = languageMapping.keys.find { language -> languageMapping[language]?.any { locale.toLanguageTag().contains(it) } == true } ?: Locale.ENGLISH
+  val matchingLocale = languageMapping.keys.find { language -> languageMapping[language]?.any { locale.toLanguageTag().contains(it) } == true } ?: Locale.CHINA
   var matchingRegion = Region.NOT_SET
   if (OS.CURRENT == OS.Windows) {
     try {
@@ -249,10 +249,7 @@ internal fun getLanguageAndRegionDialogIfNeeded(): (suspend () -> Boolean)? {
                      ?: getLocaleFromGeneralPrefMacOs("")
                      ?: Region.NOT_SET
   }
-  if (matchingRegion == Region.NOT_SET && matchingLocale == Locale.ENGLISH) {
-    return null
-  }
-
+  // The region step always runs, so a user with any OS locale can pick the region.
   return suspend {
     withContext(RawSwingDispatcher) {
       LanguageAndRegionDialog(matchingLocale, matchingRegion, locale).showAndGet()
