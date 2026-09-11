@@ -14,6 +14,8 @@ internal class AiAgentSettingsTest {
     settings.baseUrl = ""
     settings.protocol = AiAgentProtocol.OPENAI_COMPATIBLE
     settings.models = emptyList()
+    settings.defaultPermission = AiChatPermission.DEFAULT
+    settings.defaultModelId = ""
   }
 
   @Test

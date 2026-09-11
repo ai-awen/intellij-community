@@ -1,5 +1,6 @@
 load("@community//build:tests-options.bzl", "jps_test")
 load("@rules_jvm//:jvm.bzl", "jvm_library")
+load("//build:compiler-options.bzl", "create_kotlinc_options")
 
 jps_test(
     name = "ide-aiChatSessions-tests_test",
@@ -11,6 +12,11 @@ jps_test(
 ### skip generation section `test intellij.platform.ide.aiChatSessions.tests`
 
 ### auto-generated section `build intellij.platform.ide.aiChatSessions` start
+create_kotlinc_options(
+    name = "custom_ai-chat-sessions",
+    opt_in = ["org.jetbrains.jewel.foundation.ExperimentalJewelApi"],
+)
+
 jvm_library(
     name = "ai-chat-sessions",
     srcs = glob(
@@ -21,6 +27,7 @@ jvm_library(
         ],
         allow_empty = True,
     ),
+    kotlinc_opts = ":custom_ai-chat-sessions",
     module_name = "intellij.platform.ide.aiChatSessions",
     resource_strip_prefix = "resources",
     resources = glob(
@@ -29,8 +36,12 @@ jvm_library(
     visibility = ["//visibility:public"],
     deps = [
         # do not sort,
+        "//libraries/coil",
+        "//libraries/compose-foundation-desktop",
         "//libraries/gson",
         "//platform/analysis-api:analysis",
+        "//platform/compose",
+        "//platform/compose/markdown",
         "//platform/core-api:core",
         "//platform/core-impl",
         "//platform/core-ui",
@@ -52,13 +63,18 @@ jvm_library(
         [],
         allow_empty = True,
     ),
+    kotlinc_opts = ":custom_ai-chat-sessions",
     module_name = "intellij.platform.ide.aiChatSessions",
     visibility = ["//visibility:public"],
     runtime_deps = [
         # do not sort,
         ":ai-chat-sessions",
+        "//libraries/coil:coil_test_lib",
+        "//libraries/compose-foundation-desktop:compose-foundation-desktop_test_lib",
         "//libraries/gson:gson_test_lib",
         "//platform/analysis-api:analysis_test_lib",
+        "//platform/compose:compose_test_lib",
+        "//platform/compose/markdown:markdown_test_lib",
         "//platform/core-api:core_test_lib",
         "//platform/core-impl:core-impl_test_lib",
         "//platform/core-ui:core-ui_test_lib",
@@ -120,13 +136,21 @@ jvm_library(
         "@lib//:kotlin-stdlib",
         "//libraries/junit5",
         "//libraries/junit5:junit5_test_lib",
+        "//platform/compose/markdown",
+        "//platform/compose/markdown:markdown_test_lib",
         "//platform/core-api:core",
         "//platform/core-api:core_test_lib",
         "//platform/credential-store",
         "//platform/credential-store:credential-store_test_lib",
+        "//platform/editor-ui-api:editor-ui",
+        "//platform/editor-ui-api:editor-ui_test_lib",
         "//platform/platform-impl:ide-impl",
         "//platform/projectModel-api:projectModel",
         "//platform/projectModel-api:projectModel_test_lib",
+        "//platform/testFramework",
+        "//platform/testFramework:testFramework_test_lib",
+        "//platform/testFramework/common",
+        "//platform/testFramework/common:common_test_lib",
         "//platform/testFramework/junit5",
         "//platform/testFramework/junit5:junit5_test_lib",
     ],

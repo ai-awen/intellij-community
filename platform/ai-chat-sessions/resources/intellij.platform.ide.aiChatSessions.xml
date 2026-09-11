@@ -1,7 +1,11 @@
 <idea-plugin visibility="internal" package="com.intellij.platform.ide.aiChatSessions">
   <dependencies>
+    <module name="intellij.libraries.coil"/>
+    <module name="intellij.libraries.compose.foundation.desktop"/>
     <module name="intellij.libraries.gson"/>
     <module name="intellij.platform.analysis"/>
+    <module name="intellij.platform.compose"/>
+    <module name="intellij.platform.compose.markdown"/>
     <module name="intellij.platform.core"/>
     <module name="intellij.platform.core.impl"/>
     <module name="intellij.platform.core.ui"/>

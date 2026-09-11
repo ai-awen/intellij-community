@@ -32,11 +32,47 @@ internal class AiChatSessionService {
     }
   }
 
-  /** Adds an empty session and returns it. The list keeps the newest session first. */
-  fun addSession(title: @Nls String): AiChatSession {
-    val session = AiChatSession(id = UUID.randomUUID().toString(), title = title, updatedAtMillis = System.currentTimeMillis())
+  /**
+   * Adds an empty session and returns it. The list keeps the newest session first.
+   *
+   * The new session copies the default permission and the default model.
+   */
+  fun addSession(title: @Nls String, workingDirectory: String = ""): AiChatSession {
+    val settings = AiAgentSettings.getInstance()
+    val session = AiChatSession(
+      id = UUID.randomUUID().toString(),
+      title = title,
+      updatedAtMillis = System.currentTimeMillis(),
+      workingDirectory = workingDirectory,
+      permission = settings.defaultPermission,
+      modelId = settings.defaultModelId,
+    )
     setSessions(sessions + session)
     return session
+  }
+
+  /**
+   * Stores [permission] and [modelId] on the session, then copies them to the defaults.
+   *
+   * A later [addSession] call copies those defaults. A missing session still updates the defaults.
+   */
+  fun updateSessionConfig(id: String, permission: AiChatPermission, modelId: String) {
+    val normalizedModelId = modelId.trim()
+    rememberDefaults(permission, normalizedModelId)
+    val existing = findById(id) ?: return
+    if (existing.permission == permission && existing.modelId == normalizedModelId) {
+      return
+    }
+    setSessions(sessions.map { session ->
+      if (session.id == id) session.copy(permission = permission, modelId = normalizedModelId) else session
+    })
+  }
+
+  /** Copies [permission] and [modelId] to the defaults that a new session uses. */
+  internal fun rememberDefaults(permission: AiChatPermission, modelId: String) {
+    val settings = AiAgentSettings.getInstance()
+    settings.defaultPermission = permission
+    settings.defaultModelId = modelId
   }
 
   /** Calls [listener] after every [setSessions] call. The caller removes it with [removeListener]. */
@@ -87,12 +123,30 @@ internal class AiChatSessionService {
           ),
           AiChatMessage.Text(
             AiChatAuthor.ASSISTANT,
-            "The test opens the page, waits for the canvas, and takes a screenshot. " +
-            "The run shows the title and the five cards. The screenshot is still black, so the next step checks the frame loop.",
+            """
+            The test opens the page, waits for the canvas, and takes a screenshot.
+
+            - The run shows the title and the five cards
+            - The screenshot is still **black**
+
+            ```js
+            function draw() {
+              requestAnimationFrame(draw)
+            }
+            ```
+
+            Next step: check the frame loop at https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame
+            """.trimIndent(),
           ),
         ),
       ),
-      AiChatSession(id = "sample-2", title = "hello", updatedAtMillis = 0),
+      AiChatSession(id = "sample-2", title = "hello", updatedAtMillis = 0, workingDirectory = "temp"),
+      AiChatSession(
+        id = "sample-3",
+        title = "Continue the shooter game",
+        updatedAtMillis = 0,
+        workingDirectory = "temp",
+      ),
     )
   }
 }

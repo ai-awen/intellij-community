@@ -52,6 +52,8 @@ internal class AiAgentSettings : SimplePersistentStateComponent<AiAgentSettings.
     var baseUrl: String? by string("")
     var protocol: AiAgentProtocol by enum(AiAgentProtocol.OPENAI_COMPATIBLE)
     var models: MutableList<String> by list()
+    var defaultPermission: AiChatPermission by enum(AiChatPermission.DEFAULT)
+    var defaultModelId: String? by string("")
   }
 
   var baseUrl: String
@@ -71,6 +73,20 @@ internal class AiAgentSettings : SimplePersistentStateComponent<AiAgentSettings.
     set(value) {
       state.models.clear()
       state.models.addAll(value.map { it.trim() }.filter { it.isNotEmpty() }.distinct())
+    }
+
+  /** The permission that a new session copies. */
+  var defaultPermission: AiChatPermission
+    get() = state.defaultPermission
+    set(value) {
+      state.defaultPermission = value
+    }
+
+  /** The model that a new session copies. An empty value uses the first model. */
+  var defaultModelId: String
+    get() = state.defaultModelId.orEmpty()
+    set(value) {
+      state.defaultModelId = value.trim()
     }
 
   var apiKey: String

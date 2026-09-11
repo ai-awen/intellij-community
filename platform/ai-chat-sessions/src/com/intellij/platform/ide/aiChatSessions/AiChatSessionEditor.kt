@@ -46,10 +46,11 @@ internal class AiChatSessionEditor(
   private val session: AiChatSession? = AiChatSessionService.getInstance(project).findById(file.sessionId)
 
   private val panel = AiChatSessionPanel(
+    project = project,
     conversationId = session?.id ?: file.sessionId,
-    title = session?.title ?: file.name,
-    workingDirectory = session?.workingDirectory ?: "",
     initialMessages = session?.messages ?: emptyList(),
+    initialPermission = session?.permission ?: AiChatPermission.DEFAULT,
+    initialModelId = session?.modelId ?: "",
     disposable = this,
   )
 
