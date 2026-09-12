@@ -9,8 +9,24 @@ package com.intellij.platform.ide.aiChatSessions
 internal class AiChatStreamContent {
   private val order = ArrayList<String>()
   private val items = LinkedHashMap<String, Item>()
+  private val deferredEvents = ArrayList<AiAgentStreamEvent>()
+  private var thinkingInProgress = false
 
   fun apply(event: AiAgentStreamEvent) {
+    if (thinkingInProgress && event.kind != AiAgentStreamEvent.Kind.THINKING &&
+        event.kind != AiAgentStreamEvent.Kind.THINKING_LOADING) {
+      deferredEvents.add(event)
+      return
+    }
+    applyImmediately(event)
+    if (!thinkingInProgress && deferredEvents.isNotEmpty()) {
+      val events = deferredEvents.toList()
+      deferredEvents.clear()
+      events.forEach(::apply)
+    }
+  }
+
+  private fun applyImmediately(event: AiAgentStreamEvent) {
     when (event.kind) {
       AiAgentStreamEvent.Kind.MARKDOWN -> applyMarkdown(event)
       AiAgentStreamEvent.Kind.ERROR -> applyMarkdown(event.copy(
@@ -202,8 +218,9 @@ internal class AiChatStreamContent {
   }
 
   private fun applyThinking(event: AiAgentStreamEvent) {
+    thinkingInProgress = !isTerminalStatus(event.status)
     val itemId = thinkingItemId(event.itemId)
-    val key = THINKING
+    val key = itemKey(itemId, THINKING)
     if (event.kind == AiAgentStreamEvent.Kind.THINKING_LOADING && event.status == "finish") {
       val existing = items[key]
       if (existing == null || (existing.kind == THINKING && existing.text.isEmpty() && existing.streaming)) {
@@ -216,9 +233,24 @@ internal class AiChatStreamContent {
   }
 
   private fun thinkingItemId(itemId: String): String {
-    val existing = items[THINKING]
-    if (existing != null) {
-      return existing.itemId
+    if (itemId.isNotEmpty()) {
+      val currentKey = itemKey(itemId, THINKING)
+      if (items.containsKey(currentKey)) {
+        return itemId
+      }
+      val placeholder = items.entries.firstOrNull { (key, item) ->
+        key.startsWith("$THINKING:") && item.kind == THINKING && item.text.isEmpty() && item.streaming
+      }
+      if (placeholder != null) {
+        val placeholderItem = placeholder.value
+        items.remove(placeholder.key)
+        val index = order.indexOf(placeholder.key)
+        if (index >= 0) {
+          order[index] = currentKey
+        }
+        items[currentKey] = placeholderItem.copy(itemId = itemId)
+      }
+      return itemId
     }
     return itemId.ifEmpty { "assistant-thinking" }
   }

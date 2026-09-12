@@ -35,6 +35,40 @@ internal class AiChatStreamContentTest {
   }
 
   @Test
+  fun `keeps tools between text frames in stream order`() {
+    val content = AiChatStreamContent()
+    content.apply(markdown("md-1", "finish", "Before"))
+    content.apply(
+      AiAgentStreamEvent(
+        lastId = "2-0",
+        kind = AiAgentStreamEvent.Kind.TOOL_CALL,
+        toolCallId = "call-1",
+        toolName = "terminal_exec",
+        toolArgs = mapOf("command" to "pwd"),
+      ),
+    )
+    content.apply(markdown("md-2", "finish", "After"))
+    content.apply(
+      AiAgentStreamEvent(
+        lastId = "2-1",
+        kind = AiAgentStreamEvent.Kind.TOOL_RESULT,
+        toolCallId = "call-1",
+        toolName = "terminal_exec",
+        toolResult = mapOf("command" to "pwd", "stdout" to "/work"),
+      ),
+    )
+
+    val messages = content.messages()
+    assertEquals(3, messages.size)
+    assertTrue(messages[0] is AiChatMessage.Text)
+    assertTrue(messages[1] is AiChatMessage.Command)
+    assertTrue(messages[2] is AiChatMessage.Text)
+    assertEquals("Before", (messages[0] as AiChatMessage.Text).text)
+    assertEquals("pwd", (messages[1] as AiChatMessage.Command).commandLine)
+    assertEquals("After", (messages[2] as AiChatMessage.Text).text)
+  }
+
+  @Test
   fun `thinking loading start stays visible until content arrives`() {
     val content = AiChatStreamContent()
     content.apply(thinkingLoading("th-1", "start"))
@@ -53,6 +87,51 @@ internal class AiChatStreamContentTest {
     val thinking = content.messages().single() as AiChatMessage.Thinking
     assertEquals("Let me plan", thinking.text)
     assertTrue(thinking.streaming)
+  }
+
+  @Test
+  fun `keeps later thinking after tools`() {
+    val content = AiChatStreamContent()
+    content.apply(thinking("th-1", "finish", "Plan"))
+    content.apply(
+      AiAgentStreamEvent(
+        lastId = "2-0",
+        kind = AiAgentStreamEvent.Kind.TOOL_CALL,
+        toolCallId = "call-1",
+        toolName = "terminal_exec",
+        toolArgs = mapOf("command" to "pwd"),
+      ),
+    )
+    content.apply(markdown("md-1", "finish", "Result"))
+    content.apply(thinking("th-2", "finish", "Review"))
+
+    assertEquals(
+      listOf(AiChatMessage.Thinking::class, AiChatMessage.Command::class, AiChatMessage.Text::class, AiChatMessage.Thinking::class),
+      content.messages().map { it::class },
+    )
+  }
+
+  @Test
+  fun `defers text and tools until thinking finishes`() {
+    val content = AiChatStreamContent()
+    content.apply(thinking("th-1", "running", "Plan"))
+    content.apply(markdown("md-1", "finish", "Answer"))
+    content.apply(
+      AiAgentStreamEvent(
+        lastId = "2-0",
+        kind = AiAgentStreamEvent.Kind.TOOL_CALL,
+        toolCallId = "call-1",
+        toolName = "terminal_exec",
+        toolArgs = mapOf("command" to "pwd"),
+      ),
+    )
+    assertEquals(1, content.messages().size)
+
+    content.apply(thinking("th-1", "finish", "Plan complete"))
+    assertEquals(
+      listOf(AiChatMessage.Thinking::class, AiChatMessage.Text::class, AiChatMessage.Command::class),
+      content.messages().map { it::class },
+    )
   }
 
   @Test
