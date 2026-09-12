@@ -22,3 +22,6 @@ native/**/build/
 platform/build-scripts/licenses/gradlebuild/build
 stale_outputs_checked
 /android
+/.idea/dataSources/data_sources_history.xml
+/.idea/dataSources.local.xml
+/.idea/dataSources/c1d8df4b-830d-4edb-8ddf-be0a5a3c044c.xml
