@@ -20656,6 +20656,840 @@ java_library(
 )
 
 copy_file(
+    name = "com.google.auto.value/auto-value-annotations-1.11.0.jar_copy",
+    src = "@com_google_auto_value-auto-value-annotations-1_11_0_http//file",
+    out = "com.google.auto.value/auto-value-annotations-1.11.0.jar",
+    allow_symlink = True,
+    visibility = ["//visibility:public"],
+)
+
+jvm_import(
+    name = "platform-ide-ai_chat_sessions-agent-assistant-auto-value-annotations",
+    jar = "@com_google_auto_value-auto-value-annotations-1_11_0_http//file",
+    visibility = ["//visibility:public"],
+)
+
+copy_file(
+    name = "com.google.errorprone/error_prone_annotations-2.47.0.jar_copy",
+    src = "@com_google_errorprone-error_prone_annotations-2_47_0_http//file",
+    out = "com.google.errorprone/error_prone_annotations-2.47.0.jar",
+    allow_symlink = True,
+    visibility = ["//visibility:public"],
+)
+
+jvm_import(
+    name = "platform-ide-ai_chat_sessions-agent-assistant-error_prone_annotations",
+    jar = "@com_google_errorprone-error_prone_annotations-2_47_0_http//file",
+    visibility = ["//visibility:public"],
+)
+
+jvm_import(
+    name = "platform-ide-ai_chat_sessions-agent-assistant-failureaccess",
+    jar = "@com_google_guava-failureaccess-1_0_3_http//file",
+    visibility = ["//visibility:public"],
+)
+
+copy_file(
+    name = "com.google.adk/google-adk-1.9.0.jar_copy",
+    src = "@com_google_adk-google-adk-1_9_0_http//file",
+    out = "com.google.adk/google-adk-1.9.0.jar",
+    allow_symlink = True,
+    visibility = ["//visibility:public"],
+)
+
+jvm_import(
+    name = "platform-ide-ai_chat_sessions-agent-assistant-google-adk",
+    jar = "@com_google_adk-google-adk-1_9_0_http//file",
+    visibility = ["//visibility:public"],
+)
+
+copy_file(
+    name = "com.google.genai/google-genai-1.58.0.jar_copy",
+    src = "@com_google_genai-google-genai-1_58_0_http//file",
+    out = "com.google.genai/google-genai-1.58.0.jar",
+    allow_symlink = True,
+    visibility = ["//visibility:public"],
+)
+
+jvm_import(
+    name = "platform-ide-ai_chat_sessions-agent-assistant-google-genai",
+    jar = "@com_google_genai-google-genai-1_58_0_http//file",
+    visibility = ["//visibility:public"],
+)
+
+jvm_import(
+    name = "platform-ide-ai_chat_sessions-agent-assistant-gson",
+    jar = "@com_google_code_gson-gson-2_11_0_http//file",
+    visibility = ["//visibility:public"],
+)
+
+copy_file(
+    name = "com.google.guava/guava-33.3.1-jre.jar_copy",
+    src = "@com_google_guava-guava-33_3_1-jre_http//file",
+    out = "com.google.guava/guava-33.3.1-jre.jar",
+    allow_symlink = True,
+    visibility = ["//visibility:public"],
+)
+
+jvm_import(
+    name = "platform-ide-ai_chat_sessions-agent-assistant-guava",
+    jar = "@com_google_guava-guava-33_3_1-jre_http//file",
+    visibility = ["//visibility:public"],
+)
+
+copy_file(
+    name = "com.fasterxml.jackson.core/jackson-annotations-2.18.2.jar_copy",
+    src = "@com_fasterxml_jackson_core-jackson-annotations-2_18_2_http//file",
+    out = "com.fasterxml.jackson.core/jackson-annotations-2.18.2.jar",
+    allow_symlink = True,
+    visibility = ["//visibility:public"],
+)
+
+jvm_import(
+    name = "platform-ide-ai_chat_sessions-agent-assistant-jackson-annotations",
+    jar = "@com_fasterxml_jackson_core-jackson-annotations-2_18_2_http//file",
+    visibility = ["//visibility:public"],
+)
+
+copy_file(
+    name = "tools.jackson.core/jackson-core-3.0.3.jar_copy",
+    src = "@tools_jackson_core-jackson-core-3_0_3_http//file",
+    out = "tools.jackson.core/jackson-core-3.0.3.jar",
+    allow_symlink = True,
+    visibility = ["//visibility:public"],
+)
+
+jvm_import(
+    name = "platform-ide-ai_chat_sessions-agent-assistant-jackson-core",
+    jar = "@tools_jackson_core-jackson-core-3_0_3_http//file",
+    visibility = ["//visibility:public"],
+)
+
+copy_file(
+    name = "com.fasterxml.jackson.core/jackson-core-2.18.2.jar_copy",
+    src = "@com_fasterxml_jackson_core-jackson-core-2_18_2_http//file",
+    out = "com.fasterxml.jackson.core/jackson-core-2.18.2.jar",
+    allow_symlink = True,
+    visibility = ["//visibility:public"],
+)
+
+jvm_import(
+    name = "platform-ide-ai_chat_sessions-agent-assistant-jackson-core2",
+    jar = "@com_fasterxml_jackson_core-jackson-core-2_18_2_http//file",
+    visibility = ["//visibility:public"],
+)
+
+copy_file(
+    name = "tools.jackson.core/jackson-databind-3.0.3.jar_copy",
+    src = "@tools_jackson_core-jackson-databind-3_0_3_http//file",
+    out = "tools.jackson.core/jackson-databind-3.0.3.jar",
+    allow_symlink = True,
+    visibility = ["//visibility:public"],
+)
+
+jvm_import(
+    name = "platform-ide-ai_chat_sessions-agent-assistant-jackson-databind",
+    jar = "@tools_jackson_core-jackson-databind-3_0_3_http//file",
+    visibility = ["//visibility:public"],
+)
+
+copy_file(
+    name = "com.fasterxml.jackson.core/jackson-databind-2.18.2.jar_copy",
+    src = "@com_fasterxml_jackson_core-jackson-databind-2_18_2_http//file",
+    out = "com.fasterxml.jackson.core/jackson-databind-2.18.2.jar",
+    allow_symlink = True,
+    visibility = ["//visibility:public"],
+)
+
+jvm_import(
+    name = "platform-ide-ai_chat_sessions-agent-assistant-jackson-databind2",
+    jar = "@com_fasterxml_jackson_core-jackson-databind-2_18_2_http//file",
+    visibility = ["//visibility:public"],
+)
+
+copy_file(
+    name = "com.fasterxml.jackson.dataformat/jackson-dataformat-xml-2.18.2.jar_copy",
+    src = "@com_fasterxml_jackson_dataformat-jackson-dataformat-xml-2_18_2_http//file",
+    out = "com.fasterxml.jackson.dataformat/jackson-dataformat-xml-2.18.2.jar",
+    allow_symlink = True,
+    visibility = ["//visibility:public"],
+)
+
+jvm_import(
+    name = "platform-ide-ai_chat_sessions-agent-assistant-jackson-dataformat-xml",
+    jar = "@com_fasterxml_jackson_dataformat-jackson-dataformat-xml-2_18_2_http//file",
+    visibility = ["//visibility:public"],
+)
+
+copy_file(
+    name = "tools.jackson.dataformat/jackson-dataformat-yaml-3.0.3.jar_copy",
+    src = "@tools_jackson_dataformat-jackson-dataformat-yaml-3_0_3_http//file",
+    out = "tools.jackson.dataformat/jackson-dataformat-yaml-3.0.3.jar",
+    allow_symlink = True,
+    visibility = ["//visibility:public"],
+)
+
+jvm_import(
+    name = "platform-ide-ai_chat_sessions-agent-assistant-jackson-dataformat-yaml",
+    jar = "@tools_jackson_dataformat-jackson-dataformat-yaml-3_0_3_http//file",
+    visibility = ["//visibility:public"],
+)
+
+copy_file(
+    name = "com.fasterxml.jackson.dataformat/jackson-dataformat-yaml-2.18.2.jar_copy",
+    src = "@com_fasterxml_jackson_dataformat-jackson-dataformat-yaml-2_18_2_http//file",
+    out = "com.fasterxml.jackson.dataformat/jackson-dataformat-yaml-2.18.2.jar",
+    allow_symlink = True,
+    visibility = ["//visibility:public"],
+)
+
+jvm_import(
+    name = "platform-ide-ai_chat_sessions-agent-assistant-jackson-dataformat-yaml2",
+    jar = "@com_fasterxml_jackson_dataformat-jackson-dataformat-yaml-2_18_2_http//file",
+    visibility = ["//visibility:public"],
+)
+
+copy_file(
+    name = "com.fasterxml.jackson.datatype/jackson-datatype-jdk8-2.18.2.jar_copy",
+    src = "@com_fasterxml_jackson_datatype-jackson-datatype-jdk8-2_18_2_http//file",
+    out = "com.fasterxml.jackson.datatype/jackson-datatype-jdk8-2.18.2.jar",
+    allow_symlink = True,
+    visibility = ["//visibility:public"],
+)
+
+jvm_import(
+    name = "platform-ide-ai_chat_sessions-agent-assistant-jackson-datatype-jdk8",
+    jar = "@com_fasterxml_jackson_datatype-jackson-datatype-jdk8-2_18_2_http//file",
+    visibility = ["//visibility:public"],
+)
+
+copy_file(
+    name = "com.fasterxml.jackson.datatype/jackson-datatype-jsr310-2.18.2.jar_copy",
+    src = "@com_fasterxml_jackson_datatype-jackson-datatype-jsr310-2_18_2_http//file",
+    out = "com.fasterxml.jackson.datatype/jackson-datatype-jsr310-2.18.2.jar",
+    allow_symlink = True,
+    visibility = ["//visibility:public"],
+)
+
+jvm_import(
+    name = "platform-ide-ai_chat_sessions-agent-assistant-jackson-datatype-jsr310",
+    jar = "@com_fasterxml_jackson_datatype-jackson-datatype-jsr310-2_18_2_http//file",
+    visibility = ["//visibility:public"],
+)
+
+copy_file(
+    name = "com.fasterxml.jackson.module/jackson-module-kotlin-2.18.2.jar_copy",
+    src = "@com_fasterxml_jackson_module-jackson-module-kotlin-2_18_2_http//file",
+    out = "com.fasterxml.jackson.module/jackson-module-kotlin-2.18.2.jar",
+    allow_symlink = True,
+    visibility = ["//visibility:public"],
+)
+
+jvm_import(
+    name = "platform-ide-ai_chat_sessions-agent-assistant-jackson-module-kotlin",
+    jar = "@com_fasterxml_jackson_module-jackson-module-kotlin-2_18_2_http//file",
+    visibility = ["//visibility:public"],
+)
+
+jvm_import(
+    name = "platform-ide-ai_chat_sessions-agent-assistant-jspecify",
+    jar = "@org_jspecify-jspecify-1_0_0_http//file",
+    visibility = ["//visibility:public"],
+)
+
+copy_file(
+    name = "io.lettuce/lettuce-core-6.4.2.RELEASE.jar_copy",
+    src = "@io_lettuce-lettuce-core-6_4_2_RELEASE_http//file",
+    out = "io.lettuce/lettuce-core-6.4.2.RELEASE.jar",
+    allow_symlink = True,
+    visibility = ["//visibility:public"],
+)
+
+jvm_import(
+    name = "platform-ide-ai_chat_sessions-agent-assistant-lettuce-core",
+    jar = "@io_lettuce-lettuce-core-6_4_2_RELEASE_http//file",
+    visibility = ["//visibility:public"],
+)
+
+copy_file(
+    name = "io.netty/netty-buffer-4.1.117.Final.jar_copy",
+    src = "@io_netty-netty-buffer-4_1_117_Final_http//file",
+    out = "io.netty/netty-buffer-4.1.117.Final.jar",
+    allow_symlink = True,
+    visibility = ["//visibility:public"],
+)
+
+jvm_import(
+    name = "platform-ide-ai_chat_sessions-agent-assistant-netty-buffer",
+    jar = "@io_netty-netty-buffer-4_1_117_Final_http//file",
+    visibility = ["//visibility:public"],
+)
+
+copy_file(
+    name = "io.netty/netty-codec-4.1.117.Final.jar_copy",
+    src = "@io_netty-netty-codec-4_1_117_Final_http//file",
+    out = "io.netty/netty-codec-4.1.117.Final.jar",
+    allow_symlink = True,
+    visibility = ["//visibility:public"],
+)
+
+jvm_import(
+    name = "platform-ide-ai_chat_sessions-agent-assistant-netty-codec",
+    jar = "@io_netty-netty-codec-4_1_117_Final_http//file",
+    visibility = ["//visibility:public"],
+)
+
+copy_file(
+    name = "io.netty/netty-codec-http-4.1.117.Final.jar_copy",
+    src = "@io_netty-netty-codec-http-4_1_117_Final_http//file",
+    out = "io.netty/netty-codec-http-4.1.117.Final.jar",
+    allow_symlink = True,
+    visibility = ["//visibility:public"],
+)
+
+jvm_import(
+    name = "platform-ide-ai_chat_sessions-agent-assistant-netty-codec-http",
+    jar = "@io_netty-netty-codec-http-4_1_117_Final_http//file",
+    visibility = ["//visibility:public"],
+)
+
+copy_file(
+    name = "io.netty/netty-codec-socks-4.1.117.Final.jar_copy",
+    src = "@io_netty-netty-codec-socks-4_1_117_Final_http//file",
+    out = "io.netty/netty-codec-socks-4.1.117.Final.jar",
+    allow_symlink = True,
+    visibility = ["//visibility:public"],
+)
+
+jvm_import(
+    name = "platform-ide-ai_chat_sessions-agent-assistant-netty-codec-socks",
+    jar = "@io_netty-netty-codec-socks-4_1_117_Final_http//file",
+    visibility = ["//visibility:public"],
+)
+
+copy_file(
+    name = "io.netty/netty-common-4.1.117.Final.jar_copy",
+    src = "@io_netty-netty-common-4_1_117_Final_http//file",
+    out = "io.netty/netty-common-4.1.117.Final.jar",
+    allow_symlink = True,
+    visibility = ["//visibility:public"],
+)
+
+jvm_import(
+    name = "platform-ide-ai_chat_sessions-agent-assistant-netty-common",
+    jar = "@io_netty-netty-common-4_1_117_Final_http//file",
+    visibility = ["//visibility:public"],
+)
+
+copy_file(
+    name = "io.netty/netty-handler-4.1.117.Final.jar_copy",
+    src = "@io_netty-netty-handler-4_1_117_Final_http//file",
+    out = "io.netty/netty-handler-4.1.117.Final.jar",
+    allow_symlink = True,
+    visibility = ["//visibility:public"],
+)
+
+jvm_import(
+    name = "platform-ide-ai_chat_sessions-agent-assistant-netty-handler",
+    jar = "@io_netty-netty-handler-4_1_117_Final_http//file",
+    visibility = ["//visibility:public"],
+)
+
+copy_file(
+    name = "io.netty/netty-handler-proxy-4.1.117.Final.jar_copy",
+    src = "@io_netty-netty-handler-proxy-4_1_117_Final_http//file",
+    out = "io.netty/netty-handler-proxy-4.1.117.Final.jar",
+    allow_symlink = True,
+    visibility = ["//visibility:public"],
+)
+
+jvm_import(
+    name = "platform-ide-ai_chat_sessions-agent-assistant-netty-handler-proxy",
+    jar = "@io_netty-netty-handler-proxy-4_1_117_Final_http//file",
+    visibility = ["//visibility:public"],
+)
+
+copy_file(
+    name = "io.netty/netty-resolver-4.1.117.Final.jar_copy",
+    src = "@io_netty-netty-resolver-4_1_117_Final_http//file",
+    out = "io.netty/netty-resolver-4.1.117.Final.jar",
+    allow_symlink = True,
+    visibility = ["//visibility:public"],
+)
+
+jvm_import(
+    name = "platform-ide-ai_chat_sessions-agent-assistant-netty-resolver",
+    jar = "@io_netty-netty-resolver-4_1_117_Final_http//file",
+    visibility = ["//visibility:public"],
+)
+
+copy_file(
+    name = "io.netty/netty-transport-4.1.117.Final.jar_copy",
+    src = "@io_netty-netty-transport-4_1_117_Final_http//file",
+    out = "io.netty/netty-transport-4.1.117.Final.jar",
+    allow_symlink = True,
+    visibility = ["//visibility:public"],
+)
+
+jvm_import(
+    name = "platform-ide-ai_chat_sessions-agent-assistant-netty-transport",
+    jar = "@io_netty-netty-transport-4_1_117_Final_http//file",
+    visibility = ["//visibility:public"],
+)
+
+copy_file(
+    name = "io.netty/netty-transport-classes-epoll-4.1.117.Final.jar_copy",
+    src = "@io_netty-netty-transport-classes-epoll-4_1_117_Final_http//file",
+    out = "io.netty/netty-transport-classes-epoll-4.1.117.Final.jar",
+    allow_symlink = True,
+    visibility = ["//visibility:public"],
+)
+
+jvm_import(
+    name = "platform-ide-ai_chat_sessions-agent-assistant-netty-transport-classes-epoll",
+    jar = "@io_netty-netty-transport-classes-epoll-4_1_117_Final_http//file",
+    visibility = ["//visibility:public"],
+)
+
+copy_file(
+    name = "io.netty/netty-transport-classes-kqueue-4.1.117.Final.jar_copy",
+    src = "@io_netty-netty-transport-classes-kqueue-4_1_117_Final_http//file",
+    out = "io.netty/netty-transport-classes-kqueue-4.1.117.Final.jar",
+    allow_symlink = True,
+    visibility = ["//visibility:public"],
+)
+
+jvm_import(
+    name = "platform-ide-ai_chat_sessions-agent-assistant-netty-transport-classes-kqueue",
+    jar = "@io_netty-netty-transport-classes-kqueue-4_1_117_Final_http//file",
+    visibility = ["//visibility:public"],
+)
+
+copy_file(
+    name = "io.netty/netty-transport-native-epoll-4.1.117.Final-linux-x86_64.jar_copy",
+    src = "@io_netty-netty-transport-native-epoll-4_1_117_Final-linux-x86_64_http//file",
+    out = "io.netty/netty-transport-native-epoll-4.1.117.Final-linux-x86_64.jar",
+    allow_symlink = True,
+    visibility = ["//visibility:public"],
+)
+
+jvm_import(
+    name = "platform-ide-ai_chat_sessions-agent-assistant-netty-transport-native-epoll",
+    jar = "@io_netty-netty-transport-native-epoll-4_1_117_Final-linux-x86_64_http//file",
+    visibility = ["//visibility:public"],
+)
+
+copy_file(
+    name = "io.netty/netty-transport-native-kqueue-4.1.117.Final-osx-x86_64.jar_copy",
+    src = "@io_netty-netty-transport-native-kqueue-4_1_117_Final-osx-x86_64_http//file",
+    out = "io.netty/netty-transport-native-kqueue-4.1.117.Final-osx-x86_64.jar",
+    allow_symlink = True,
+    visibility = ["//visibility:public"],
+)
+
+jvm_import(
+    name = "platform-ide-ai_chat_sessions-agent-assistant-netty-transport-native-kqueue",
+    jar = "@io_netty-netty-transport-native-kqueue-4_1_117_Final-osx-x86_64_http//file",
+    visibility = ["//visibility:public"],
+)
+
+copy_file(
+    name = "io.netty/netty-transport-native-unix-common-4.1.117.Final.jar_copy",
+    src = "@io_netty-netty-transport-native-unix-common-4_1_117_Final_http//file",
+    out = "io.netty/netty-transport-native-unix-common-4.1.117.Final.jar",
+    allow_symlink = True,
+    visibility = ["//visibility:public"],
+)
+
+jvm_import(
+    name = "platform-ide-ai_chat_sessions-agent-assistant-netty-transport-native-unix-common",
+    jar = "@io_netty-netty-transport-native-unix-common-4_1_117_Final_http//file",
+    visibility = ["//visibility:public"],
+)
+
+copy_file(
+    name = "io.opencensus/opencensus-api-0.31.1.jar_copy",
+    src = "@io_opencensus-opencensus-api-0_31_1_http//file",
+    out = "io.opencensus/opencensus-api-0.31.1.jar",
+    allow_symlink = True,
+    visibility = ["//visibility:public"],
+)
+
+jvm_import(
+    name = "platform-ide-ai_chat_sessions-agent-assistant-opencensus-api",
+    jar = "@io_opencensus-opencensus-api-0_31_1_http//file",
+    visibility = ["//visibility:public"],
+)
+
+copy_file(
+    name = "io.opentelemetry/opentelemetry-api-1.43.0.jar_copy",
+    src = "@io_opentelemetry-opentelemetry-api-1_43_0_http//file",
+    out = "io.opentelemetry/opentelemetry-api-1.43.0.jar",
+    allow_symlink = True,
+    visibility = ["//visibility:public"],
+)
+
+jvm_import(
+    name = "platform-ide-ai_chat_sessions-agent-assistant-opentelemetry-api",
+    jar = "@io_opentelemetry-opentelemetry-api-1_43_0_http//file",
+    visibility = ["//visibility:public"],
+)
+
+copy_file(
+    name = "io.opentelemetry/opentelemetry-api-incubator-1.43.0-alpha.jar_copy",
+    src = "@io_opentelemetry-opentelemetry-api-incubator-1_43_0-alpha_http//file",
+    out = "io.opentelemetry/opentelemetry-api-incubator-1.43.0-alpha.jar",
+    allow_symlink = True,
+    visibility = ["//visibility:public"],
+)
+
+jvm_import(
+    name = "platform-ide-ai_chat_sessions-agent-assistant-opentelemetry-api-incubator",
+    jar = "@io_opentelemetry-opentelemetry-api-incubator-1_43_0-alpha_http//file",
+    visibility = ["//visibility:public"],
+)
+
+copy_file(
+    name = "io.opentelemetry/opentelemetry-context-1.43.0.jar_copy",
+    src = "@io_opentelemetry-opentelemetry-context-1_43_0_http//file",
+    out = "io.opentelemetry/opentelemetry-context-1.43.0.jar",
+    allow_symlink = True,
+    visibility = ["//visibility:public"],
+)
+
+jvm_import(
+    name = "platform-ide-ai_chat_sessions-agent-assistant-opentelemetry-context",
+    jar = "@io_opentelemetry-opentelemetry-context-1_43_0_http//file",
+    visibility = ["//visibility:public"],
+)
+
+copy_file(
+    name = "io.opentelemetry/opentelemetry-exporter-common-1.43.0.jar_copy",
+    src = "@io_opentelemetry-opentelemetry-exporter-common-1_43_0_http//file",
+    out = "io.opentelemetry/opentelemetry-exporter-common-1.43.0.jar",
+    allow_symlink = True,
+    visibility = ["//visibility:public"],
+)
+
+jvm_import(
+    name = "platform-ide-ai_chat_sessions-agent-assistant-opentelemetry-exporter-common",
+    jar = "@io_opentelemetry-opentelemetry-exporter-common-1_43_0_http//file",
+    visibility = ["//visibility:public"],
+)
+
+copy_file(
+    name = "io.opentelemetry/opentelemetry-exporter-otlp-1.43.0.jar_copy",
+    src = "@io_opentelemetry-opentelemetry-exporter-otlp-1_43_0_http//file",
+    out = "io.opentelemetry/opentelemetry-exporter-otlp-1.43.0.jar",
+    allow_symlink = True,
+    visibility = ["//visibility:public"],
+)
+
+jvm_import(
+    name = "platform-ide-ai_chat_sessions-agent-assistant-opentelemetry-exporter-otlp",
+    jar = "@io_opentelemetry-opentelemetry-exporter-otlp-1_43_0_http//file",
+    visibility = ["//visibility:public"],
+)
+
+copy_file(
+    name = "io.opentelemetry/opentelemetry-exporter-otlp-common-1.43.0.jar_copy",
+    src = "@io_opentelemetry-opentelemetry-exporter-otlp-common-1_43_0_http//file",
+    out = "io.opentelemetry/opentelemetry-exporter-otlp-common-1.43.0.jar",
+    allow_symlink = True,
+    visibility = ["//visibility:public"],
+)
+
+jvm_import(
+    name = "platform-ide-ai_chat_sessions-agent-assistant-opentelemetry-exporter-otlp-common",
+    jar = "@io_opentelemetry-opentelemetry-exporter-otlp-common-1_43_0_http//file",
+    visibility = ["//visibility:public"],
+)
+
+copy_file(
+    name = "io.opentelemetry/opentelemetry-exporter-sender-okhttp-1.43.0.jar_copy",
+    src = "@io_opentelemetry-opentelemetry-exporter-sender-okhttp-1_43_0_http//file",
+    out = "io.opentelemetry/opentelemetry-exporter-sender-okhttp-1.43.0.jar",
+    allow_symlink = True,
+    visibility = ["//visibility:public"],
+)
+
+jvm_import(
+    name = "platform-ide-ai_chat_sessions-agent-assistant-opentelemetry-exporter-sender-okhttp",
+    jar = "@io_opentelemetry-opentelemetry-exporter-sender-okhttp-1_43_0_http//file",
+    visibility = ["//visibility:public"],
+)
+
+copy_file(
+    name = "io.opentelemetry.contrib/opentelemetry-gcp-resources-1.37.0-alpha.jar_copy",
+    src = "@io_opentelemetry_contrib-opentelemetry-gcp-resources-1_37_0-alpha_http//file",
+    out = "io.opentelemetry.contrib/opentelemetry-gcp-resources-1.37.0-alpha.jar",
+    allow_symlink = True,
+    visibility = ["//visibility:public"],
+)
+
+jvm_import(
+    name = "platform-ide-ai_chat_sessions-agent-assistant-opentelemetry-gcp-resources",
+    jar = "@io_opentelemetry_contrib-opentelemetry-gcp-resources-1_37_0-alpha_http//file",
+    visibility = ["//visibility:public"],
+)
+
+copy_file(
+    name = "io.opentelemetry/opentelemetry-sdk-1.43.0.jar_copy",
+    src = "@io_opentelemetry-opentelemetry-sdk-1_43_0_http//file",
+    out = "io.opentelemetry/opentelemetry-sdk-1.43.0.jar",
+    allow_symlink = True,
+    visibility = ["//visibility:public"],
+)
+
+jvm_import(
+    name = "platform-ide-ai_chat_sessions-agent-assistant-opentelemetry-sdk",
+    jar = "@io_opentelemetry-opentelemetry-sdk-1_43_0_http//file",
+    visibility = ["//visibility:public"],
+)
+
+copy_file(
+    name = "io.opentelemetry/opentelemetry-sdk-common-1.43.0.jar_copy",
+    src = "@io_opentelemetry-opentelemetry-sdk-common-1_43_0_http//file",
+    out = "io.opentelemetry/opentelemetry-sdk-common-1.43.0.jar",
+    allow_symlink = True,
+    visibility = ["//visibility:public"],
+)
+
+jvm_import(
+    name = "platform-ide-ai_chat_sessions-agent-assistant-opentelemetry-sdk-common",
+    jar = "@io_opentelemetry-opentelemetry-sdk-common-1_43_0_http//file",
+    visibility = ["//visibility:public"],
+)
+
+copy_file(
+    name = "io.opentelemetry/opentelemetry-sdk-extension-autoconfigure-spi-1.43.0.jar_copy",
+    src = "@io_opentelemetry-opentelemetry-sdk-extension-autoconfigure-spi-1_43_0_http//file",
+    out = "io.opentelemetry/opentelemetry-sdk-extension-autoconfigure-spi-1.43.0.jar",
+    allow_symlink = True,
+    visibility = ["//visibility:public"],
+)
+
+jvm_import(
+    name = "platform-ide-ai_chat_sessions-agent-assistant-opentelemetry-sdk-extension-autoconfigure-spi",
+    jar = "@io_opentelemetry-opentelemetry-sdk-extension-autoconfigure-spi-1_43_0_http//file",
+    visibility = ["//visibility:public"],
+)
+
+copy_file(
+    name = "io.opentelemetry/opentelemetry-sdk-logs-1.43.0.jar_copy",
+    src = "@io_opentelemetry-opentelemetry-sdk-logs-1_43_0_http//file",
+    out = "io.opentelemetry/opentelemetry-sdk-logs-1.43.0.jar",
+    allow_symlink = True,
+    visibility = ["//visibility:public"],
+)
+
+jvm_import(
+    name = "platform-ide-ai_chat_sessions-agent-assistant-opentelemetry-sdk-logs",
+    jar = "@io_opentelemetry-opentelemetry-sdk-logs-1_43_0_http//file",
+    visibility = ["//visibility:public"],
+)
+
+copy_file(
+    name = "io.opentelemetry/opentelemetry-sdk-metrics-1.43.0.jar_copy",
+    src = "@io_opentelemetry-opentelemetry-sdk-metrics-1_43_0_http//file",
+    out = "io.opentelemetry/opentelemetry-sdk-metrics-1.43.0.jar",
+    allow_symlink = True,
+    visibility = ["//visibility:public"],
+)
+
+jvm_import(
+    name = "platform-ide-ai_chat_sessions-agent-assistant-opentelemetry-sdk-metrics",
+    jar = "@io_opentelemetry-opentelemetry-sdk-metrics-1_43_0_http//file",
+    visibility = ["//visibility:public"],
+)
+
+copy_file(
+    name = "io.opentelemetry/opentelemetry-sdk-trace-1.43.0.jar_copy",
+    src = "@io_opentelemetry-opentelemetry-sdk-trace-1_43_0_http//file",
+    out = "io.opentelemetry/opentelemetry-sdk-trace-1.43.0.jar",
+    allow_symlink = True,
+    visibility = ["//visibility:public"],
+)
+
+jvm_import(
+    name = "platform-ide-ai_chat_sessions-agent-assistant-opentelemetry-sdk-trace",
+    jar = "@io_opentelemetry-opentelemetry-sdk-trace-1_43_0_http//file",
+    visibility = ["//visibility:public"],
+)
+
+copy_file(
+    name = "io.opentelemetry.semconv/opentelemetry-semconv-1.29.0-alpha.jar_copy",
+    src = "@io_opentelemetry_semconv-opentelemetry-semconv-1_29_0-alpha_http//file",
+    out = "io.opentelemetry.semconv/opentelemetry-semconv-1.29.0-alpha.jar",
+    allow_symlink = True,
+    visibility = ["//visibility:public"],
+)
+
+jvm_import(
+    name = "platform-ide-ai_chat_sessions-agent-assistant-opentelemetry-semconv",
+    jar = "@io_opentelemetry_semconv-opentelemetry-semconv-1_29_0-alpha_http//file",
+    visibility = ["//visibility:public"],
+)
+
+copy_file(
+    name = "org.reactivestreams/reactive-streams-1.0.4.jar_copy",
+    src = "@org_reactivestreams-reactive-streams-1_0_4_http//file",
+    out = "org.reactivestreams/reactive-streams-1.0.4.jar",
+    allow_symlink = True,
+    visibility = ["//visibility:public"],
+)
+
+jvm_import(
+    name = "platform-ide-ai_chat_sessions-agent-assistant-reactive-streams",
+    jar = "@org_reactivestreams-reactive-streams-1_0_4_http//file",
+    visibility = ["//visibility:public"],
+)
+
+copy_file(
+    name = "io.projectreactor/reactor-core-3.7.2.jar_copy",
+    src = "@io_projectreactor-reactor-core-3_7_2_http//file",
+    out = "io.projectreactor/reactor-core-3.7.2.jar",
+    allow_symlink = True,
+    visibility = ["//visibility:public"],
+)
+
+jvm_import(
+    name = "platform-ide-ai_chat_sessions-agent-assistant-reactor-core",
+    jar = "@io_projectreactor-reactor-core-3_7_2_http//file",
+    visibility = ["//visibility:public"],
+)
+
+copy_file(
+    name = "io.reactivex.rxjava3/rxjava-3.1.10.jar_copy",
+    src = "@io_reactivex_rxjava3-rxjava-3_1_10_http//file",
+    out = "io.reactivex.rxjava3/rxjava-3.1.10.jar",
+    allow_symlink = True,
+    visibility = ["//visibility:public"],
+)
+
+jvm_import(
+    name = "platform-ide-ai_chat_sessions-agent-assistant-rxjava",
+    jar = "@io_reactivex_rxjava3-rxjava-3_1_10_http//file",
+    visibility = ["//visibility:public"],
+)
+
+jvm_import(
+    name = "platform-ide-ai_chat_sessions-agent-assistant-slf4j-api",
+    jar = "@org_slf4j-slf4j-api-2_0_16_http//file",
+    visibility = ["//visibility:public"],
+)
+
+copy_file(
+    name = "org.yaml/snakeyaml-2.3.jar_copy",
+    src = "@org_yaml-snakeyaml-2_3_http//file",
+    out = "org.yaml/snakeyaml-2.3.jar",
+    allow_symlink = True,
+    visibility = ["//visibility:public"],
+)
+
+jvm_import(
+    name = "platform-ide-ai_chat_sessions-agent-assistant-snakeyaml",
+    jar = "@org_yaml-snakeyaml-2_3_http//file",
+    visibility = ["//visibility:public"],
+)
+
+jvm_import(
+    name = "platform-ide-ai_chat_sessions-animal-sniffer-annotations",
+    jar = "@org_codehaus_mojo-animal-sniffer-annotations-1_24_http//file",
+    visibility = ["//visibility:public"],
+)
+
+jvm_import(
+    name = "platform-ide-ai_chat_sessions-annotations",
+    jar = "@com_google_android-annotations-4_1_1_4_http//file",
+    visibility = ["//visibility:public"],
+)
+
+jvm_import(
+    name = "platform-ide-ai_chat_sessions-commons-lang3",
+    jar = "@org_apache_commons-commons-lang3-3_18_0_http//file",
+    visibility = ["//visibility:public"],
+)
+
+jvm_import(
+    name = "platform-ide-ai_chat_sessions-commons-logging",
+    jar = "@commons-logging-commons-logging-1_3_4_http//file",
+    visibility = ["//visibility:public"],
+)
+
+jvm_import(
+    name = "platform-ide-ai_chat_sessions-commons-text",
+    jar = "@org_apache_commons-commons-text-1_12_0_http//file",
+    visibility = ["//visibility:public"],
+)
+
+jvm_import(
+    name = "platform-ide-ai_chat_sessions-failureaccess",
+    jar = "@com_google_guava-failureaccess-1_0_3_http//file",
+    visibility = ["//visibility:public"],
+)
+
+jvm_import(
+    name = "platform-ide-ai_chat_sessions-gson",
+    jar = "@com_google_code_gson-gson-2_11_0_http//file",
+    visibility = ["//visibility:public"],
+)
+
+jvm_import(
+    name = "platform-ide-ai_chat_sessions-j2objc-annotations",
+    jar = "@com_google_j2objc-j2objc-annotations-3_1_http//file",
+    visibility = ["//visibility:public"],
+)
+
+jvm_import(
+    name = "platform-ide-ai_chat_sessions-jakarta-activation-api",
+    jar = "@jakarta_activation-jakarta_activation-api-2_1_3_http//file",
+    visibility = ["//visibility:public"],
+)
+
+jvm_import(
+    name = "platform-ide-ai_chat_sessions-javax-annotation-api",
+    jar = "@javax_annotation-javax_annotation-api-1_3_2_http//file",
+    visibility = ["//visibility:public"],
+)
+
+jvm_import(
+    name = "platform-ide-ai_chat_sessions-json",
+    jar = "@org_json-json-20240303_http//file",
+    visibility = ["//visibility:public"],
+)
+
+jvm_import(
+    name = "platform-ide-ai_chat_sessions-jspecify",
+    jar = "@org_jspecify-jspecify-1_0_0_http//file",
+    visibility = ["//visibility:public"],
+)
+
+jvm_import(
+    name = "platform-ide-ai_chat_sessions-jsr305",
+    jar = "@com_google_code_findbugs-jsr305-3_0_2_http//file",
+    visibility = ["//visibility:public"],
+)
+
+jvm_import(
+    name = "platform-ide-ai_chat_sessions-listenablefuture",
+    jar = "@com_google_guava-listenablefuture-9999_0-empty-to-avoid-conflict-with-guava_http//file",
+    visibility = ["//visibility:public"],
+)
+
+jvm_import(
+    name = "platform-ide-ai_chat_sessions-perfmark-api",
+    jar = "@io_perfmark-perfmark-api-0_27_0_http//file",
+    visibility = ["//visibility:public"],
+)
+
+jvm_import(
+    name = "platform-ide-ai_chat_sessions-slf4j-api",
+    jar = "@org_slf4j-slf4j-api-2_0_16_http//file",
+    visibility = ["//visibility:public"],
+)
+
+copy_file(
     name = "com.pngencoder/pngencoder-0.14.0.jar_copy",
     src = "@com_pngencoder-pngencoder-0_14_0_http//file",
     out = "com.pngencoder/pngencoder-0.14.0.jar",

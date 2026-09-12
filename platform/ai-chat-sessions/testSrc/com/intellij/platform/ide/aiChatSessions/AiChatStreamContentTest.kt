@@ -7,6 +7,16 @@ import org.junit.jupiter.api.Test
 
 internal class AiChatStreamContentTest {
   @Test
+  fun `keeps an error between content frames after Finish`() {
+    val content = AiChatStreamContent()
+    content.apply(AiAgentStreamEvent("1-0", AiAgentStreamEvent.Kind.MARKDOWN, itemId = "first", text = "Before", status = "finish"))
+    content.apply(AiAgentStreamEvent("2-0", AiAgentStreamEvent.Kind.ERROR, text = "Model error"))
+    content.apply(AiAgentStreamEvent("3-0", AiAgentStreamEvent.Kind.MARKDOWN, itemId = "last", text = "After", status = "finish"))
+    content.finish()
+    assertEquals(listOf("Before", "Model error", "After"), content.messages().map { (it as AiChatMessage.Text).text })
+  }
+
+  @Test
   fun `thinking stays out of the markdown card`() {
     val content = AiChatStreamContent()
     content.apply(thinking("th-1", "running", "Let me think"))

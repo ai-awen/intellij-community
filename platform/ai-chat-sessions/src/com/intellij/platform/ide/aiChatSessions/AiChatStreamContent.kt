@@ -13,6 +13,11 @@ internal class AiChatStreamContent {
   fun apply(event: AiAgentStreamEvent) {
     when (event.kind) {
       AiAgentStreamEvent.Kind.MARKDOWN -> applyMarkdown(event)
+      AiAgentStreamEvent.Kind.ERROR -> applyMarkdown(event.copy(
+        itemId = "assistant-error-" + event.lastId,
+        text = event.text.ifEmpty { AiChatSessionsBundle.message("editor.error.request.failed") },
+        status = "finish",
+      ))
       AiAgentStreamEvent.Kind.THINKING, AiAgentStreamEvent.Kind.THINKING_LOADING -> applyThinking(event)
       AiAgentStreamEvent.Kind.TOOL_CALL -> applyToolCall(event)
       AiAgentStreamEvent.Kind.TOOL_RESULT -> applyToolResult(event)

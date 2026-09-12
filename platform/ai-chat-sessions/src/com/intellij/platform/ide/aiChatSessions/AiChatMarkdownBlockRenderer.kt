@@ -161,7 +161,7 @@ private fun CodeBlockFrame(
 
 @Composable
 private fun CodeToolbar(language: String, content: String, textStyle: TextStyle) {
-  val label = AiChatMarkdown.languageLabel(language)
+  val label = AiChatCodeLanguage.label(language)
   var copied by remember { mutableStateOf(false) }
   LaunchedEffect(copied) {
     if (!copied) return@LaunchedEffect
@@ -185,7 +185,7 @@ private fun CodeToolbar(language: String, content: String, textStyle: TextStyle)
         verticalAlignment = Alignment.CenterVertically,
       ) {
         Icon(
-          key = AiChatMarkdown.languageIconKey(language),
+          key = AiChatCodeLanguage.iconKey(language),
           contentDescription = label,
           modifier = Modifier.size(LANGUAGE_ICON_SIZE),
         )

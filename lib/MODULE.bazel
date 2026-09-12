@@ -16437,6 +16437,363 @@ http_file(
 )
 
 http_file(
+    name = "com_google_auto_value-auto-value-annotations-1_11_0_http",
+    downloaded_file_path = "auto-value-annotations-1.11.0.jar",
+    sha256 = "5a055ce4255333b3346e1a8703da5bf8ff049532286fdcd31712d624abe111dd",
+    url = "https://cache-redirector.jetbrains.com/repo1.maven.org/maven2/com/google/auto/value/auto-value-annotations/1.11.0/auto-value-annotations-1.11.0.jar",
+)
+
+http_file(
+    name = "com_google_errorprone-error_prone_annotations-2_47_0_http",
+    downloaded_file_path = "error_prone_annotations-2.47.0.jar",
+    sha256 = "5364bc6f22e72e98195e406a58d3ba1c09ffa11dea0729592cb870dc2de4056d",
+    url = "https://cache-redirector.jetbrains.com/repo1.maven.org/maven2/com/google/errorprone/error_prone_annotations/2.47.0/error_prone_annotations-2.47.0.jar",
+)
+
+http_file(
+    name = "com_google_adk-google-adk-1_9_0_http",
+    downloaded_file_path = "google-adk-1.9.0.jar",
+    sha256 = "011f85cec5496bcf70739152f0bc457712c5edaa6c8a6af7922e535e6f928dbe",
+    url = "https://cache-redirector.jetbrains.com/repo1.maven.org/maven2/com/google/adk/google-adk/1.9.0/google-adk-1.9.0.jar",
+)
+
+http_file(
+    name = "com_google_genai-google-genai-1_58_0_http",
+    downloaded_file_path = "google-genai-1.58.0.jar",
+    sha256 = "e9c17f77c17ac74e8aa4d5862c53f9f4fc8161b3a3a54b22f0da340072960152",
+    url = "https://cache-redirector.jetbrains.com/repo1.maven.org/maven2/com/google/genai/google-genai/1.58.0/google-genai-1.58.0.jar",
+)
+
+http_file(
+    name = "com_google_guava-guava-33_3_1-jre_http",
+    downloaded_file_path = "guava-33.3.1-jre.jar",
+    sha256 = "4bf0e2c5af8e4525c96e8fde17a4f7307f97f8478f11c4c8e35a0e3298ae4e90",
+    url = "https://cache-redirector.jetbrains.com/repo1.maven.org/maven2/com/google/guava/guava/33.3.1-jre/guava-33.3.1-jre.jar",
+)
+
+http_file(
+    name = "com_fasterxml_jackson_core-jackson-annotations-2_18_2_http",
+    downloaded_file_path = "jackson-annotations-2.18.2.jar",
+    sha256 = "581bd61000ef7648943f781ca05689e56d03f6052748365a8e2b3a9b5d3fa32f",
+    url = "https://cache-redirector.jetbrains.com/repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-annotations/2.18.2/jackson-annotations-2.18.2.jar",
+)
+
+http_file(
+    name = "tools_jackson_core-jackson-core-3_0_3_http",
+    downloaded_file_path = "jackson-core-3.0.3.jar",
+    sha256 = "4149bb2b3bbffb5339089174e26f454081e6a01a104d24b22f78a16b948799eb",
+    url = "https://cache-redirector.jetbrains.com/repo1.maven.org/maven2/tools/jackson/core/jackson-core/3.0.3/jackson-core-3.0.3.jar",
+)
+
+http_file(
+    name = "com_fasterxml_jackson_core-jackson-core-2_18_2_http",
+    downloaded_file_path = "jackson-core-2.18.2.jar",
+    sha256 = "d8054ae7c0d1c2d2f55d28e46026ebe5892881f3fab5f439233184381c3b4a1f",
+    url = "https://cache-redirector.jetbrains.com/repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-core/2.18.2/jackson-core-2.18.2.jar",
+)
+
+http_file(
+    name = "tools_jackson_core-jackson-databind-3_0_3_http",
+    downloaded_file_path = "jackson-databind-3.0.3.jar",
+    sha256 = "dfbb79130910decf063125c1e693a39c5ec8fb8b478d7f39671901d47ce7f6a2",
+    url = "https://cache-redirector.jetbrains.com/repo1.maven.org/maven2/tools/jackson/core/jackson-databind/3.0.3/jackson-databind-3.0.3.jar",
+)
+
+http_file(
+    name = "com_fasterxml_jackson_core-jackson-databind-2_18_2_http",
+    downloaded_file_path = "jackson-databind-2.18.2.jar",
+    sha256 = "4b364e6850dc89172fcf1d4dd26b8ff5488eda44ff4657e22dd265203dd5ab3c",
+    url = "https://cache-redirector.jetbrains.com/repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.18.2/jackson-databind-2.18.2.jar",
+)
+
+http_file(
+    name = "com_fasterxml_jackson_dataformat-jackson-dataformat-xml-2_18_2_http",
+    downloaded_file_path = "jackson-dataformat-xml-2.18.2.jar",
+    sha256 = "3a5c26f070b9974617f4b103b9561d4f5e3f4f8cc60162d4e0cd3e172c776af5",
+    url = "https://cache-redirector.jetbrains.com/repo1.maven.org/maven2/com/fasterxml/jackson/dataformat/jackson-dataformat-xml/2.18.2/jackson-dataformat-xml-2.18.2.jar",
+)
+
+http_file(
+    name = "tools_jackson_dataformat-jackson-dataformat-yaml-3_0_3_http",
+    downloaded_file_path = "jackson-dataformat-yaml-3.0.3.jar",
+    sha256 = "f194f812dabe781afdd8217adf6f505c114d809e64501882ed92b27a79677778",
+    url = "https://cache-redirector.jetbrains.com/repo1.maven.org/maven2/tools/jackson/dataformat/jackson-dataformat-yaml/3.0.3/jackson-dataformat-yaml-3.0.3.jar",
+)
+
+http_file(
+    name = "com_fasterxml_jackson_dataformat-jackson-dataformat-yaml-2_18_2_http",
+    downloaded_file_path = "jackson-dataformat-yaml-2.18.2.jar",
+    sha256 = "381a1c0711e4bb88561a6c0008b5a945465628ca07764ccd66a0d97ee07ad612",
+    url = "https://cache-redirector.jetbrains.com/repo1.maven.org/maven2/com/fasterxml/jackson/dataformat/jackson-dataformat-yaml/2.18.2/jackson-dataformat-yaml-2.18.2.jar",
+)
+
+http_file(
+    name = "com_fasterxml_jackson_datatype-jackson-datatype-jdk8-2_18_2_http",
+    downloaded_file_path = "jackson-datatype-jdk8-2.18.2.jar",
+    sha256 = "f30d77f5826b9e9813342e84ab412095ed4ed5cf4fef6f93cebb848cb0fd0294",
+    url = "https://cache-redirector.jetbrains.com/repo1.maven.org/maven2/com/fasterxml/jackson/datatype/jackson-datatype-jdk8/2.18.2/jackson-datatype-jdk8-2.18.2.jar",
+)
+
+http_file(
+    name = "com_fasterxml_jackson_datatype-jackson-datatype-jsr310-2_18_2_http",
+    downloaded_file_path = "jackson-datatype-jsr310-2.18.2.jar",
+    sha256 = "e2d202d4606e23aeaf8a5a9632db06f5fefd5b63d251c3f503f9faaa78530e5c",
+    url = "https://cache-redirector.jetbrains.com/repo1.maven.org/maven2/com/fasterxml/jackson/datatype/jackson-datatype-jsr310/2.18.2/jackson-datatype-jsr310-2.18.2.jar",
+)
+
+http_file(
+    name = "com_fasterxml_jackson_module-jackson-module-kotlin-2_18_2_http",
+    downloaded_file_path = "jackson-module-kotlin-2.18.2.jar",
+    sha256 = "77f373478d7f124717863f9545d64974bb9b3062acd7c0f37ed94a3b70433a01",
+    url = "https://cache-redirector.jetbrains.com/repo1.maven.org/maven2/com/fasterxml/jackson/module/jackson-module-kotlin/2.18.2/jackson-module-kotlin-2.18.2.jar",
+)
+
+http_file(
+    name = "io_lettuce-lettuce-core-6_4_2_RELEASE_http",
+    downloaded_file_path = "lettuce-core-6.4.2.RELEASE.jar",
+    sha256 = "7add1bbaa54805a6b3fd0fbf206ef87cd17c288677c410173cbb9f6d0c8d601a",
+    url = "https://cache-redirector.jetbrains.com/repo1.maven.org/maven2/io/lettuce/lettuce-core/6.4.2.RELEASE/lettuce-core-6.4.2.RELEASE.jar",
+)
+
+http_file(
+    name = "io_netty-netty-buffer-4_1_117_Final_http",
+    downloaded_file_path = "netty-buffer-4.1.117.Final.jar",
+    sha256 = "7d01bf0334ffa3ab55f3828bb50188bf9969774a23791a3df1905e53bfeea8f5",
+    url = "https://cache-redirector.jetbrains.com/repo1.maven.org/maven2/io/netty/netty-buffer/4.1.117.Final/netty-buffer-4.1.117.Final.jar",
+)
+
+http_file(
+    name = "io_netty-netty-codec-4_1_117_Final_http",
+    downloaded_file_path = "netty-codec-4.1.117.Final.jar",
+    sha256 = "0b93f01cff5bc2a64af829ca01c826e8e861a03b96a871fa2a240fa25681df78",
+    url = "https://cache-redirector.jetbrains.com/repo1.maven.org/maven2/io/netty/netty-codec/4.1.117.Final/netty-codec-4.1.117.Final.jar",
+)
+
+http_file(
+    name = "io_netty-netty-codec-http-4_1_117_Final_http",
+    downloaded_file_path = "netty-codec-http-4.1.117.Final.jar",
+    sha256 = "a7e19945a6baa86ab285383a0bda632eae7703a889da1d20ea4eaad4c996cc21",
+    url = "https://cache-redirector.jetbrains.com/repo1.maven.org/maven2/io/netty/netty-codec-http/4.1.117.Final/netty-codec-http-4.1.117.Final.jar",
+)
+
+http_file(
+    name = "io_netty-netty-codec-socks-4_1_117_Final_http",
+    downloaded_file_path = "netty-codec-socks-4.1.117.Final.jar",
+    sha256 = "870bec5ad7650d59bcf610ea8461dc7a4a6dd8f2538cbc024dd0f39b45cad2d7",
+    url = "https://cache-redirector.jetbrains.com/repo1.maven.org/maven2/io/netty/netty-codec-socks/4.1.117.Final/netty-codec-socks-4.1.117.Final.jar",
+)
+
+http_file(
+    name = "io_netty-netty-common-4_1_117_Final_http",
+    downloaded_file_path = "netty-common-4.1.117.Final.jar",
+    sha256 = "5b4e125a341566b24d5030479da475b20ea1f6145bf7b3c3d69fe537088bb4c1",
+    url = "https://cache-redirector.jetbrains.com/repo1.maven.org/maven2/io/netty/netty-common/4.1.117.Final/netty-common-4.1.117.Final.jar",
+)
+
+http_file(
+    name = "io_netty-netty-handler-4_1_117_Final_http",
+    downloaded_file_path = "netty-handler-4.1.117.Final.jar",
+    sha256 = "f3272149099883cf98ad8a2a82a08111a78d17e604aebc094c80592a730fcac5",
+    url = "https://cache-redirector.jetbrains.com/repo1.maven.org/maven2/io/netty/netty-handler/4.1.117.Final/netty-handler-4.1.117.Final.jar",
+)
+
+http_file(
+    name = "io_netty-netty-handler-proxy-4_1_117_Final_http",
+    downloaded_file_path = "netty-handler-proxy-4.1.117.Final.jar",
+    sha256 = "6bd8977daec5e30d3f9d286665e4dd20260eb0d3f87b71a492a62f5392daf871",
+    url = "https://cache-redirector.jetbrains.com/repo1.maven.org/maven2/io/netty/netty-handler-proxy/4.1.117.Final/netty-handler-proxy-4.1.117.Final.jar",
+)
+
+http_file(
+    name = "io_netty-netty-resolver-4_1_117_Final_http",
+    downloaded_file_path = "netty-resolver-4.1.117.Final.jar",
+    sha256 = "0f5f7220d34d32751cc624bc9c47afdde7392f0d9551569c90a568309015d796",
+    url = "https://cache-redirector.jetbrains.com/repo1.maven.org/maven2/io/netty/netty-resolver/4.1.117.Final/netty-resolver-4.1.117.Final.jar",
+)
+
+http_file(
+    name = "io_netty-netty-transport-4_1_117_Final_http",
+    downloaded_file_path = "netty-transport-4.1.117.Final.jar",
+    sha256 = "c07aac2ea55aa42c34fc6b53fbee661e0de077f45483133b6ca297c70a67a44a",
+    url = "https://cache-redirector.jetbrains.com/repo1.maven.org/maven2/io/netty/netty-transport/4.1.117.Final/netty-transport-4.1.117.Final.jar",
+)
+
+http_file(
+    name = "io_netty-netty-transport-classes-epoll-4_1_117_Final_http",
+    downloaded_file_path = "netty-transport-classes-epoll-4.1.117.Final.jar",
+    sha256 = "84a5357f856506d0904767620ea8055c726a1c5fea3c5f2303bf03407375dd41",
+    url = "https://cache-redirector.jetbrains.com/repo1.maven.org/maven2/io/netty/netty-transport-classes-epoll/4.1.117.Final/netty-transport-classes-epoll-4.1.117.Final.jar",
+)
+
+http_file(
+    name = "io_netty-netty-transport-classes-kqueue-4_1_117_Final_http",
+    downloaded_file_path = "netty-transport-classes-kqueue-4.1.117.Final.jar",
+    sha256 = "6ee5fa57947679edd65e81e9fcd850779cecd2f35eced225c515b4207f898bc6",
+    url = "https://cache-redirector.jetbrains.com/repo1.maven.org/maven2/io/netty/netty-transport-classes-kqueue/4.1.117.Final/netty-transport-classes-kqueue-4.1.117.Final.jar",
+)
+
+http_file(
+    name = "io_netty-netty-transport-native-epoll-4_1_117_Final-linux-x86_64_http",
+    downloaded_file_path = "netty-transport-native-epoll-4.1.117.Final-linux-x86_64.jar",
+    sha256 = "2a305c4b6a3206c0d2eabb26140ad4cf8217a2b7a3d3dafaa93d4d7bda97f6e0",
+    url = "https://cache-redirector.jetbrains.com/repo1.maven.org/maven2/io/netty/netty-transport-native-epoll/4.1.117.Final/netty-transport-native-epoll-4.1.117.Final-linux-x86_64.jar",
+)
+
+http_file(
+    name = "io_netty-netty-transport-native-kqueue-4_1_117_Final-osx-x86_64_http",
+    downloaded_file_path = "netty-transport-native-kqueue-4.1.117.Final-osx-x86_64.jar",
+    sha256 = "a9ae366c72e073c6069588a022485cd9c67dc34e4c760287b062ce1e987d5745",
+    url = "https://cache-redirector.jetbrains.com/repo1.maven.org/maven2/io/netty/netty-transport-native-kqueue/4.1.117.Final/netty-transport-native-kqueue-4.1.117.Final-osx-x86_64.jar",
+)
+
+http_file(
+    name = "io_netty-netty-transport-native-unix-common-4_1_117_Final_http",
+    downloaded_file_path = "netty-transport-native-unix-common-4.1.117.Final.jar",
+    sha256 = "97a8b5848bde9d12e80a3ddeb1f3d93bba6d123181aa71524eff2ab8458431ec",
+    url = "https://cache-redirector.jetbrains.com/repo1.maven.org/maven2/io/netty/netty-transport-native-unix-common/4.1.117.Final/netty-transport-native-unix-common-4.1.117.Final.jar",
+)
+
+http_file(
+    name = "io_opencensus-opencensus-api-0_31_1_http",
+    downloaded_file_path = "opencensus-api-0.31.1.jar",
+    sha256 = "f1474d47f4b6b001558ad27b952e35eda5cc7146788877fc52938c6eba24b382",
+    url = "https://cache-redirector.jetbrains.com/repo1.maven.org/maven2/io/opencensus/opencensus-api/0.31.1/opencensus-api-0.31.1.jar",
+)
+
+http_file(
+    name = "io_opentelemetry-opentelemetry-api-1_43_0_http",
+    downloaded_file_path = "opentelemetry-api-1.43.0.jar",
+    sha256 = "4d08915aa1590bd64b3fced39bae06489e3f597c4bf7fa12f413e13c5a98be39",
+    url = "https://cache-redirector.jetbrains.com/repo1.maven.org/maven2/io/opentelemetry/opentelemetry-api/1.43.0/opentelemetry-api-1.43.0.jar",
+)
+
+http_file(
+    name = "io_opentelemetry-opentelemetry-api-incubator-1_43_0-alpha_http",
+    downloaded_file_path = "opentelemetry-api-incubator-1.43.0-alpha.jar",
+    sha256 = "a64d48638cdd4324e5ffab80c85784173f8c5068f059c07d8380f428d7c39ec8",
+    url = "https://cache-redirector.jetbrains.com/repo1.maven.org/maven2/io/opentelemetry/opentelemetry-api-incubator/1.43.0-alpha/opentelemetry-api-incubator-1.43.0-alpha.jar",
+)
+
+http_file(
+    name = "io_opentelemetry-opentelemetry-context-1_43_0_http",
+    downloaded_file_path = "opentelemetry-context-1.43.0.jar",
+    sha256 = "83d54bed8a7aa74a8648d43974c743f470c9ceab3dea57f26a938667a2dc0160",
+    url = "https://cache-redirector.jetbrains.com/repo1.maven.org/maven2/io/opentelemetry/opentelemetry-context/1.43.0/opentelemetry-context-1.43.0.jar",
+)
+
+http_file(
+    name = "io_opentelemetry-opentelemetry-exporter-common-1_43_0_http",
+    downloaded_file_path = "opentelemetry-exporter-common-1.43.0.jar",
+    sha256 = "caa22387a96c962a55a9e2bb8d5cbecacc3e7346c2ad4a5dfb7aed57db3a11c1",
+    url = "https://cache-redirector.jetbrains.com/repo1.maven.org/maven2/io/opentelemetry/opentelemetry-exporter-common/1.43.0/opentelemetry-exporter-common-1.43.0.jar",
+)
+
+http_file(
+    name = "io_opentelemetry-opentelemetry-exporter-otlp-1_43_0_http",
+    downloaded_file_path = "opentelemetry-exporter-otlp-1.43.0.jar",
+    sha256 = "7ccff4614ba4e0efc9f971598bcb1de83aeaa539d8cc0438cb505f8635c84481",
+    url = "https://cache-redirector.jetbrains.com/repo1.maven.org/maven2/io/opentelemetry/opentelemetry-exporter-otlp/1.43.0/opentelemetry-exporter-otlp-1.43.0.jar",
+)
+
+http_file(
+    name = "io_opentelemetry-opentelemetry-exporter-otlp-common-1_43_0_http",
+    downloaded_file_path = "opentelemetry-exporter-otlp-common-1.43.0.jar",
+    sha256 = "bdf3a5f0ae92d9f48b91e0c1bc402043a45e299c2787e949732dda99aba5ce9e",
+    url = "https://cache-redirector.jetbrains.com/repo1.maven.org/maven2/io/opentelemetry/opentelemetry-exporter-otlp-common/1.43.0/opentelemetry-exporter-otlp-common-1.43.0.jar",
+)
+
+http_file(
+    name = "io_opentelemetry-opentelemetry-exporter-sender-okhttp-1_43_0_http",
+    downloaded_file_path = "opentelemetry-exporter-sender-okhttp-1.43.0.jar",
+    sha256 = "ecb043a9d33f41b20d04781c1b331f510e4ad66f30c3df5a9a6804be5902d1f1",
+    url = "https://cache-redirector.jetbrains.com/repo1.maven.org/maven2/io/opentelemetry/opentelemetry-exporter-sender-okhttp/1.43.0/opentelemetry-exporter-sender-okhttp-1.43.0.jar",
+)
+
+http_file(
+    name = "io_opentelemetry_contrib-opentelemetry-gcp-resources-1_37_0-alpha_http",
+    downloaded_file_path = "opentelemetry-gcp-resources-1.37.0-alpha.jar",
+    sha256 = "f7b6baddfbbe57f0e3e1e3cc08eb68bb61c29ef6c17898ce7ce35b1f3029d3e6",
+    url = "https://cache-redirector.jetbrains.com/repo1.maven.org/maven2/io/opentelemetry/contrib/opentelemetry-gcp-resources/1.37.0-alpha/opentelemetry-gcp-resources-1.37.0-alpha.jar",
+)
+
+http_file(
+    name = "io_opentelemetry-opentelemetry-sdk-1_43_0_http",
+    downloaded_file_path = "opentelemetry-sdk-1.43.0.jar",
+    sha256 = "99fd821997190e9fa1a6f6820b8cedd8e38297ab727b3b98db4d86ab518c0155",
+    url = "https://cache-redirector.jetbrains.com/repo1.maven.org/maven2/io/opentelemetry/opentelemetry-sdk/1.43.0/opentelemetry-sdk-1.43.0.jar",
+)
+
+http_file(
+    name = "io_opentelemetry-opentelemetry-sdk-common-1_43_0_http",
+    downloaded_file_path = "opentelemetry-sdk-common-1.43.0.jar",
+    sha256 = "8d0cc91322e85ea6f71dbf5d35f829808958fd0427e0c43aa3fdd2e94e56a48b",
+    url = "https://cache-redirector.jetbrains.com/repo1.maven.org/maven2/io/opentelemetry/opentelemetry-sdk-common/1.43.0/opentelemetry-sdk-common-1.43.0.jar",
+)
+
+http_file(
+    name = "io_opentelemetry-opentelemetry-sdk-extension-autoconfigure-spi-1_43_0_http",
+    downloaded_file_path = "opentelemetry-sdk-extension-autoconfigure-spi-1.43.0.jar",
+    sha256 = "ae0b08fbe8b3146ff2a8e14cc48af418d6f8f808527d00406b0778748cd07f24",
+    url = "https://cache-redirector.jetbrains.com/repo1.maven.org/maven2/io/opentelemetry/opentelemetry-sdk-extension-autoconfigure-spi/1.43.0/opentelemetry-sdk-extension-autoconfigure-spi-1.43.0.jar",
+)
+
+http_file(
+    name = "io_opentelemetry-opentelemetry-sdk-logs-1_43_0_http",
+    downloaded_file_path = "opentelemetry-sdk-logs-1.43.0.jar",
+    sha256 = "5465297bac529a32be7c3e37bc854f1f683df967551cc092397deaa2596f4462",
+    url = "https://cache-redirector.jetbrains.com/repo1.maven.org/maven2/io/opentelemetry/opentelemetry-sdk-logs/1.43.0/opentelemetry-sdk-logs-1.43.0.jar",
+)
+
+http_file(
+    name = "io_opentelemetry-opentelemetry-sdk-metrics-1_43_0_http",
+    downloaded_file_path = "opentelemetry-sdk-metrics-1.43.0.jar",
+    sha256 = "b3cd4906157c559005d6890441d367730c337ad4d860adeee7ceda1106cfc245",
+    url = "https://cache-redirector.jetbrains.com/repo1.maven.org/maven2/io/opentelemetry/opentelemetry-sdk-metrics/1.43.0/opentelemetry-sdk-metrics-1.43.0.jar",
+)
+
+http_file(
+    name = "io_opentelemetry-opentelemetry-sdk-trace-1_43_0_http",
+    downloaded_file_path = "opentelemetry-sdk-trace-1.43.0.jar",
+    sha256 = "7e28072cf33eaa7d5e5f3ab2f8b2e51e54d24e0fe3dae3482769b0f6ff0dfcfc",
+    url = "https://cache-redirector.jetbrains.com/repo1.maven.org/maven2/io/opentelemetry/opentelemetry-sdk-trace/1.43.0/opentelemetry-sdk-trace-1.43.0.jar",
+)
+
+http_file(
+    name = "io_opentelemetry_semconv-opentelemetry-semconv-1_29_0-alpha_http",
+    downloaded_file_path = "opentelemetry-semconv-1.29.0-alpha.jar",
+    sha256 = "a95f1aed7e3f64353ec625c6def72a0caaf06b6c53970f578fdd513dafd995fd",
+    url = "https://cache-redirector.jetbrains.com/repo1.maven.org/maven2/io/opentelemetry/semconv/opentelemetry-semconv/1.29.0-alpha/opentelemetry-semconv-1.29.0-alpha.jar",
+)
+
+http_file(
+    name = "org_reactivestreams-reactive-streams-1_0_4_http",
+    downloaded_file_path = "reactive-streams-1.0.4.jar",
+    sha256 = "f75ca597789b3dac58f61857b9ac2e1034a68fa672db35055a8fb4509e325f28",
+    url = "https://cache-redirector.jetbrains.com/repo1.maven.org/maven2/org/reactivestreams/reactive-streams/1.0.4/reactive-streams-1.0.4.jar",
+)
+
+http_file(
+    name = "io_projectreactor-reactor-core-3_7_2_http",
+    downloaded_file_path = "reactor-core-3.7.2.jar",
+    sha256 = "2c09c49a2f1ce5c65f273c70ca2e7be74cb6eaefc6e57992418cc4459475f1cc",
+    url = "https://cache-redirector.jetbrains.com/repo1.maven.org/maven2/io/projectreactor/reactor-core/3.7.2/reactor-core-3.7.2.jar",
+)
+
+http_file(
+    name = "io_reactivex_rxjava3-rxjava-3_1_10_http",
+    downloaded_file_path = "rxjava-3.1.10.jar",
+    sha256 = "e9f256f9e805572dd5fd45b140db360d7dc444d0c383049b2d3d7ebf05d84aab",
+    url = "https://cache-redirector.jetbrains.com/repo1.maven.org/maven2/io/reactivex/rxjava3/rxjava/3.1.10/rxjava-3.1.10.jar",
+)
+
+http_file(
+    name = "org_yaml-snakeyaml-2_3_http",
+    downloaded_file_path = "snakeyaml-2.3.jar",
+    sha256 = "63a76fe66b652360bd4c2c107e6f0258daa7d4bb492008ba8c26fcd230ff9146",
+    url = "https://cache-redirector.jetbrains.com/repo1.maven.org/maven2/org/yaml/snakeyaml/2.3/snakeyaml-2.3.jar",
+)
+
+http_file(
     name = "com_pngencoder-pngencoder-0_14_0_http",
     downloaded_file_path = "pngencoder-0.14.0.jar",
     sha256 = "79bf02e8f49833dc3433ae1554999dd375075e5ab13447fc1e558857b51baecc",

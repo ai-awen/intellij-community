@@ -1,0 +1,5 @@
+<idea-plugin visibility="internal" package="com.antadmin.assistant">
+  <dependencies>
+    <module name="intellij.libraries.kotlin.reflect"/>
+  </dependencies>
+</idea-plugin>

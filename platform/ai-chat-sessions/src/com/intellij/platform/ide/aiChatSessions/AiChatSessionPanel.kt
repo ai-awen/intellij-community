@@ -8,6 +8,7 @@ import com.intellij.openapi.actionSystem.CommonShortcuts
 import com.intellij.openapi.application.ApplicationManager
 import com.intellij.openapi.project.DumbAwareAction
 import com.intellij.openapi.project.Project
+import com.intellij.openapi.util.Disposer
 import com.intellij.openapi.ui.ComboBox
 import com.intellij.ui.CollectionComboBoxModel
 import com.intellij.ui.InplaceButton
@@ -30,6 +31,8 @@ import java.awt.Dimension
 import java.awt.Font
 import java.awt.Rectangle
 import java.awt.event.ItemEvent
+import java.util.concurrent.Future
+import java.util.concurrent.atomic.AtomicBoolean
 import javax.swing.JComponent
 import javax.swing.JPanel
 import javax.swing.Scrollable
@@ -64,6 +67,8 @@ internal class AiChatSessionPanel(
   private val disposable: Disposable? = null,
   private val client: AiAgentAdkClient = AiAgentAdkClient(),
 ) {
+  private val disposed = AtomicBoolean()
+  private var request: Future<*>? = null
   private val messages: MutableList<AiChatMessage> = initialMessages.toMutableList()
   private var assistantDraftIndex: Int = -1
   private var busy: Boolean = false
@@ -111,6 +116,13 @@ internal class AiChatSessionPanel(
   val component: JComponent
 
   init {
+    if (disposable != null) {
+      Disposer.register(disposable, Disposable {
+        disposed.set(true)
+        request?.cancel(true)
+        ApplicationManager.getApplication().executeOnPooledThread { client.close() }
+      })
+    }
     streamScroller = AiStreamScroller(
       content = stream,
       disposable = disposable,
@@ -215,7 +227,7 @@ internal class AiChatSessionPanel(
     val toolAccessMode = AiAgentAdkProtocol.toolAccessModeOf(
       permissionComboBox.selectedItem as? AiChatPermission ?: AiChatPermission.DEFAULT,
     )
-    ApplicationManager.getApplication().executeOnPooledThread {
+    request = ApplicationManager.getApplication().executeOnPooledThread {
       try {
         val apiKey = settings.apiKey
         if (apiKey.isEmpty()) {
@@ -236,6 +248,7 @@ internal class AiChatSessionPanel(
         client.pullUntilFinish(taskId) { event ->
           when (event.kind) {
             AiAgentStreamEvent.Kind.MARKDOWN,
+            AiAgentStreamEvent.Kind.ERROR,
             AiAgentStreamEvent.Kind.THINKING,
             AiAgentStreamEvent.Kind.THINKING_LOADING,
             AiAgentStreamEvent.Kind.TOOL_CALL,
@@ -245,9 +258,6 @@ internal class AiChatSessionPanel(
               content.apply(event)
               val snapshot = content.messages()
               invokeLater { scheduleAssistantDraft(snapshot) }
-            }
-            AiAgentStreamEvent.Kind.ERROR -> invokeLater {
-              showAssistantError(event.text.ifEmpty { AiChatSessionsBundle.message("editor.error.request.failed") })
             }
             else -> Unit
           }
@@ -274,7 +284,9 @@ internal class AiChatSessionPanel(
   }
 
   private fun invokeLater(block: () -> Unit) {
-    ApplicationManager.getApplication().invokeLater(block)
+    ApplicationManager.getApplication().invokeLater {
+      if (!disposed.get() && !project.isDisposed) block()
+    }
   }
 
   private fun scheduleAssistantDraft(draft: List<AiChatMessage>) {

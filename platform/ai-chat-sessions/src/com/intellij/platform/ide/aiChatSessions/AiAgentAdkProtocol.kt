@@ -33,11 +33,7 @@ internal data class AiAgentStreamEvent(
   }
 }
 
-/**
- * Wire helpers of the Java ADK assistant HTTP API.
- *
- * The client sends the agent settings as request headers. The ADK host uses those values for the model call.
- */
+/** Encodes assistant requests and decodes the existing event protocol. */
 internal object AiAgentAdkProtocol {
   const val HEADER_API_KEY: String = "X-Assistant-Api-Key"
   const val HEADER_MODEL: String = "X-Assistant-Model"

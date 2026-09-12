@@ -690,6 +690,7 @@ notebooks/notebook-ui
 notebooks/visualization
 notebooks/visualization/testFramework
 platform/ai-chat-sessions
+platform/ai-chat-sessions/agent
 platform/analysis-api
 platform/analysis-impl
 platform/backend

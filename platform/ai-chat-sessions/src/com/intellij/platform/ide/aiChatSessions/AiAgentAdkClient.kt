@@ -1,17 +1,30 @@
 // Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license.
 package com.intellij.platform.ide.aiChatSessions
 
-import com.intellij.util.io.HttpRequests
-import java.net.HttpURLConnection
+import com.antadmin.assistant.runtime.Message
+import com.antadmin.assistant.runtime.RunRequest
+import com.antadmin.assistant.runtime.adk.AdkAssistantRuntime
+import com.antadmin.assistant.runtime.adk.OpenAiCompatibleModelResolver
+import com.antadmin.assistant.runtime.adk.WorkspacePromptProvider
+import com.antadmin.assistant.runtime.approval.ConfirmationRegistry
+import com.antadmin.assistant.runtime.spi.Authorization
+import com.antadmin.assistant.runtime.tools.WorkspaceToolProvider
+import com.antadmin.assistant.transport.redis.RedisStreamBackend
+import com.intellij.diagnostic.rethrowControlFlowException
+import com.intellij.util.concurrency.AppExecutorUtil
+import io.lettuce.core.RedisClient
+import io.lettuce.core.RedisURI
+import java.time.Duration
+import java.util.UUID
+import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.atomic.AtomicBoolean
 
-/**
- * Calls the Java ADK assistant HTTP API.
- *
- * The client posts one chat task, then reads the NDJSON pull stream until the protocol finish frame.
- */
-internal class AiAgentAdkClient(
-  private val adkBaseUrl: String = AiAgentAdkProtocol.DEFAULT_ADK_URL,
-) {
+/** Runs ADK in the editor process. Redis retains the existing event protocol. */
+internal class AiAgentAdkClient : AutoCloseable {
+  private val tasks = ConcurrentHashMap<String, AiAgentLocalTask>()
+  private val confirmations = ConfirmationRegistry()
+  private val closed = AtomicBoolean()
+
   fun createTask(
     conversationId: String,
     model: String,
@@ -21,57 +34,99 @@ internal class AiAgentAdkClient(
     workingDirectory: String = "",
     toolAccessMode: String = "",
   ): String {
-    val body = AiAgentAdkProtocol.streamChatBody(conversationId, model, messages, workingDirectory, toolAccessMode)
-    val headers = AiAgentAdkProtocol.headers(apiKey, model, modelBaseUrl)
-    val response = HttpRequests.post(AiAgentAdkProtocol.streamChatUrl(adkBaseUrl), HttpRequests.JSON_CONTENT_TYPE)
-      .gzip(false)
-      .tuner { connection -> applyHeaders(connection as HttpURLConnection, headers) }
-      .connect { request ->
-        request.write(body)
-        request.readString()
-      }
-    return AiAgentAdkProtocol.parseTaskId(response)
-  }
-
-  /** Sends one user decision for a pending tool confirmation. */
-  fun confirmTool(taskId: String, confirmationId: String, confirmed: Boolean) {
-    val body = AiAgentAdkProtocol.toolConfirmationBody(taskId, confirmationId, confirmed)
-    HttpRequests.post(AiAgentAdkProtocol.toolConfirmationUrl(adkBaseUrl), HttpRequests.JSON_CONTENT_TYPE)
-      .gzip(false)
-      .connect { request ->
-        request.write(body)
-        request.readString()
-      }
-  }
-
-  /**
-   * Reads one long-poll stream of the task. [onEvent] receives every protocol event.
-   * The call returns when the stream ends or the protocol finish frame arrives.
-   */
-  fun pullUntilFinish(taskId: String, onEvent: (AiAgentStreamEvent) -> Unit) {
-    val url = AiAgentAdkProtocol.streamPullUrl(adkBaseUrl, taskId, AiAgentAdkProtocol.INITIAL_LAST_ID)
-    HttpRequests.request(url)
-      .gzip(false)
-      .readTimeout(120_000)
-      .connect { request ->
-        request.reader.useLines { lines ->
-          for (line in lines) {
-            val events = AiAgentAdkProtocol.parseNdjsonLine(line)
-            for (event in events) {
-              onEvent(event)
-              if (event.kind == AiAgentStreamEvent.Kind.FINISH || event.kind == AiAgentStreamEvent.Kind.ERROR) {
-                return@connect
-              }
-            }
-          }
-        }
-      }
-  }
-
-  private fun applyHeaders(connection: HttpURLConnection, headers: Map<String, String>) {
-    for ((name, value) in headers) {
-      connection.setRequestProperty(name, value)
+    check(!closed.get())
+    val taskId = "assistant-task-" + UUID.randomUUID()
+    val request = RunRequest.builder()
+      .taskId(taskId)
+      .conversationId(conversationId)
+      .userUid("anonymous")
+      .model(model)
+      .apiKey(apiKey)
+      .baseUrl(modelBaseUrl)
+      .workingDirectory(workingDirectory)
+      .toolAccessMode(toolAccessMode)
+      .messages(messages.map { (role, text) -> Message("", role, text, emptyList(), emptyList(), "", "", emptyMap()) })
+      .build()
+    val redis = RedisClient.create(redisUri())
+    val backend = try {
+      RedisStreamBackend(redis)
     }
+    catch (error: Throwable) {
+      try {
+        rethrowControlFlowException(error)
+        throw IllegalStateException(AiChatSessionsBundle.message("editor.error.redis.unavailable"), error)
+      }
+      finally {
+        redis.shutdown()
+      }
+    }
+    val runtime = AdkAssistantRuntime(
+      OpenAiCompatibleModelResolver(), WorkspaceToolProvider(confirmations), WorkspacePromptProvider(), Authorization.permitAll(),
+    )
+    val task = AiAgentLocalTask(request, backend, runtime) {
+      confirmations.clear(taskId)
+      try {
+        backend.close()
+      }
+      finally {
+        redis.shutdown()
+      }
+    }
+    tasks[taskId] = task
+    try {
+      check(!closed.get())
+      AppExecutorUtil.getAppExecutorService().execute(task.producer)
+    }
+    catch (error: Throwable) {
+      try {
+        rethrowControlFlowException(error)
+        throw error
+      }
+      finally {
+        releaseTask(taskId)
+      }
+    }
+    return taskId
+  }
+
+  /** Delivers a decision to the task that owns the pending tool. */
+  fun confirmTool(taskId: String, confirmationId: String, confirmed: Boolean) {
+    check(tasks.containsKey(taskId) && confirmations.submit(taskId, confirmationId, confirmed)) {
+      AiChatSessionsBundle.message("editor.error.confirmation.expired")
+    }
+  }
+
+  fun pullUntilFinish(taskId: String, onEvent: (AiAgentStreamEvent) -> Unit) {
+    val task = checkNotNull(tasks[taskId])
+    try {
+      task.pullUntilFinish(onEvent)
+    }
+    finally {
+      releaseTask(taskId)
+    }
+  }
+
+  private fun releaseTask(taskId: String) {
+    tasks.remove(taskId)?.close()
+  }
+
+  /** Cancels all owned tasks. Call outside the EDT because Redis shutdown can block. */
+  override fun close() {
+    closed.set(true)
+    for (taskId in tasks.keys) releaseTask(taskId)
+  }
+
+  private fun redisUri(): RedisURI {
+    val environment = System.getenv("ASSISTANT_REDIS_URI")?.takeIf { it.isNotBlank() }
+    val settings = AiAgentSettings.getInstance()
+    val uri = RedisURI.create(environment ?: settings.redisUrl)
+    if (environment == null) {
+      if (settings.redisUsername.isNotEmpty()) uri.username = settings.redisUsername
+      val password = settings.redisPassword
+      if (password.isNotEmpty()) uri.setPassword(password.toCharArray())
+    }
+    uri.timeout = Duration.ofSeconds(5)
+    return uri
   }
 }
 

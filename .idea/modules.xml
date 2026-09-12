@@ -1571,6 +1571,8 @@
       <module fileurl="file://$PROJECT_DIR$/platform/icons-impl/intellij/tests/intellij.platform.icons.impl.intellij.tests.iml" filepath="$PROJECT_DIR$/platform/icons-impl/intellij/tests/intellij.platform.icons.impl.intellij.tests.iml" />
       <module fileurl="file://$PROJECT_DIR$/platform/platform-api/intellij.platform.ide.iml" filepath="$PROJECT_DIR$/platform/platform-api/intellij.platform.ide.iml" />
       <module fileurl="file://$PROJECT_DIR$/platform/ai-chat-sessions/intellij.platform.ide.aiChatSessions.iml" filepath="$PROJECT_DIR$/platform/ai-chat-sessions/intellij.platform.ide.aiChatSessions.iml" />
+      <module fileurl="file://$PROJECT_DIR$/platform/ai-chat-sessions/agent/intellij.platform.ide.aiChatSessions.agent.iml" filepath="$PROJECT_DIR$/platform/ai-chat-sessions/agent/intellij.platform.ide.aiChatSessions.agent.iml" />
+      <module fileurl="file://$PROJECT_DIR$/platform/ai-chat-sessions/agent/intellij.platform.ide.aiChatSessions.agent.tests.iml" filepath="$PROJECT_DIR$/platform/ai-chat-sessions/agent/intellij.platform.ide.aiChatSessions.agent.tests.iml" />
       <module fileurl="file://$PROJECT_DIR$/platform/ai-chat-sessions/intellij.platform.ide.aiChatSessions.tests.iml" filepath="$PROJECT_DIR$/platform/ai-chat-sessions/intellij.platform.ide.aiChatSessions.tests.iml" />
       <module fileurl="file://$PROJECT_DIR$/platform/platform-impl/bootstrap/intellij.platform.ide.bootstrap.iml" filepath="$PROJECT_DIR$/platform/platform-impl/bootstrap/intellij.platform.ide.bootstrap.iml" />
       <module fileurl="file://$PROJECT_DIR$/platform/platform-impl/bootstrap/eel/intellij.platform.ide.bootstrap.eel.iml" filepath="$PROJECT_DIR$/platform/platform-impl/bootstrap/eel/intellij.platform.ide.bootstrap.eel.iml" />

@@ -1,0 +1,894 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module type="JAVA_MODULE" version="4">
+  <component name="NewModuleRootManager" LANGUAGE_LEVEL="JDK_21" inherit-compiler-output="true">
+    <exclude-output />
+    <content url="file://$MODULE_DIR$">
+      <sourceFolder url="file://$MODULE_DIR$/src" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/resources" type="java-resource" />
+    </content>
+    <orderEntry type="inheritedJdk" />
+    <orderEntry type="sourceFolder" forTests="false" />
+    <orderEntry type="library" name="kotlin-stdlib" level="project" />
+    <orderEntry type="module" module-name="intellij.libraries.kotlin.reflect" />
+    <orderEntry type="module-library" exported="">
+      <library name="assistant-google-adk" type="repository">
+        <properties include-transitive-deps="false" maven-id="com.google.adk:google-adk:1.9.0">
+          <verification>
+            <artifact url="file://$MAVEN_REPOSITORY$/com/google/adk/google-adk/1.9.0/google-adk-1.9.0.jar">
+              <sha256sum>011f85cec5496bcf70739152f0bc457712c5edaa6c8a6af7922e535e6f928dbe</sha256sum>
+            </artifact>
+          </verification>
+        </properties>
+        <CLASSES>
+          <root url="jar://$MAVEN_REPOSITORY$/com/google/adk/google-adk/1.9.0/google-adk-1.9.0.jar!/" />
+        </CLASSES>
+        <JAVADOC />
+        <SOURCES />
+      </library>
+    </orderEntry>
+    <orderEntry type="module-library" exported="">
+      <library name="assistant-jackson-module-kotlin" type="repository">
+        <properties include-transitive-deps="false" maven-id="com.fasterxml.jackson.module:jackson-module-kotlin:2.18.2">
+          <verification>
+            <artifact url="file://$MAVEN_REPOSITORY$/com/fasterxml/jackson/module/jackson-module-kotlin/2.18.2/jackson-module-kotlin-2.18.2.jar">
+              <sha256sum>77f373478d7f124717863f9545d64974bb9b3062acd7c0f37ed94a3b70433a01</sha256sum>
+            </artifact>
+          </verification>
+        </properties>
+        <CLASSES>
+          <root url="jar://$MAVEN_REPOSITORY$/com/fasterxml/jackson/module/jackson-module-kotlin/2.18.2/jackson-module-kotlin-2.18.2.jar!/" />
+        </CLASSES>
+        <JAVADOC />
+        <SOURCES />
+      </library>
+    </orderEntry>
+    <orderEntry type="module-library" exported="">
+      <library name="assistant-auto-value-annotations" type="repository">
+        <properties include-transitive-deps="false" maven-id="com.google.auto.value:auto-value-annotations:1.11.0">
+          <verification>
+            <artifact url="file://$MAVEN_REPOSITORY$/com/google/auto/value/auto-value-annotations/1.11.0/auto-value-annotations-1.11.0.jar">
+              <sha256sum>5a055ce4255333b3346e1a8703da5bf8ff049532286fdcd31712d624abe111dd</sha256sum>
+            </artifact>
+          </verification>
+        </properties>
+        <CLASSES>
+          <root url="jar://$MAVEN_REPOSITORY$/com/google/auto/value/auto-value-annotations/1.11.0/auto-value-annotations-1.11.0.jar!/" />
+        </CLASSES>
+        <JAVADOC />
+        <SOURCES />
+      </library>
+    </orderEntry>
+    <orderEntry type="module-library" exported="">
+      <library name="assistant-failureaccess" type="repository">
+        <properties include-transitive-deps="false" maven-id="com.google.guava:failureaccess:1.0.3">
+          <verification>
+            <artifact url="file://$MAVEN_REPOSITORY$/com/google/guava/failureaccess/1.0.3/failureaccess-1.0.3.jar">
+              <sha256sum>cbfc3906b19b8f55dd7cfd6dfe0aa4532e834250d7f080bd8d211a3e246b59cb</sha256sum>
+            </artifact>
+          </verification>
+        </properties>
+        <CLASSES>
+          <root url="jar://$MAVEN_REPOSITORY$/com/google/guava/failureaccess/1.0.3/failureaccess-1.0.3.jar!/" />
+        </CLASSES>
+        <JAVADOC />
+        <SOURCES />
+      </library>
+    </orderEntry>
+    <orderEntry type="module-library" exported="">
+      <library name="assistant-opencensus-api" type="repository">
+        <properties include-transitive-deps="false" maven-id="io.opencensus:opencensus-api:0.31.1">
+          <verification>
+            <artifact url="file://$MAVEN_REPOSITORY$/io/opencensus/opencensus-api/0.31.1/opencensus-api-0.31.1.jar">
+              <sha256sum>f1474d47f4b6b001558ad27b952e35eda5cc7146788877fc52938c6eba24b382</sha256sum>
+            </artifact>
+          </verification>
+        </properties>
+        <CLASSES>
+          <root url="jar://$MAVEN_REPOSITORY$/io/opencensus/opencensus-api/0.31.1/opencensus-api-0.31.1.jar!/" />
+        </CLASSES>
+        <JAVADOC />
+        <SOURCES />
+      </library>
+    </orderEntry>
+    <orderEntry type="module-library" exported="">
+      <library name="assistant-gson" type="repository">
+        <properties include-transitive-deps="false" maven-id="com.google.code.gson:gson:2.11.0">
+          <verification>
+            <artifact url="file://$MAVEN_REPOSITORY$/com/google/code/gson/gson/2.11.0/gson-2.11.0.jar">
+              <sha256sum>57928d6e5a6edeb2abd3770a8f95ba44dce45f3b23b7a9dc2b309c581552a78b</sha256sum>
+            </artifact>
+          </verification>
+        </properties>
+        <CLASSES>
+          <root url="jar://$MAVEN_REPOSITORY$/com/google/code/gson/gson/2.11.0/gson-2.11.0.jar!/" />
+        </CLASSES>
+        <JAVADOC />
+        <SOURCES />
+      </library>
+    </orderEntry>
+    <orderEntry type="module-library" exported="">
+      <library name="assistant-netty-codec-http" type="repository">
+        <properties include-transitive-deps="false" maven-id="io.netty:netty-codec-http:4.1.117.Final">
+          <verification>
+            <artifact url="file://$MAVEN_REPOSITORY$/io/netty/netty-codec-http/4.1.117.Final/netty-codec-http-4.1.117.Final.jar">
+              <sha256sum>a7e19945a6baa86ab285383a0bda632eae7703a889da1d20ea4eaad4c996cc21</sha256sum>
+            </artifact>
+          </verification>
+        </properties>
+        <CLASSES>
+          <root url="jar://$MAVEN_REPOSITORY$/io/netty/netty-codec-http/4.1.117.Final/netty-codec-http-4.1.117.Final.jar!/" />
+        </CLASSES>
+        <JAVADOC />
+        <SOURCES />
+      </library>
+    </orderEntry>
+    <orderEntry type="module-library" exported="">
+      <library name="assistant-netty-transport" type="repository">
+        <properties include-transitive-deps="false" maven-id="io.netty:netty-transport:4.1.117.Final">
+          <verification>
+            <artifact url="file://$MAVEN_REPOSITORY$/io/netty/netty-transport/4.1.117.Final/netty-transport-4.1.117.Final.jar">
+              <sha256sum>c07aac2ea55aa42c34fc6b53fbee661e0de077f45483133b6ca297c70a67a44a</sha256sum>
+            </artifact>
+          </verification>
+        </properties>
+        <CLASSES>
+          <root url="jar://$MAVEN_REPOSITORY$/io/netty/netty-transport/4.1.117.Final/netty-transport-4.1.117.Final.jar!/" />
+        </CLASSES>
+        <JAVADOC />
+        <SOURCES />
+      </library>
+    </orderEntry>
+    <orderEntry type="module-library" exported="">
+      <library name="assistant-netty-codec" type="repository">
+        <properties include-transitive-deps="false" maven-id="io.netty:netty-codec:4.1.117.Final">
+          <verification>
+            <artifact url="file://$MAVEN_REPOSITORY$/io/netty/netty-codec/4.1.117.Final/netty-codec-4.1.117.Final.jar">
+              <sha256sum>0b93f01cff5bc2a64af829ca01c826e8e861a03b96a871fa2a240fa25681df78</sha256sum>
+            </artifact>
+          </verification>
+        </properties>
+        <CLASSES>
+          <root url="jar://$MAVEN_REPOSITORY$/io/netty/netty-codec/4.1.117.Final/netty-codec-4.1.117.Final.jar!/" />
+        </CLASSES>
+        <JAVADOC />
+        <SOURCES />
+      </library>
+    </orderEntry>
+    <orderEntry type="module-library" exported="">
+      <library name="assistant-netty-handler" type="repository">
+        <properties include-transitive-deps="false" maven-id="io.netty:netty-handler:4.1.117.Final">
+          <verification>
+            <artifact url="file://$MAVEN_REPOSITORY$/io/netty/netty-handler/4.1.117.Final/netty-handler-4.1.117.Final.jar">
+              <sha256sum>f3272149099883cf98ad8a2a82a08111a78d17e604aebc094c80592a730fcac5</sha256sum>
+            </artifact>
+          </verification>
+        </properties>
+        <CLASSES>
+          <root url="jar://$MAVEN_REPOSITORY$/io/netty/netty-handler/4.1.117.Final/netty-handler-4.1.117.Final.jar!/" />
+        </CLASSES>
+        <JAVADOC />
+        <SOURCES />
+      </library>
+    </orderEntry>
+    <orderEntry type="module-library" exported="">
+      <library name="assistant-netty-resolver" type="repository">
+        <properties include-transitive-deps="false" maven-id="io.netty:netty-resolver:4.1.117.Final">
+          <verification>
+            <artifact url="file://$MAVEN_REPOSITORY$/io/netty/netty-resolver/4.1.117.Final/netty-resolver-4.1.117.Final.jar">
+              <sha256sum>0f5f7220d34d32751cc624bc9c47afdde7392f0d9551569c90a568309015d796</sha256sum>
+            </artifact>
+          </verification>
+        </properties>
+        <CLASSES>
+          <root url="jar://$MAVEN_REPOSITORY$/io/netty/netty-resolver/4.1.117.Final/netty-resolver-4.1.117.Final.jar!/" />
+        </CLASSES>
+        <JAVADOC />
+        <SOURCES />
+      </library>
+    </orderEntry>
+    <orderEntry type="module-library" exported="">
+      <library name="assistant-netty-transport-native-unix-common" type="repository">
+        <properties include-transitive-deps="false" maven-id="io.netty:netty-transport-native-unix-common:4.1.117.Final">
+          <verification>
+            <artifact url="file://$MAVEN_REPOSITORY$/io/netty/netty-transport-native-unix-common/4.1.117.Final/netty-transport-native-unix-common-4.1.117.Final.jar">
+              <sha256sum>97a8b5848bde9d12e80a3ddeb1f3d93bba6d123181aa71524eff2ab8458431ec</sha256sum>
+            </artifact>
+          </verification>
+        </properties>
+        <CLASSES>
+          <root url="jar://$MAVEN_REPOSITORY$/io/netty/netty-transport-native-unix-common/4.1.117.Final/netty-transport-native-unix-common-4.1.117.Final.jar!/" />
+        </CLASSES>
+        <JAVADOC />
+        <SOURCES />
+      </library>
+    </orderEntry>
+    <orderEntry type="module-library" exported="">
+      <library name="assistant-netty-handler-proxy" type="repository">
+        <properties include-transitive-deps="false" maven-id="io.netty:netty-handler-proxy:4.1.117.Final">
+          <verification>
+            <artifact url="file://$MAVEN_REPOSITORY$/io/netty/netty-handler-proxy/4.1.117.Final/netty-handler-proxy-4.1.117.Final.jar">
+              <sha256sum>6bd8977daec5e30d3f9d286665e4dd20260eb0d3f87b71a492a62f5392daf871</sha256sum>
+            </artifact>
+          </verification>
+        </properties>
+        <CLASSES>
+          <root url="jar://$MAVEN_REPOSITORY$/io/netty/netty-handler-proxy/4.1.117.Final/netty-handler-proxy-4.1.117.Final.jar!/" />
+        </CLASSES>
+        <JAVADOC />
+        <SOURCES />
+      </library>
+    </orderEntry>
+    <orderEntry type="module-library" exported="">
+      <library name="assistant-netty-codec-socks" type="repository">
+        <properties include-transitive-deps="false" maven-id="io.netty:netty-codec-socks:4.1.117.Final">
+          <verification>
+            <artifact url="file://$MAVEN_REPOSITORY$/io/netty/netty-codec-socks/4.1.117.Final/netty-codec-socks-4.1.117.Final.jar">
+              <sha256sum>870bec5ad7650d59bcf610ea8461dc7a4a6dd8f2538cbc024dd0f39b45cad2d7</sha256sum>
+            </artifact>
+          </verification>
+        </properties>
+        <CLASSES>
+          <root url="jar://$MAVEN_REPOSITORY$/io/netty/netty-codec-socks/4.1.117.Final/netty-codec-socks-4.1.117.Final.jar!/" />
+        </CLASSES>
+        <JAVADOC />
+        <SOURCES />
+      </library>
+    </orderEntry>
+    <orderEntry type="module-library" exported="">
+      <library name="assistant-netty-transport-native-epoll" type="repository">
+        <properties include-transitive-deps="false" maven-id="io.netty:netty-transport-native-epoll:4.1.117.Final">
+          <verification>
+            <artifact url="file://$MAVEN_REPOSITORY$/io/netty/netty-transport-native-epoll/4.1.117.Final/netty-transport-native-epoll-4.1.117.Final-linux-x86_64.jar">
+              <sha256sum>2a305c4b6a3206c0d2eabb26140ad4cf8217a2b7a3d3dafaa93d4d7bda97f6e0</sha256sum>
+            </artifact>
+          </verification>
+        </properties>
+        <CLASSES>
+          <root url="jar://$MAVEN_REPOSITORY$/io/netty/netty-transport-native-epoll/4.1.117.Final/netty-transport-native-epoll-4.1.117.Final-linux-x86_64.jar!/" />
+        </CLASSES>
+        <JAVADOC />
+        <SOURCES />
+      </library>
+    </orderEntry>
+    <orderEntry type="module-library" exported="">
+      <library name="assistant-netty-transport-classes-epoll" type="repository">
+        <properties include-transitive-deps="false" maven-id="io.netty:netty-transport-classes-epoll:4.1.117.Final">
+          <verification>
+            <artifact url="file://$MAVEN_REPOSITORY$/io/netty/netty-transport-classes-epoll/4.1.117.Final/netty-transport-classes-epoll-4.1.117.Final.jar">
+              <sha256sum>84a5357f856506d0904767620ea8055c726a1c5fea3c5f2303bf03407375dd41</sha256sum>
+            </artifact>
+          </verification>
+        </properties>
+        <CLASSES>
+          <root url="jar://$MAVEN_REPOSITORY$/io/netty/netty-transport-classes-epoll/4.1.117.Final/netty-transport-classes-epoll-4.1.117.Final.jar!/" />
+        </CLASSES>
+        <JAVADOC />
+        <SOURCES />
+      </library>
+    </orderEntry>
+    <orderEntry type="module-library" exported="">
+      <library name="assistant-netty-transport-native-kqueue" type="repository">
+        <properties include-transitive-deps="false" maven-id="io.netty:netty-transport-native-kqueue:4.1.117.Final">
+          <verification>
+            <artifact url="file://$MAVEN_REPOSITORY$/io/netty/netty-transport-native-kqueue/4.1.117.Final/netty-transport-native-kqueue-4.1.117.Final-osx-x86_64.jar">
+              <sha256sum>a9ae366c72e073c6069588a022485cd9c67dc34e4c760287b062ce1e987d5745</sha256sum>
+            </artifact>
+          </verification>
+        </properties>
+        <CLASSES>
+          <root url="jar://$MAVEN_REPOSITORY$/io/netty/netty-transport-native-kqueue/4.1.117.Final/netty-transport-native-kqueue-4.1.117.Final-osx-x86_64.jar!/" />
+        </CLASSES>
+        <JAVADOC />
+        <SOURCES />
+      </library>
+    </orderEntry>
+    <orderEntry type="module-library" exported="">
+      <library name="assistant-netty-transport-classes-kqueue" type="repository">
+        <properties include-transitive-deps="false" maven-id="io.netty:netty-transport-classes-kqueue:4.1.117.Final">
+          <verification>
+            <artifact url="file://$MAVEN_REPOSITORY$/io/netty/netty-transport-classes-kqueue/4.1.117.Final/netty-transport-classes-kqueue-4.1.117.Final.jar">
+              <sha256sum>6ee5fa57947679edd65e81e9fcd850779cecd2f35eced225c515b4207f898bc6</sha256sum>
+            </artifact>
+          </verification>
+        </properties>
+        <CLASSES>
+          <root url="jar://$MAVEN_REPOSITORY$/io/netty/netty-transport-classes-kqueue/4.1.117.Final/netty-transport-classes-kqueue-4.1.117.Final.jar!/" />
+        </CLASSES>
+        <JAVADOC />
+        <SOURCES />
+      </library>
+    </orderEntry>
+    <orderEntry type="module-library" exported="">
+      <library name="assistant-jackson-databind" type="repository">
+        <properties include-transitive-deps="false" maven-id="tools.jackson.core:jackson-databind:3.0.3">
+          <verification>
+            <artifact url="file://$MAVEN_REPOSITORY$/tools/jackson/core/jackson-databind/3.0.3/jackson-databind-3.0.3.jar">
+              <sha256sum>dfbb79130910decf063125c1e693a39c5ec8fb8b478d7f39671901d47ce7f6a2</sha256sum>
+            </artifact>
+          </verification>
+        </properties>
+        <CLASSES>
+          <root url="jar://$MAVEN_REPOSITORY$/tools/jackson/core/jackson-databind/3.0.3/jackson-databind-3.0.3.jar!/" />
+        </CLASSES>
+        <JAVADOC />
+        <SOURCES />
+      </library>
+    </orderEntry>
+    <orderEntry type="module-library" exported="">
+      <library name="assistant-jackson-core" type="repository">
+        <properties include-transitive-deps="false" maven-id="tools.jackson.core:jackson-core:3.0.3">
+          <verification>
+            <artifact url="file://$MAVEN_REPOSITORY$/tools/jackson/core/jackson-core/3.0.3/jackson-core-3.0.3.jar">
+              <sha256sum>4149bb2b3bbffb5339089174e26f454081e6a01a104d24b22f78a16b948799eb</sha256sum>
+            </artifact>
+          </verification>
+        </properties>
+        <CLASSES>
+          <root url="jar://$MAVEN_REPOSITORY$/tools/jackson/core/jackson-core/3.0.3/jackson-core-3.0.3.jar!/" />
+        </CLASSES>
+        <JAVADOC />
+        <SOURCES />
+      </library>
+    </orderEntry>
+    <orderEntry type="module-library" exported="">
+      <library name="assistant-jackson-dataformat-yaml" type="repository">
+        <properties include-transitive-deps="false" maven-id="tools.jackson.dataformat:jackson-dataformat-yaml:3.0.3">
+          <verification>
+            <artifact url="file://$MAVEN_REPOSITORY$/tools/jackson/dataformat/jackson-dataformat-yaml/3.0.3/jackson-dataformat-yaml-3.0.3.jar">
+              <sha256sum>f194f812dabe781afdd8217adf6f505c114d809e64501882ed92b27a79677778</sha256sum>
+            </artifact>
+          </verification>
+        </properties>
+        <CLASSES>
+          <root url="jar://$MAVEN_REPOSITORY$/tools/jackson/dataformat/jackson-dataformat-yaml/3.0.3/jackson-dataformat-yaml-3.0.3.jar!/" />
+        </CLASSES>
+        <JAVADOC />
+        <SOURCES />
+      </library>
+    </orderEntry>
+    <orderEntry type="module-library" exported="">
+      <library name="assistant-jackson-dataformat-xml" type="repository">
+        <properties include-transitive-deps="false" maven-id="com.fasterxml.jackson.dataformat:jackson-dataformat-xml:2.18.2">
+          <verification>
+            <artifact url="file://$MAVEN_REPOSITORY$/com/fasterxml/jackson/dataformat/jackson-dataformat-xml/2.18.2/jackson-dataformat-xml-2.18.2.jar">
+              <sha256sum>3a5c26f070b9974617f4b103b9561d4f5e3f4f8cc60162d4e0cd3e172c776af5</sha256sum>
+            </artifact>
+          </verification>
+        </properties>
+        <CLASSES>
+          <root url="jar://$MAVEN_REPOSITORY$/com/fasterxml/jackson/dataformat/jackson-dataformat-xml/2.18.2/jackson-dataformat-xml-2.18.2.jar!/" />
+        </CLASSES>
+        <JAVADOC />
+        <SOURCES />
+      </library>
+    </orderEntry>
+    <orderEntry type="module-library" exported="">
+      <library name="assistant-opentelemetry-context" type="repository">
+        <properties include-transitive-deps="false" maven-id="io.opentelemetry:opentelemetry-context:1.43.0">
+          <verification>
+            <artifact url="file://$MAVEN_REPOSITORY$/io/opentelemetry/opentelemetry-context/1.43.0/opentelemetry-context-1.43.0.jar">
+              <sha256sum>83d54bed8a7aa74a8648d43974c743f470c9ceab3dea57f26a938667a2dc0160</sha256sum>
+            </artifact>
+          </verification>
+        </properties>
+        <CLASSES>
+          <root url="jar://$MAVEN_REPOSITORY$/io/opentelemetry/opentelemetry-context/1.43.0/opentelemetry-context-1.43.0.jar!/" />
+        </CLASSES>
+        <JAVADOC />
+        <SOURCES />
+      </library>
+    </orderEntry>
+    <orderEntry type="module-library" exported="">
+      <library name="assistant-opentelemetry-sdk-metrics" type="repository">
+        <properties include-transitive-deps="false" maven-id="io.opentelemetry:opentelemetry-sdk-metrics:1.43.0">
+          <verification>
+            <artifact url="file://$MAVEN_REPOSITORY$/io/opentelemetry/opentelemetry-sdk-metrics/1.43.0/opentelemetry-sdk-metrics-1.43.0.jar">
+              <sha256sum>b3cd4906157c559005d6890441d367730c337ad4d860adeee7ceda1106cfc245</sha256sum>
+            </artifact>
+          </verification>
+        </properties>
+        <CLASSES>
+          <root url="jar://$MAVEN_REPOSITORY$/io/opentelemetry/opentelemetry-sdk-metrics/1.43.0/opentelemetry-sdk-metrics-1.43.0.jar!/" />
+        </CLASSES>
+        <JAVADOC />
+        <SOURCES />
+      </library>
+    </orderEntry>
+    <orderEntry type="module-library" exported="">
+      <library name="assistant-opentelemetry-sdk-common" type="repository">
+        <properties include-transitive-deps="false" maven-id="io.opentelemetry:opentelemetry-sdk-common:1.43.0">
+          <verification>
+            <artifact url="file://$MAVEN_REPOSITORY$/io/opentelemetry/opentelemetry-sdk-common/1.43.0/opentelemetry-sdk-common-1.43.0.jar">
+              <sha256sum>8d0cc91322e85ea6f71dbf5d35f829808958fd0427e0c43aa3fdd2e94e56a48b</sha256sum>
+            </artifact>
+          </verification>
+        </properties>
+        <CLASSES>
+          <root url="jar://$MAVEN_REPOSITORY$/io/opentelemetry/opentelemetry-sdk-common/1.43.0/opentelemetry-sdk-common-1.43.0.jar!/" />
+        </CLASSES>
+        <JAVADOC />
+        <SOURCES />
+      </library>
+    </orderEntry>
+    <orderEntry type="module-library" exported="">
+      <library name="assistant-opentelemetry-sdk-extension-autoconfigure-spi" type="repository">
+        <properties include-transitive-deps="false" maven-id="io.opentelemetry:opentelemetry-sdk-extension-autoconfigure-spi:1.43.0">
+          <verification>
+            <artifact url="file://$MAVEN_REPOSITORY$/io/opentelemetry/opentelemetry-sdk-extension-autoconfigure-spi/1.43.0/opentelemetry-sdk-extension-autoconfigure-spi-1.43.0.jar">
+              <sha256sum>ae0b08fbe8b3146ff2a8e14cc48af418d6f8f808527d00406b0778748cd07f24</sha256sum>
+            </artifact>
+          </verification>
+        </properties>
+        <CLASSES>
+          <root url="jar://$MAVEN_REPOSITORY$/io/opentelemetry/opentelemetry-sdk-extension-autoconfigure-spi/1.43.0/opentelemetry-sdk-extension-autoconfigure-spi-1.43.0.jar!/" />
+        </CLASSES>
+        <JAVADOC />
+        <SOURCES />
+      </library>
+    </orderEntry>
+    <orderEntry type="module-library" exported="">
+      <library name="assistant-opentelemetry-semconv" type="repository">
+        <properties include-transitive-deps="false" maven-id="io.opentelemetry.semconv:opentelemetry-semconv:1.29.0-alpha">
+          <verification>
+            <artifact url="file://$MAVEN_REPOSITORY$/io/opentelemetry/semconv/opentelemetry-semconv/1.29.0-alpha/opentelemetry-semconv-1.29.0-alpha.jar">
+              <sha256sum>a95f1aed7e3f64353ec625c6def72a0caaf06b6c53970f578fdd513dafd995fd</sha256sum>
+            </artifact>
+          </verification>
+        </properties>
+        <CLASSES>
+          <root url="jar://$MAVEN_REPOSITORY$/io/opentelemetry/semconv/opentelemetry-semconv/1.29.0-alpha/opentelemetry-semconv-1.29.0-alpha.jar!/" />
+        </CLASSES>
+        <JAVADOC />
+        <SOURCES />
+      </library>
+    </orderEntry>
+    <orderEntry type="module-library" exported="">
+      <library name="assistant-slf4j-api" type="repository">
+        <properties include-transitive-deps="false" maven-id="org.slf4j:slf4j-api:2.0.16">
+          <verification>
+            <artifact url="file://$MAVEN_REPOSITORY$/org/slf4j/slf4j-api/2.0.16/slf4j-api-2.0.16.jar">
+              <sha256sum>a12578dde1ba00bd9b816d388a0b879928d00bab3c83c240f7013bf4196c579a</sha256sum>
+            </artifact>
+          </verification>
+        </properties>
+        <CLASSES>
+          <root url="jar://$MAVEN_REPOSITORY$/org/slf4j/slf4j-api/2.0.16/slf4j-api-2.0.16.jar!/" />
+        </CLASSES>
+        <JAVADOC />
+        <SOURCES />
+      </library>
+    </orderEntry>
+    <orderEntry type="module-library" exported="">
+      <library name="assistant-opentelemetry-gcp-resources" type="repository">
+        <properties include-transitive-deps="false" maven-id="io.opentelemetry.contrib:opentelemetry-gcp-resources:1.37.0-alpha">
+          <verification>
+            <artifact url="file://$MAVEN_REPOSITORY$/io/opentelemetry/contrib/opentelemetry-gcp-resources/1.37.0-alpha/opentelemetry-gcp-resources-1.37.0-alpha.jar">
+              <sha256sum>f7b6baddfbbe57f0e3e1e3cc08eb68bb61c29ef6c17898ce7ce35b1f3029d3e6</sha256sum>
+            </artifact>
+          </verification>
+        </properties>
+        <CLASSES>
+          <root url="jar://$MAVEN_REPOSITORY$/io/opentelemetry/contrib/opentelemetry-gcp-resources/1.37.0-alpha/opentelemetry-gcp-resources-1.37.0-alpha.jar!/" />
+        </CLASSES>
+        <JAVADOC />
+        <SOURCES />
+      </library>
+    </orderEntry>
+    <orderEntry type="module-library" exported="">
+      <library name="assistant-google-genai" type="repository">
+        <properties include-transitive-deps="false" maven-id="com.google.genai:google-genai:1.58.0">
+          <verification>
+            <artifact url="file://$MAVEN_REPOSITORY$/com/google/genai/google-genai/1.58.0/google-genai-1.58.0.jar">
+              <sha256sum>e9c17f77c17ac74e8aa4d5862c53f9f4fc8161b3a3a54b22f0da340072960152</sha256sum>
+            </artifact>
+          </verification>
+        </properties>
+        <CLASSES>
+          <root url="jar://$MAVEN_REPOSITORY$/com/google/genai/google-genai/1.58.0/google-genai-1.58.0.jar!/" />
+        </CLASSES>
+        <JAVADOC />
+        <SOURCES />
+      </library>
+    </orderEntry>
+    <orderEntry type="module-library" exported="">
+      <library name="assistant-guava" type="repository">
+        <properties include-transitive-deps="false" maven-id="com.google.guava:guava:33.3.1-jre">
+          <verification>
+            <artifact url="file://$MAVEN_REPOSITORY$/com/google/guava/guava/33.3.1-jre/guava-33.3.1-jre.jar">
+              <sha256sum>4bf0e2c5af8e4525c96e8fde17a4f7307f97f8478f11c4c8e35a0e3298ae4e90</sha256sum>
+            </artifact>
+          </verification>
+        </properties>
+        <CLASSES>
+          <root url="jar://$MAVEN_REPOSITORY$/com/google/guava/guava/33.3.1-jre/guava-33.3.1-jre.jar!/" />
+        </CLASSES>
+        <JAVADOC />
+        <SOURCES />
+      </library>
+    </orderEntry>
+    <orderEntry type="module-library" exported="">
+      <library name="assistant-error_prone_annotations" type="repository">
+        <properties include-transitive-deps="false" maven-id="com.google.errorprone:error_prone_annotations:2.47.0">
+          <verification>
+            <artifact url="file://$MAVEN_REPOSITORY$/com/google/errorprone/error_prone_annotations/2.47.0/error_prone_annotations-2.47.0.jar">
+              <sha256sum>5364bc6f22e72e98195e406a58d3ba1c09ffa11dea0729592cb870dc2de4056d</sha256sum>
+            </artifact>
+          </verification>
+        </properties>
+        <CLASSES>
+          <root url="jar://$MAVEN_REPOSITORY$/com/google/errorprone/error_prone_annotations/2.47.0/error_prone_annotations-2.47.0.jar!/" />
+        </CLASSES>
+        <JAVADOC />
+        <SOURCES />
+      </library>
+    </orderEntry>
+    <orderEntry type="module-library" exported="">
+      <library name="assistant-jackson-annotations" type="repository">
+        <properties include-transitive-deps="false" maven-id="com.fasterxml.jackson.core:jackson-annotations:2.18.2">
+          <verification>
+            <artifact url="file://$MAVEN_REPOSITORY$/com/fasterxml/jackson/core/jackson-annotations/2.18.2/jackson-annotations-2.18.2.jar">
+              <sha256sum>581bd61000ef7648943f781ca05689e56d03f6052748365a8e2b3a9b5d3fa32f</sha256sum>
+            </artifact>
+          </verification>
+        </properties>
+        <CLASSES>
+          <root url="jar://$MAVEN_REPOSITORY$/com/fasterxml/jackson/core/jackson-annotations/2.18.2/jackson-annotations-2.18.2.jar!/" />
+        </CLASSES>
+        <JAVADOC />
+        <SOURCES />
+      </library>
+    </orderEntry>
+    <orderEntry type="module-library" exported="">
+      <library name="assistant-jackson-datatype-jdk8" type="repository">
+        <properties include-transitive-deps="false" maven-id="com.fasterxml.jackson.datatype:jackson-datatype-jdk8:2.18.2">
+          <verification>
+            <artifact url="file://$MAVEN_REPOSITORY$/com/fasterxml/jackson/datatype/jackson-datatype-jdk8/2.18.2/jackson-datatype-jdk8-2.18.2.jar">
+              <sha256sum>f30d77f5826b9e9813342e84ab412095ed4ed5cf4fef6f93cebb848cb0fd0294</sha256sum>
+            </artifact>
+          </verification>
+        </properties>
+        <CLASSES>
+          <root url="jar://$MAVEN_REPOSITORY$/com/fasterxml/jackson/datatype/jackson-datatype-jdk8/2.18.2/jackson-datatype-jdk8-2.18.2.jar!/" />
+        </CLASSES>
+        <JAVADOC />
+        <SOURCES />
+      </library>
+    </orderEntry>
+    <orderEntry type="module-library" exported="">
+      <library name="assistant-jackson-datatype-jsr310" type="repository">
+        <properties include-transitive-deps="false" maven-id="com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.18.2">
+          <verification>
+            <artifact url="file://$MAVEN_REPOSITORY$/com/fasterxml/jackson/datatype/jackson-datatype-jsr310/2.18.2/jackson-datatype-jsr310-2.18.2.jar">
+              <sha256sum>e2d202d4606e23aeaf8a5a9632db06f5fefd5b63d251c3f503f9faaa78530e5c</sha256sum>
+            </artifact>
+          </verification>
+        </properties>
+        <CLASSES>
+          <root url="jar://$MAVEN_REPOSITORY$/com/fasterxml/jackson/datatype/jackson-datatype-jsr310/2.18.2/jackson-datatype-jsr310-2.18.2.jar!/" />
+        </CLASSES>
+        <JAVADOC />
+        <SOURCES />
+      </library>
+    </orderEntry>
+    <orderEntry type="module-library" exported="">
+      <library name="assistant-jackson-dataformat-yaml" type="repository">
+        <properties include-transitive-deps="false" maven-id="com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:2.18.2">
+          <verification>
+            <artifact url="file://$MAVEN_REPOSITORY$/com/fasterxml/jackson/dataformat/jackson-dataformat-yaml/2.18.2/jackson-dataformat-yaml-2.18.2.jar">
+              <sha256sum>381a1c0711e4bb88561a6c0008b5a945465628ca07764ccd66a0d97ee07ad612</sha256sum>
+            </artifact>
+          </verification>
+        </properties>
+        <CLASSES>
+          <root url="jar://$MAVEN_REPOSITORY$/com/fasterxml/jackson/dataformat/jackson-dataformat-yaml/2.18.2/jackson-dataformat-yaml-2.18.2.jar!/" />
+        </CLASSES>
+        <JAVADOC />
+        <SOURCES />
+      </library>
+    </orderEntry>
+    <orderEntry type="module-library" exported="">
+      <library name="assistant-snakeyaml" type="repository">
+        <properties include-transitive-deps="false" maven-id="org.yaml:snakeyaml:2.3">
+          <verification>
+            <artifact url="file://$MAVEN_REPOSITORY$/org/yaml/snakeyaml/2.3/snakeyaml-2.3.jar">
+              <sha256sum>63a76fe66b652360bd4c2c107e6f0258daa7d4bb492008ba8c26fcd230ff9146</sha256sum>
+            </artifact>
+          </verification>
+        </properties>
+        <CLASSES>
+          <root url="jar://$MAVEN_REPOSITORY$/org/yaml/snakeyaml/2.3/snakeyaml-2.3.jar!/" />
+        </CLASSES>
+        <JAVADOC />
+        <SOURCES />
+      </library>
+    </orderEntry>
+    <orderEntry type="module-library" exported="">
+      <library name="assistant-jspecify" type="repository">
+        <properties include-transitive-deps="false" maven-id="org.jspecify:jspecify:1.0.0">
+          <verification>
+            <artifact url="file://$MAVEN_REPOSITORY$/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.jar">
+              <sha256sum>1fad6e6be7557781e4d33729d49ae1cdc8fdda6fe477bb0cc68ce351eafdfbab</sha256sum>
+            </artifact>
+          </verification>
+        </properties>
+        <CLASSES>
+          <root url="jar://$MAVEN_REPOSITORY$/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.jar!/" />
+        </CLASSES>
+        <JAVADOC />
+        <SOURCES />
+      </library>
+    </orderEntry>
+    <orderEntry type="module-library" exported="">
+      <library name="assistant-rxjava" type="repository">
+        <properties include-transitive-deps="false" maven-id="io.reactivex.rxjava3:rxjava:3.1.10">
+          <verification>
+            <artifact url="file://$MAVEN_REPOSITORY$/io/reactivex/rxjava3/rxjava/3.1.10/rxjava-3.1.10.jar">
+              <sha256sum>e9f256f9e805572dd5fd45b140db360d7dc444d0c383049b2d3d7ebf05d84aab</sha256sum>
+            </artifact>
+          </verification>
+        </properties>
+        <CLASSES>
+          <root url="jar://$MAVEN_REPOSITORY$/io/reactivex/rxjava3/rxjava/3.1.10/rxjava-3.1.10.jar!/" />
+        </CLASSES>
+        <JAVADOC />
+        <SOURCES />
+      </library>
+    </orderEntry>
+    <orderEntry type="module-library" exported="">
+      <library name="assistant-reactive-streams" type="repository">
+        <properties include-transitive-deps="false" maven-id="org.reactivestreams:reactive-streams:1.0.4">
+          <verification>
+            <artifact url="file://$MAVEN_REPOSITORY$/org/reactivestreams/reactive-streams/1.0.4/reactive-streams-1.0.4.jar">
+              <sha256sum>f75ca597789b3dac58f61857b9ac2e1034a68fa672db35055a8fb4509e325f28</sha256sum>
+            </artifact>
+          </verification>
+        </properties>
+        <CLASSES>
+          <root url="jar://$MAVEN_REPOSITORY$/org/reactivestreams/reactive-streams/1.0.4/reactive-streams-1.0.4.jar!/" />
+        </CLASSES>
+        <JAVADOC />
+        <SOURCES />
+      </library>
+    </orderEntry>
+    <orderEntry type="module-library" exported="">
+      <library name="assistant-reactor-core" type="repository">
+        <properties include-transitive-deps="false" maven-id="io.projectreactor:reactor-core:3.7.2">
+          <verification>
+            <artifact url="file://$MAVEN_REPOSITORY$/io/projectreactor/reactor-core/3.7.2/reactor-core-3.7.2.jar">
+              <sha256sum>2c09c49a2f1ce5c65f273c70ca2e7be74cb6eaefc6e57992418cc4459475f1cc</sha256sum>
+            </artifact>
+          </verification>
+        </properties>
+        <CLASSES>
+          <root url="jar://$MAVEN_REPOSITORY$/io/projectreactor/reactor-core/3.7.2/reactor-core-3.7.2.jar!/" />
+        </CLASSES>
+        <JAVADOC />
+        <SOURCES />
+      </library>
+    </orderEntry>
+    <orderEntry type="module-library" exported="">
+      <library name="assistant-opentelemetry-api" type="repository">
+        <properties include-transitive-deps="false" maven-id="io.opentelemetry:opentelemetry-api:1.43.0">
+          <verification>
+            <artifact url="file://$MAVEN_REPOSITORY$/io/opentelemetry/opentelemetry-api/1.43.0/opentelemetry-api-1.43.0.jar">
+              <sha256sum>4d08915aa1590bd64b3fced39bae06489e3f597c4bf7fa12f413e13c5a98be39</sha256sum>
+            </artifact>
+          </verification>
+        </properties>
+        <CLASSES>
+          <root url="jar://$MAVEN_REPOSITORY$/io/opentelemetry/opentelemetry-api/1.43.0/opentelemetry-api-1.43.0.jar!/" />
+        </CLASSES>
+        <JAVADOC />
+        <SOURCES />
+      </library>
+    </orderEntry>
+    <orderEntry type="module-library" exported="">
+      <library name="assistant-opentelemetry-sdk" type="repository">
+        <properties include-transitive-deps="false" maven-id="io.opentelemetry:opentelemetry-sdk:1.43.0">
+          <verification>
+            <artifact url="file://$MAVEN_REPOSITORY$/io/opentelemetry/opentelemetry-sdk/1.43.0/opentelemetry-sdk-1.43.0.jar">
+              <sha256sum>99fd821997190e9fa1a6f6820b8cedd8e38297ab727b3b98db4d86ab518c0155</sha256sum>
+            </artifact>
+          </verification>
+        </properties>
+        <CLASSES>
+          <root url="jar://$MAVEN_REPOSITORY$/io/opentelemetry/opentelemetry-sdk/1.43.0/opentelemetry-sdk-1.43.0.jar!/" />
+        </CLASSES>
+        <JAVADOC />
+        <SOURCES />
+      </library>
+    </orderEntry>
+    <orderEntry type="module-library" exported="">
+      <library name="assistant-opentelemetry-exporter-otlp" type="repository">
+        <properties include-transitive-deps="false" maven-id="io.opentelemetry:opentelemetry-exporter-otlp:1.43.0">
+          <verification>
+            <artifact url="file://$MAVEN_REPOSITORY$/io/opentelemetry/opentelemetry-exporter-otlp/1.43.0/opentelemetry-exporter-otlp-1.43.0.jar">
+              <sha256sum>7ccff4614ba4e0efc9f971598bcb1de83aeaa539d8cc0438cb505f8635c84481</sha256sum>
+            </artifact>
+          </verification>
+        </properties>
+        <CLASSES>
+          <root url="jar://$MAVEN_REPOSITORY$/io/opentelemetry/opentelemetry-exporter-otlp/1.43.0/opentelemetry-exporter-otlp-1.43.0.jar!/" />
+        </CLASSES>
+        <JAVADOC />
+        <SOURCES />
+      </library>
+    </orderEntry>
+    <orderEntry type="module-library" exported="">
+      <library name="assistant-opentelemetry-exporter-otlp-common" type="repository">
+        <properties include-transitive-deps="false" maven-id="io.opentelemetry:opentelemetry-exporter-otlp-common:1.43.0">
+          <verification>
+            <artifact url="file://$MAVEN_REPOSITORY$/io/opentelemetry/opentelemetry-exporter-otlp-common/1.43.0/opentelemetry-exporter-otlp-common-1.43.0.jar">
+              <sha256sum>bdf3a5f0ae92d9f48b91e0c1bc402043a45e299c2787e949732dda99aba5ce9e</sha256sum>
+            </artifact>
+          </verification>
+        </properties>
+        <CLASSES>
+          <root url="jar://$MAVEN_REPOSITORY$/io/opentelemetry/opentelemetry-exporter-otlp-common/1.43.0/opentelemetry-exporter-otlp-common-1.43.0.jar!/" />
+        </CLASSES>
+        <JAVADOC />
+        <SOURCES />
+      </library>
+    </orderEntry>
+    <orderEntry type="module-library" exported="">
+      <library name="assistant-opentelemetry-exporter-common" type="repository">
+        <properties include-transitive-deps="false" maven-id="io.opentelemetry:opentelemetry-exporter-common:1.43.0">
+          <verification>
+            <artifact url="file://$MAVEN_REPOSITORY$/io/opentelemetry/opentelemetry-exporter-common/1.43.0/opentelemetry-exporter-common-1.43.0.jar">
+              <sha256sum>caa22387a96c962a55a9e2bb8d5cbecacc3e7346c2ad4a5dfb7aed57db3a11c1</sha256sum>
+            </artifact>
+          </verification>
+        </properties>
+        <CLASSES>
+          <root url="jar://$MAVEN_REPOSITORY$/io/opentelemetry/opentelemetry-exporter-common/1.43.0/opentelemetry-exporter-common-1.43.0.jar!/" />
+        </CLASSES>
+        <JAVADOC />
+        <SOURCES />
+      </library>
+    </orderEntry>
+    <orderEntry type="module-library" exported="">
+      <library name="assistant-opentelemetry-exporter-sender-okhttp" type="repository">
+        <properties include-transitive-deps="false" maven-id="io.opentelemetry:opentelemetry-exporter-sender-okhttp:1.43.0">
+          <verification>
+            <artifact url="file://$MAVEN_REPOSITORY$/io/opentelemetry/opentelemetry-exporter-sender-okhttp/1.43.0/opentelemetry-exporter-sender-okhttp-1.43.0.jar">
+              <sha256sum>ecb043a9d33f41b20d04781c1b331f510e4ad66f30c3df5a9a6804be5902d1f1</sha256sum>
+            </artifact>
+          </verification>
+        </properties>
+        <CLASSES>
+          <root url="jar://$MAVEN_REPOSITORY$/io/opentelemetry/opentelemetry-exporter-sender-okhttp/1.43.0/opentelemetry-exporter-sender-okhttp-1.43.0.jar!/" />
+        </CLASSES>
+        <JAVADOC />
+        <SOURCES />
+      </library>
+    </orderEntry>
+    <orderEntry type="module-library" exported="">
+      <library name="assistant-opentelemetry-sdk-logs" type="repository">
+        <properties include-transitive-deps="false" maven-id="io.opentelemetry:opentelemetry-sdk-logs:1.43.0">
+          <verification>
+            <artifact url="file://$MAVEN_REPOSITORY$/io/opentelemetry/opentelemetry-sdk-logs/1.43.0/opentelemetry-sdk-logs-1.43.0.jar">
+              <sha256sum>5465297bac529a32be7c3e37bc854f1f683df967551cc092397deaa2596f4462</sha256sum>
+            </artifact>
+          </verification>
+        </properties>
+        <CLASSES>
+          <root url="jar://$MAVEN_REPOSITORY$/io/opentelemetry/opentelemetry-sdk-logs/1.43.0/opentelemetry-sdk-logs-1.43.0.jar!/" />
+        </CLASSES>
+        <JAVADOC />
+        <SOURCES />
+      </library>
+    </orderEntry>
+    <orderEntry type="module-library" exported="">
+      <library name="assistant-opentelemetry-api-incubator" type="repository">
+        <properties include-transitive-deps="false" maven-id="io.opentelemetry:opentelemetry-api-incubator:1.43.0-alpha">
+          <verification>
+            <artifact url="file://$MAVEN_REPOSITORY$/io/opentelemetry/opentelemetry-api-incubator/1.43.0-alpha/opentelemetry-api-incubator-1.43.0-alpha.jar">
+              <sha256sum>a64d48638cdd4324e5ffab80c85784173f8c5068f059c07d8380f428d7c39ec8</sha256sum>
+            </artifact>
+          </verification>
+        </properties>
+        <CLASSES>
+          <root url="jar://$MAVEN_REPOSITORY$/io/opentelemetry/opentelemetry-api-incubator/1.43.0-alpha/opentelemetry-api-incubator-1.43.0-alpha.jar!/" />
+        </CLASSES>
+        <JAVADOC />
+        <SOURCES />
+      </library>
+    </orderEntry>
+    <orderEntry type="module-library" exported="">
+      <library name="assistant-opentelemetry-sdk-trace" type="repository">
+        <properties include-transitive-deps="false" maven-id="io.opentelemetry:opentelemetry-sdk-trace:1.43.0">
+          <verification>
+            <artifact url="file://$MAVEN_REPOSITORY$/io/opentelemetry/opentelemetry-sdk-trace/1.43.0/opentelemetry-sdk-trace-1.43.0.jar">
+              <sha256sum>7e28072cf33eaa7d5e5f3ab2f8b2e51e54d24e0fe3dae3482769b0f6ff0dfcfc</sha256sum>
+            </artifact>
+          </verification>
+        </properties>
+        <CLASSES>
+          <root url="jar://$MAVEN_REPOSITORY$/io/opentelemetry/opentelemetry-sdk-trace/1.43.0/opentelemetry-sdk-trace-1.43.0.jar!/" />
+        </CLASSES>
+        <JAVADOC />
+        <SOURCES />
+      </library>
+    </orderEntry>
+    <orderEntry type="module-library" exported="">
+      <library name="assistant-netty-buffer" type="repository">
+        <properties include-transitive-deps="false" maven-id="io.netty:netty-buffer:4.1.117.Final">
+          <verification>
+            <artifact url="file://$MAVEN_REPOSITORY$/io/netty/netty-buffer/4.1.117.Final/netty-buffer-4.1.117.Final.jar">
+              <sha256sum>7d01bf0334ffa3ab55f3828bb50188bf9969774a23791a3df1905e53bfeea8f5</sha256sum>
+            </artifact>
+          </verification>
+        </properties>
+        <CLASSES>
+          <root url="jar://$MAVEN_REPOSITORY$/io/netty/netty-buffer/4.1.117.Final/netty-buffer-4.1.117.Final.jar!/" />
+        </CLASSES>
+        <JAVADOC />
+        <SOURCES />
+      </library>
+    </orderEntry>
+    <orderEntry type="module-library" exported="">
+      <library name="assistant-netty-common" type="repository">
+        <properties include-transitive-deps="false" maven-id="io.netty:netty-common:4.1.117.Final">
+          <verification>
+            <artifact url="file://$MAVEN_REPOSITORY$/io/netty/netty-common/4.1.117.Final/netty-common-4.1.117.Final.jar">
+              <sha256sum>5b4e125a341566b24d5030479da475b20ea1f6145bf7b3c3d69fe537088bb4c1</sha256sum>
+            </artifact>
+          </verification>
+        </properties>
+        <CLASSES>
+          <root url="jar://$MAVEN_REPOSITORY$/io/netty/netty-common/4.1.117.Final/netty-common-4.1.117.Final.jar!/" />
+        </CLASSES>
+        <JAVADOC />
+        <SOURCES />
+      </library>
+    </orderEntry>
+    <orderEntry type="module-library" exported="">
+      <library name="assistant-jackson-databind" type="repository">
+        <properties include-transitive-deps="false" maven-id="com.fasterxml.jackson.core:jackson-databind:2.18.2">
+          <verification>
+            <artifact url="file://$MAVEN_REPOSITORY$/com/fasterxml/jackson/core/jackson-databind/2.18.2/jackson-databind-2.18.2.jar">
+              <sha256sum>4b364e6850dc89172fcf1d4dd26b8ff5488eda44ff4657e22dd265203dd5ab3c</sha256sum>
+            </artifact>
+          </verification>
+        </properties>
+        <CLASSES>
+          <root url="jar://$MAVEN_REPOSITORY$/com/fasterxml/jackson/core/jackson-databind/2.18.2/jackson-databind-2.18.2.jar!/" />
+        </CLASSES>
+        <JAVADOC />
+        <SOURCES />
+      </library>
+    </orderEntry>
+    <orderEntry type="module-library" exported="">
+      <library name="assistant-jackson-core" type="repository">
+        <properties include-transitive-deps="false" maven-id="com.fasterxml.jackson.core:jackson-core:2.18.2">
+          <verification>
+            <artifact url="file://$MAVEN_REPOSITORY$/com/fasterxml/jackson/core/jackson-core/2.18.2/jackson-core-2.18.2.jar">
+              <sha256sum>d8054ae7c0d1c2d2f55d28e46026ebe5892881f3fab5f439233184381c3b4a1f</sha256sum>
+            </artifact>
+          </verification>
+        </properties>
+        <CLASSES>
+          <root url="jar://$MAVEN_REPOSITORY$/com/fasterxml/jackson/core/jackson-core/2.18.2/jackson-core-2.18.2.jar!/" />
+        </CLASSES>
+        <JAVADOC />
+        <SOURCES />
+      </library>
+    </orderEntry>
+    <orderEntry type="module-library" exported="">
+      <library name="assistant-lettuce-core" type="repository">
+        <properties include-transitive-deps="false" maven-id="io.lettuce:lettuce-core:6.4.2.RELEASE">
+          <verification>
+            <artifact url="file://$MAVEN_REPOSITORY$/io/lettuce/lettuce-core/6.4.2.RELEASE/lettuce-core-6.4.2.RELEASE.jar">
+              <sha256sum>7add1bbaa54805a6b3fd0fbf206ef87cd17c288677c410173cbb9f6d0c8d601a</sha256sum>
+            </artifact>
+          </verification>
+        </properties>
+        <CLASSES>
+          <root url="jar://$MAVEN_REPOSITORY$/io/lettuce/lettuce-core/6.4.2.RELEASE/lettuce-core-6.4.2.RELEASE.jar!/" />
+        </CLASSES>
+        <JAVADOC />
+        <SOURCES />
+      </library>
+    </orderEntry>
+  </component>
+</module>

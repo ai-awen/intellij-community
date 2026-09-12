@@ -51,6 +51,20 @@ internal class AiAgentSettingsPanel(private val project: Project) {
       comboBox(AiAgentProtocol.entries, textListCellRenderer { it?.displayName })
         .bindItem(form::protocol.toNullableProperty(AiAgentProtocol.OPENAI_COMPATIBLE))
     }
+    group(AiChatSessionsBundle.message("settings.redis.group")) {
+      row(AiChatSessionsBundle.message("settings.redis.url")) {
+        textField().bindText(form::redisUrl).columns(COLUMNS_LARGE).align(AlignX.FILL).resizableColumn()
+          .validationOnApply {
+            if (validRedisUrl(it.text)) null else error(AiChatSessionsBundle.message("settings.redis.url.invalid"))
+          }
+      }
+      row(AiChatSessionsBundle.message("settings.redis.password")) {
+        passwordField().bindText(form::redisPassword).columns(COLUMNS_LARGE).align(AlignX.FILL).resizableColumn()
+      }
+      row(AiChatSessionsBundle.message("settings.redis.username")) {
+        textField().bindText(form::redisUsername).columns(COLUMNS_LARGE).align(AlignX.FILL).resizableColumn()
+      }
+    }
     group(AiChatSessionsBundle.message("settings.models.group")) {
       row {
         cell(createModelsList()).align(Align.FILL)
@@ -77,7 +91,12 @@ internal class AiAgentSettingsPanel(private val project: Project) {
     val protocol = settings.protocol
     val models = settings.models
     val application = ApplicationManager.getApplication()
-    val fill = { apiKey: String ->
+    val redisUrl = settings.redisUrl
+    val redisUsername = settings.redisUsername
+    val fill = { apiKey: String, redisPassword: String ->
+      form.redisUrl = redisUrl
+      form.redisUsername = redisUsername
+      form.redisPassword = redisPassword
       form.baseUrl = baseUrl
       form.apiKey = apiKey
       form.protocol = protocol
@@ -86,12 +105,13 @@ internal class AiAgentSettingsPanel(private val project: Project) {
       component.reset()
     }
     if (application.isUnitTestMode) {
-      fill(settings.apiKey)
+      fill(settings.apiKey, settings.redisPassword)
       return
     }
     application.executeOnPooledThread {
       val apiKey = settings.apiKey
-      application.invokeLater { fill(apiKey) }
+      val redisPassword = settings.redisPassword
+      application.invokeLater { fill(apiKey, redisPassword) }
     }
   }
 
@@ -103,6 +123,13 @@ internal class AiAgentSettingsPanel(private val project: Project) {
   }
 
   private fun persist() {
+    val settings = AiAgentSettings.getInstance()
+    settings.redisUrl = form.redisUrl
+    settings.redisUsername = form.redisUsername
+    val password = form.redisPassword
+    val application = ApplicationManager.getApplication()
+    if (application.isUnitTestMode) settings.redisPassword = password
+    else application.executeOnPooledThread { settings.redisPassword = password }
     AiAgentSettings.getInstance().apply(
       baseUrl = form.baseUrl,
       protocol = form.protocol,
@@ -146,8 +173,24 @@ internal class AiAgentSettingsPanel(private val project: Project) {
   }
 
   private class FormState {
+    var redisUrl: String = ""
+    var redisUsername: String = ""
+    var redisPassword: String = ""
     var baseUrl: String = ""
     var apiKey: String = ""
     var protocol: AiAgentProtocol = AiAgentProtocol.OPENAI_COMPATIBLE
   }
+}
+
+internal fun validRedisUrl(value: String): Boolean {
+  val uri = try {
+    java.net.URI(value.trim())
+  }
+  catch (_: java.net.URISyntaxException) {
+    return false
+  }
+  return uri.scheme in setOf("redis", "rediss") && !uri.host.isNullOrEmpty() &&
+         uri.port in -1..65535 && uri.port != 0 && uri.rawUserInfo?.contains(':') != true &&
+         uri.rawQuery == null && uri.rawFragment == null &&
+         (uri.path.isNullOrEmpty() || uri.path == "/" || uri.path.removePrefix("/").toIntOrNull()?.let { it >= 0 } == true)
 }

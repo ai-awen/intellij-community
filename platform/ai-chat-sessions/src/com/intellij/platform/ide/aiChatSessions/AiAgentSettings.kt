@@ -50,6 +50,8 @@ internal fun interface AiAgentSettingsListener {
 internal class AiAgentSettings : SimplePersistentStateComponent<AiAgentSettings.State>(State()) {
   class State : BaseState() {
     var baseUrl: String? by string("")
+    var redisUrl: String? by string("redis://127.0.0.1:6379/1")
+    var redisUsername: String? by string("")
     var protocol: AiAgentProtocol by enum(AiAgentProtocol.OPENAI_COMPATIBLE)
     var models: MutableList<String> by list()
     var defaultPermission: AiChatPermission by enum(AiChatPermission.DEFAULT)
@@ -60,6 +62,20 @@ internal class AiAgentSettings : SimplePersistentStateComponent<AiAgentSettings.
     get() = state.baseUrl.orEmpty()
     set(value) {
       state.baseUrl = value.trim()
+    }
+
+  var redisUrl: String
+    get() = state.redisUrl.orEmpty()
+    set(value) {
+      state.redisUrl = value.trim()
+    }
+
+  /** Stores the Redis password outside the settings XML. Access this property outside the EDT. */
+  var redisPassword: String
+    get() = PasswordSafe.instance.getPassword(redisCredentials()).orEmpty()
+    set(value) {
+      if (value.isEmpty()) PasswordSafe.instance.set(redisCredentials(), null)
+      else PasswordSafe.instance.setPassword(redisCredentials(), value)
     }
 
   var protocol: AiAgentProtocol
@@ -116,6 +132,12 @@ internal class AiAgentSettings : SimplePersistentStateComponent<AiAgentSettings.
     ApplicationManager.getApplication().messageBus.syncPublisher(TOPIC).settingsChanged()
   }
 
+  var redisUsername: String
+    get() = state.redisUsername.orEmpty()
+    set(value) {
+      state.redisUsername = value.trim()
+    }
+
   private fun persistApiKey(apiKey: String) {
     val write = { this.apiKey = apiKey }
     val application = ApplicationManager.getApplication()
@@ -132,6 +154,8 @@ internal class AiAgentSettings : SimplePersistentStateComponent<AiAgentSettings.
     val TOPIC: Topic<AiAgentSettingsListener> = Topic.create("AiAgentSettings", AiAgentSettingsListener::class.java)
 
     fun getInstance(): AiAgentSettings = service()
+
+    private fun redisCredentials(): CredentialAttributes = CredentialAttributes(generateServiceName("AI Chat", "redis-password"))
 
     private fun credentialAttributes(): CredentialAttributes {
       return CredentialAttributes(generateServiceName("AI Chat", "agent-api-key"))
