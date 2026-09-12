@@ -1,6 +1,22 @@
 // Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license.
 package com.intellij.platform.ide.aiChatSessions
 
+import com.intellij.platform.ide.aiChatSessions.agent.model.*
+import com.intellij.platform.ide.aiChatSessions.agent.service.*
+import com.intellij.platform.ide.aiChatSessions.agent.persistence.*
+import com.intellij.platform.ide.aiChatSessions.agent.runtime.*
+import com.intellij.platform.ide.aiChatSessions.agent.settings.*
+import com.intellij.platform.ide.aiChatSessions.agent.navigation.*
+import com.intellij.platform.ide.aiChatSessions.agent.action.*
+import com.intellij.platform.ide.aiChatSessions.agent.ui.editor.*
+import com.intellij.platform.ide.aiChatSessions.agent.ui.settings.*
+import com.intellij.platform.ide.aiChatSessions.agent.ui.session.*
+import com.intellij.platform.ide.aiChatSessions.agent.ui.markdown.*
+import com.intellij.platform.ide.aiChatSessions.agent.ui.scroll.*
+import com.intellij.platform.ide.aiChatSessions.agent.ui.toolbar.*
+import com.intellij.platform.ide.aiChatSessions.agent.ui.toolwindow.*
+import com.intellij.platform.ide.aiChatSessions.agent.startup.*
+
 import com.antadmin.assistant.protocol.Frames
 import com.antadmin.assistant.runtime.AssistantRuntime
 import com.antadmin.assistant.runtime.RunRequest

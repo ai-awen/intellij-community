@@ -23,22 +23,22 @@
 
   <extensions defaultExtensionNs="com.intellij">
     <toolWindow id="AI Chat" anchor="right" icon="AllIcons.Toolwindows.ToolWindowAskAI"
-                factoryClass="com.intellij.platform.ide.aiChatSessions.AiChatSessionsToolWindowFactory"/>
-    <fileEditorProvider implementation="com.intellij.platform.ide.aiChatSessions.AiChatSessionEditorProvider"/>
-    <fileEditorProvider implementation="com.intellij.platform.ide.aiChatSessions.AiAgentSettingsEditorProvider"/>
-    <postStartupActivity implementation="com.intellij.platform.ide.aiChatSessions.HideToolWindowBarsActivity" order="last"/>
+                factoryClass="com.intellij.platform.ide.aiChatSessions.agent.ui.toolwindow.AiChatSessionsToolWindowFactory"/>
+    <fileEditorProvider implementation="com.intellij.platform.ide.aiChatSessions.agent.ui.editor.AiChatSessionEditorProvider"/>
+    <fileEditorProvider implementation="com.intellij.platform.ide.aiChatSessions.agent.settings.AiAgentSettingsEditorProvider"/>
+    <postStartupActivity implementation="com.intellij.platform.ide.aiChatSessions.agent.startup.HideToolWindowBarsActivity" order="last"/>
   </extensions>
 
   <actions resource-bundle="messages.AiChatSessionsBundle">
-    <action id="main.toolbar.aiChatSessions" class="com.intellij.platform.ide.aiChatSessions.AiChatSessionsToolbarWidgetAction"
+    <action id="main.toolbar.aiChatSessions" class="com.intellij.platform.ide.aiChatSessions.agent.ui.toolbar.AiChatSessionsToolbarWidgetAction"
             icon="AllIcons.Toolwindows.ToolWindowAskAI">
       <add-to-group group-id="MainToolbarLeft" anchor="last"/>
     </action>
-    <action id="AiAgentSettings" class="com.intellij.platform.ide.aiChatSessions.AiAgentSettingsAction"
+    <action id="AiAgentSettings" class="com.intellij.platform.ide.aiChatSessions.agent.action.AiAgentSettingsAction"
             icon="AllIcons.General.Settings">
       <add-to-group group-id="SettingsEntryPointGroup" anchor="first"/>
     </action>
-    <action id="AiChat.DeleteSession" class="com.intellij.platform.ide.aiChatSessions.AiChatDeleteSessionAction"
+    <action id="AiChat.DeleteSession" class="com.intellij.platform.ide.aiChatSessions.agent.action.AiChatDeleteSessionAction"
             icon="AllIcons.General.Remove"/>
   </actions>
 </idea-plugin>

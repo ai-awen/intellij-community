@@ -3,6 +3,22 @@
 
 package com.intellij.platform.ide.aiChatSessions
 
+import com.intellij.platform.ide.aiChatSessions.agent.model.*
+import com.intellij.platform.ide.aiChatSessions.agent.service.*
+import com.intellij.platform.ide.aiChatSessions.agent.persistence.*
+import com.intellij.platform.ide.aiChatSessions.agent.runtime.*
+import com.intellij.platform.ide.aiChatSessions.agent.settings.*
+import com.intellij.platform.ide.aiChatSessions.agent.navigation.*
+import com.intellij.platform.ide.aiChatSessions.agent.action.*
+import com.intellij.platform.ide.aiChatSessions.agent.ui.editor.*
+import com.intellij.platform.ide.aiChatSessions.agent.ui.settings.*
+import com.intellij.platform.ide.aiChatSessions.agent.ui.session.*
+import com.intellij.platform.ide.aiChatSessions.agent.ui.markdown.*
+import com.intellij.platform.ide.aiChatSessions.agent.ui.scroll.*
+import com.intellij.platform.ide.aiChatSessions.agent.ui.toolbar.*
+import com.intellij.platform.ide.aiChatSessions.agent.ui.toolwindow.*
+import com.intellij.platform.ide.aiChatSessions.agent.startup.*
+
 import org.jetbrains.jewel.foundation.ExperimentalJewelApi
 import org.jetbrains.jewel.markdown.InlineMarkdown
 import org.jetbrains.jewel.markdown.MarkdownBlock

@@ -6,10 +6,13 @@ import com.intellij.icons.AllIcons
 import com.intellij.openapi.Disposable
 import com.intellij.openapi.actionSystem.CommonShortcuts
 import com.intellij.openapi.application.ApplicationManager
+import com.intellij.openapi.fileTypes.FileTypeManager
 import com.intellij.openapi.project.DumbAwareAction
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.util.Disposer
+import com.intellij.openapi.util.Iconable
 import com.intellij.openapi.ui.ComboBox
+import com.intellij.openapi.vfs.LocalFileSystem
 import com.intellij.ui.CollectionComboBoxModel
 import com.intellij.ui.InplaceButton
 import com.intellij.ui.JBColor
@@ -21,6 +24,7 @@ import com.intellij.ui.components.JBTextArea
 import com.intellij.ui.components.panels.HorizontalLayout
 import com.intellij.ui.components.panels.VerticalLayout
 import com.intellij.util.Alarm
+import com.intellij.util.IconUtil
 import com.intellij.util.ui.JBFont
 import com.intellij.util.ui.JBUI
 import com.intellij.util.ui.NamedColorUtil
@@ -33,6 +37,7 @@ import java.awt.Rectangle
 import java.awt.event.ItemEvent
 import java.util.concurrent.Future
 import java.util.concurrent.atomic.AtomicBoolean
+import javax.swing.Icon
 import javax.swing.JComponent
 import javax.swing.JPanel
 import javax.swing.Scrollable
@@ -452,7 +457,7 @@ internal class AiChatSessionPanel(
     val heading = JPanel(HorizontalLayout(JBUI.scale(6), SwingConstants.CENTER)).apply {
       isOpaque = false
       add(kindLabel)
-      add(JBLabel(fileName).apply {
+      add(JBLabel(fileName, fileIcon(message.path), SwingConstants.LEFT).apply {
         toolTipText = message.path
       })
       add(createFilePathLink(message.path, message.kind != AiChatFileChangeKind.DELETED))
@@ -471,6 +476,13 @@ internal class AiChatSessionPanel(
       expandAccessibleName = AiChatSessionsBundle.message("editor.tool.expand", message.path),
       collapseAccessibleName = AiChatSessionsBundle.message("editor.tool.collapse", message.path),
     ).component
+  }
+
+  private fun fileIcon(path: String): Icon? {
+    val absolutePath = AiChatFileLocator.resolveFilePath(workingDirectory, path, project.basePath)
+    val file = absolutePath?.let { LocalFileSystem.getInstance().findFileByPath(it) }
+    return file?.let { IconUtil.getIcon(it, Iconable.ICON_FLAG_READ_STATUS, project) }
+      ?: FileTypeManager.getInstance().getFileTypeByFileName(fileNameOf(path)).icon
   }
 
   private fun createApprovalLink(approvalId: String, confirmed: Boolean): ActionLink {
