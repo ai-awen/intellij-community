@@ -12,6 +12,8 @@ import com.intellij.openapi.actionSystem.AnActionEvent
 import com.intellij.openapi.fileEditor.FileEditorManager
 import com.intellij.openapi.fileEditor.FileEditorManagerEvent
 import com.intellij.openapi.fileEditor.FileEditorManagerListener
+import com.intellij.openapi.fileEditor.ex.FileEditorManagerEx
+import com.intellij.openapi.fileEditor.ex.FileEditorOpenRequest
 import com.intellij.openapi.project.DumbAware
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.roots.ProjectRootManager
@@ -71,6 +73,7 @@ internal class AiChatSessionsToolbarWidgetAction : ExpandableComboAction(), Dumb
       override fun afterShow() {
         super.afterShow()
         expandAll()
+        installSessionTreePopupMenu(this)
       }
 
       override fun shouldBeShowing(value: Any?): Boolean {
@@ -81,6 +84,7 @@ internal class AiChatSessionsToolbarWidgetAction : ExpandableComboAction(), Dumb
 
       override fun handleSelect(handleFinalChoices: Boolean, e: MouseEvent?) {
         if (e != null) {
+          if (e.isPopupTrigger || e.button != MouseEvent.BUTTON1) return
           val tree = e.component as? JTree ?: return
           val path = tree.getPathForLocation(e.x, e.y) ?: return
           if (TreeUtil.isLocationInExpandControl(tree, path, e.x, e.y)) {
@@ -149,11 +153,14 @@ private fun sessionDirectories(project: Project): List<AiChatSessionDirectory> {
   return directories.values.toList()
 }
 
-private fun openSession(project: Project, session: AiChatSession) {
-  FileEditorManager.getInstance(project).openFile(AiChatSessionFile(session.id, session.title), true)
+internal fun openSession(project: Project, session: AiChatSession) {
+  FileEditorManagerEx.getInstanceEx(project).openFile(
+    AiChatSessionFile(session.id, session.title),
+    FileEditorOpenRequest(reuseOpen = true, requestFocus = true, selectAsCurrent = true),
+  )
 }
 
-private sealed interface AiChatTreeNode {
+internal sealed interface AiChatTreeNode {
   val title: @Nls String
   val path: String
 
@@ -277,7 +284,7 @@ private class AiChatSessionsTreePopupStep(
   }
 }
 
-private fun treeElement(value: Any?): AiChatTreeNode? {
+internal fun treeElement(value: Any?): AiChatTreeNode? {
   return when (value) {
     is AiChatTreeNode -> value
     is NodeDescriptor<*> -> value.element as? AiChatTreeNode

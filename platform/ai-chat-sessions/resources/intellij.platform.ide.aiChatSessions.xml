@@ -37,5 +37,7 @@
             icon="AllIcons.General.Settings">
       <add-to-group group-id="SettingsEntryPointGroup" anchor="first"/>
     </action>
+    <action id="AiChat.DeleteSession" class="com.intellij.platform.ide.aiChatSessions.AiChatDeleteSessionAction"
+            icon="AllIcons.General.Remove"/>
   </actions>
 </idea-plugin>

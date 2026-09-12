@@ -14,6 +14,15 @@ internal enum class AiChatFileChangeKind {
   CREATED,
   EDITED,
   DELETED,
+  READ,
+}
+
+/** The state of a file-tool approval on a card. */
+internal enum class AiChatApprovalStatus {
+  NONE,
+  PENDING,
+  APPROVED,
+  REJECTED,
 }
 
 /** The state of a tool call in the message stream. */
@@ -36,13 +45,30 @@ internal sealed interface AiChatMessage {
   data class Text(val author: AiChatAuthor, val text: @Nls String) : AiChatMessage
 
   /**
-   * A file that the assistant created, edited, or deleted.
+   * A thought from the assistant. The stream shows it in a separate card.
    *
-   * @param kind tells if the assistant created the file, edited it, or deleted it.
+   * @param itemId the protocol id of the thought. The stream merges frames with this id.
+   * @param text the thought the card shows.
+   * @param streaming true while the protocol still streams this thought.
+   */
+  data class Thinking(
+    val itemId: String,
+    val text: String,
+    val streaming: Boolean,
+  ) : AiChatMessage
+
+  /**
+   * A file that the assistant created, edited, deleted, or read.
+   *
+   * @param kind tells if the assistant created the file, edited it, deleted it, or read it.
    * @param path the path the stream shows. The path is relative to the working directory of the session.
    * @param addedLines the count of the added lines.
    * @param removedLines the count of the removed lines.
    * @param detail extra text the card shows after the user expands the row. An empty value keeps the row closed.
+   * @param toolCallId the protocol id of the files tool call.
+   * @param approvalId the confirmation id of a pending approval.
+   * @param approvalStatus the user decision on the file action.
+   * @param status the state of the tool call.
    */
   data class FileChange(
     val kind: AiChatFileChangeKind,
@@ -50,6 +76,10 @@ internal sealed interface AiChatMessage {
     val addedLines: Int = 0,
     val removedLines: Int = 0,
     val detail: String = "",
+    val toolCallId: String = "",
+    val approvalId: String = "",
+    val approvalStatus: AiChatApprovalStatus = AiChatApprovalStatus.NONE,
+    val status: AiChatToolStatus = AiChatToolStatus.COMPLETED,
   ) : AiChatMessage
 
   /**
@@ -58,11 +88,17 @@ internal sealed interface AiChatMessage {
    * @param commandLine the command line the stream shows.
    * @param output the text the card shows after the user expands the row. An empty value keeps the row closed.
    * @param status the state of the run.
+   * @param toolCallId the protocol id of the terminal tool call.
+   * @param approvalId the confirmation id of a pending approval.
+   * @param approvalStatus the user decision on the command.
    */
   data class Command(
     val commandLine: String,
     val output: String = "",
     val status: AiChatToolStatus = AiChatToolStatus.COMPLETED,
+    val toolCallId: String = "",
+    val approvalId: String = "",
+    val approvalStatus: AiChatApprovalStatus = AiChatApprovalStatus.NONE,
   ) : AiChatMessage
 
   /**

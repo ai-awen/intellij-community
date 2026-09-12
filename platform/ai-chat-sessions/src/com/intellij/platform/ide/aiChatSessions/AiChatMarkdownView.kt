@@ -41,8 +41,10 @@ import org.jetbrains.jewel.markdown.rendering.create
 import java.awt.BorderLayout
 import java.awt.Component
 import java.awt.Dimension
+import java.awt.Rectangle
 import javax.swing.JComponent
 import javax.swing.JPanel
+import javax.swing.Scrollable
 import javax.swing.SwingUtilities
 
 /**
@@ -73,10 +75,20 @@ internal class AiChatMarkdownView(
       isOpaque = false
       minimumSize = Dimension(0, 0)
     }
-    component = object : JPanel(BorderLayout()) {
+    component = object : JPanel(BorderLayout()), Scrollable {
       override fun getPreferredSize(): Dimension = Dimension(widthHint(), measuredHeight)
 
       override fun getMinimumSize(): Dimension = Dimension(0, measuredHeight)
+
+      override fun getPreferredScrollableViewportSize(): Dimension = preferredSize
+
+      override fun getScrollableUnitIncrement(visibleRect: Rectangle, orientation: Int, direction: Int): Int = JBUI.scale(16)
+
+      override fun getScrollableBlockIncrement(visibleRect: Rectangle, orientation: Int, direction: Int): Int = visibleRect.height
+
+      override fun getScrollableTracksViewportWidth(): Boolean = true
+
+      override fun getScrollableTracksViewportHeight(): Boolean = false
     }.apply {
       isOpaque = false
       add(composePanel, BorderLayout.CENTER)
@@ -92,6 +104,9 @@ internal class AiChatMarkdownView(
     if (content.raw == text) return
     content = Content(text, processor.processMarkdownDocument(text))
     component.accessibleContext.accessibleName = accessibleName(text)
+    if (text.isEmpty()) {
+      applyMeasuredHeight(JBUI.scale(16), allowShrink = true)
+    }
   }
 
   private fun widthHint(): Int {
@@ -103,9 +118,10 @@ internal class AiChatMarkdownView(
     return JBUI.scale(200)
   }
 
-  private fun applyMeasuredHeight(height: Int) {
+  private fun applyMeasuredHeight(height: Int, allowShrink: Boolean = false) {
     val next = height.coerceAtLeast(JBUI.scale(16))
-    if (next <= measuredHeight) return
+    if (!allowShrink && next <= measuredHeight) return
+    if (next == measuredHeight) return
     measuredHeight = next
     SwingUtilities.invokeLater {
       component.invalidate()

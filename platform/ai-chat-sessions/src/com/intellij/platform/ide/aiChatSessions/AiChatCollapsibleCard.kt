@@ -90,6 +90,16 @@ internal class AiChatCollapsibleCard(
     applyOpenState(notify = false)
   }
 
+  fun setOpen(open: Boolean) {
+    if (this.open == open) {
+      return
+    }
+    this.open = open && bodyHolder.componentCount > 0
+    applyOpenState(notify = false)
+    component.revalidate()
+    component.repaint()
+  }
+
   private fun toggle() {
     open = !open
     applyOpenState(notify = true)

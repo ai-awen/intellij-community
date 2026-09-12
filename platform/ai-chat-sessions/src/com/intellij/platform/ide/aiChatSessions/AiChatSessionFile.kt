@@ -2,6 +2,7 @@
 package com.intellij.platform.ide.aiChatSessions
 
 import com.intellij.icons.AllIcons
+import com.intellij.openapi.fileEditor.FileEditorManagerKeys
 import com.intellij.openapi.fileTypes.FileType
 import com.intellij.testFramework.LightVirtualFile
 import javax.swing.Icon
@@ -38,6 +39,8 @@ internal class AiChatSessionFile(val sessionId: String, title: String) :
 
   init {
     isWritable = false
+    putUserData(FileEditorManagerKeys.FORBID_TAB_SPLIT, true)
+    putUserData(FileEditorManagerKeys.FORBID_PREVIEW_TAB, true)
   }
 
   override fun equals(other: Any?): Boolean = other is AiChatSessionFile && other.sessionId == sessionId

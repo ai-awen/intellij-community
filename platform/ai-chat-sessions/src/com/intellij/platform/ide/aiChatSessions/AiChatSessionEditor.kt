@@ -49,6 +49,7 @@ internal class AiChatSessionEditor(
     project = project,
     conversationId = session?.id ?: file.sessionId,
     initialMessages = session?.messages ?: emptyList(),
+    workingDirectory = session?.workingDirectory ?: "",
     initialPermission = session?.permission ?: AiChatPermission.DEFAULT,
     initialModelId = session?.modelId ?: "",
     disposable = this,
@@ -56,6 +57,7 @@ internal class AiChatSessionEditor(
 
   init {
     userDataHolder.putUserData(FileEditorManagerKeys.DUMB_AWARE, true)
+    userDataHolder.putUserData(FileEditorManagerKeys.FORBID_PREVIEW_TAB, true)
   }
 
   override fun getFile(): VirtualFile = file

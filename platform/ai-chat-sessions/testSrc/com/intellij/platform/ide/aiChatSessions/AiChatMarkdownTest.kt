@@ -8,6 +8,7 @@ import org.jetbrains.jewel.markdown.InlineMarkdown
 import org.jetbrains.jewel.markdown.MarkdownBlock
 import org.jetbrains.jewel.markdown.extensions.github.alerts.GitHubAlert
 import org.jetbrains.jewel.markdown.extensions.github.strikethrough.GitHubStrikethroughNode
+import org.jetbrains.jewel.ui.icons.AllIconsKeys
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
@@ -81,6 +82,32 @@ internal class AiChatMarkdownTest {
     assertEquals("1", AiChatMarkdown.lineNumberGutter(1))
     assertEquals("1\n2\n3", AiChatMarkdown.lineNumberGutter(3))
     assertEquals(" 9\n10", AiChatMarkdown.lineNumberGutter(10).lines().takeLast(2).joinToString("\n"))
+  }
+
+  @Test
+  fun `language label maps fence aliases`() {
+    assertEquals("JavaScript", AiChatMarkdown.languageLabel("js"))
+    assertEquals("JavaScript", AiChatMarkdown.languageLabel("javascript extra"))
+    assertEquals("Kotlin", AiChatMarkdown.languageLabel("kotlin"))
+    assertEquals("zig", AiChatMarkdown.languageLabel("zig"))
+  }
+
+  @Test
+  fun `language icon uses the file type for known aliases`() {
+    assertEquals(AllIconsKeys.FileTypes.JavaScript, AiChatMarkdown.languageIconKey("js"))
+    assertEquals(AllIconsKeys.Language.Kotlin, AiChatMarkdown.languageIconKey("kotlin extra"))
+    assertEquals(AllIconsKeys.FileTypes.Text, AiChatMarkdown.languageIconKey(""))
+  }
+
+  @Test
+  fun `code body keeps a bounded visible height`() {
+    assertEquals(16, AiChatMarkdown.maxVisibleCodeLines())
+    assertTrue(AiChatMarkdown.lineCount("a\nb\nc") < AiChatMarkdown.maxVisibleCodeLines())
+  }
+
+  @Test
+  fun `thinking body keeps a bounded visible height`() {
+    assertEquals(184, AiChatMarkdown.maxThinkingBodyHeight())
   }
 
   @Test

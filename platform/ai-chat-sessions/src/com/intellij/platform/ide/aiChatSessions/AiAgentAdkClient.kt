@@ -18,8 +18,10 @@ internal class AiAgentAdkClient(
     apiKey: String,
     modelBaseUrl: String,
     messages: List<Pair<String, String>>,
+    workingDirectory: String = "",
+    toolAccessMode: String = "",
   ): String {
-    val body = AiAgentAdkProtocol.streamChatBody(conversationId, model, messages)
+    val body = AiAgentAdkProtocol.streamChatBody(conversationId, model, messages, workingDirectory, toolAccessMode)
     val headers = AiAgentAdkProtocol.headers(apiKey, model, modelBaseUrl)
     val response = HttpRequests.post(AiAgentAdkProtocol.streamChatUrl(adkBaseUrl), HttpRequests.JSON_CONTENT_TYPE)
       .gzip(false)
@@ -29,6 +31,17 @@ internal class AiAgentAdkClient(
         request.readString()
       }
     return AiAgentAdkProtocol.parseTaskId(response)
+  }
+
+  /** Sends one user decision for a pending tool confirmation. */
+  fun confirmTool(taskId: String, confirmationId: String, confirmed: Boolean) {
+    val body = AiAgentAdkProtocol.toolConfirmationBody(taskId, confirmationId, confirmed)
+    HttpRequests.post(AiAgentAdkProtocol.toolConfirmationUrl(adkBaseUrl), HttpRequests.JSON_CONTENT_TYPE)
+      .gzip(false)
+      .connect { request ->
+        request.write(body)
+        request.readString()
+      }
   }
 
   /**

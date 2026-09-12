@@ -14,6 +14,7 @@ import com.intellij.ui.InplaceButton
 import com.intellij.ui.JBColor
 import com.intellij.ui.RoundedLineBorder
 import com.intellij.ui.SimpleListCellRenderer
+import com.intellij.ui.components.ActionLink
 import com.intellij.ui.components.JBLabel
 import com.intellij.ui.components.JBTextArea
 import com.intellij.ui.components.panels.HorizontalLayout
@@ -36,6 +37,7 @@ import javax.swing.SwingConstants
 
 private val COMMAND_OUTPUT_MIN_HEIGHT: Int = JBUI.scale(32)
 private val COMMAND_OUTPUT_MAX_HEIGHT: Int = JBUI.scale(120)
+private val THINKING_BODY_MAX_HEIGHT: Int = JBUI.scale(AiChatMarkdown.maxThinkingBodyHeight())
 
 private val CARD_ARC: Int = JBUI.scale(8)
 private val STREAM_RENDER_DELAY_MS: Long = 50
@@ -56,6 +58,7 @@ internal class AiChatSessionPanel(
   private val project: Project,
   private val conversationId: String,
   initialMessages: List<AiChatMessage>,
+  private val workingDirectory: String = "",
   initialPermission: AiChatPermission = AiChatPermission.DEFAULT,
   initialModelId: String = "",
   private val disposable: Disposable? = null,
@@ -64,9 +67,11 @@ internal class AiChatSessionPanel(
   private val messages: MutableList<AiChatMessage> = initialMessages.toMutableList()
   private var assistantDraftIndex: Int = -1
   private var busy: Boolean = false
-  private var pendingDraft: String? = null
+  private var currentTaskId: String = ""
+  private var pendingDraft: List<AiChatMessage>? = null
   private var applyingConfig: Boolean = false
   private val markdownViews = HashMap<Int, AiChatMarkdownView>()
+  private val thinkingCards = HashMap<Int, ThinkingCard>()
   private val streamRenderAlarm = Alarm(Alarm.ThreadToUse.SWING_THREAD, disposable)
 
   private val stream = MessageStreamPanel()
@@ -170,6 +175,10 @@ internal class AiChatSessionPanel(
     AiChatSessionService.getInstance(project).rememberDefaults(permission, resolved)
   }
 
+  private fun persistMessages() {
+    AiChatSessionService.getInstance(project).replaceMessages(conversationId, messages.toList())
+  }
+
   private fun selectedModelId(): String {
     val defaultLabel = AiChatSessionsBundle.message("editor.model.default")
     return selectedModelId(modelComboBox.selectedItem as? String, AiAgentSettings.getInstance(), defaultLabel)
@@ -182,41 +191,60 @@ internal class AiChatSessionPanel(
       return
     }
     messages.add(AiChatMessage.Text(AiChatAuthor.USER, text))
+    persistMessages()
     inputArea.text = ""
     assistantDraftIndex = -1
     pendingDraft = null
     streamRenderAlarm.cancelAllRequests()
-    setAssistantDraft("")
     streamScroller.scrollToBottom()
     requestAssistant()
   }
 
   private fun requestAssistant() {
     val settings = AiAgentSettings.getInstance()
-    val defaultLabel = AiChatSessionsBundle.message("editor.model.default")
-    val model = selectedModelId(modelComboBox.selectedItem as? String, settings, defaultLabel)
-    val apiKey = settings.apiKey
+    val model = selectedModelId()
     val modelBaseUrl = settings.baseUrl
-    if (apiKey.isEmpty() || model.isEmpty() || modelBaseUrl.isEmpty()) {
+    if (model.isEmpty() || modelBaseUrl.isEmpty()) {
       showAssistantError(AiChatSessionsBundle.message("editor.error.missing.settings"))
       return
     }
     busy = true
     val history = historyMessages(messages)
     val conversation = conversationId
+    val workspace = AiChatFileLocator.resolveWorkingDirectory(workingDirectory, project.basePath)
+    val toolAccessMode = AiAgentAdkProtocol.toolAccessModeOf(
+      permissionComboBox.selectedItem as? AiChatPermission ?: AiChatPermission.DEFAULT,
+    )
     ApplicationManager.getApplication().executeOnPooledThread {
       try {
-        val taskId = client.createTask(conversation, model, apiKey, modelBaseUrl, history)
-        val chunks = LinkedHashMap<String, StringBuilder>()
+        val apiKey = settings.apiKey
+        if (apiKey.isEmpty()) {
+          invokeLater { showAssistantError(AiChatSessionsBundle.message("editor.error.missing.settings")) }
+          return@executeOnPooledThread
+        }
+        val taskId = client.createTask(
+          conversationId = conversation,
+          model = model,
+          apiKey = apiKey,
+          modelBaseUrl = modelBaseUrl,
+          messages = history,
+          workingDirectory = workspace,
+          toolAccessMode = toolAccessMode,
+        )
+        invokeLater { currentTaskId = taskId }
+        val content = AiChatStreamContent()
         client.pullUntilFinish(taskId) { event ->
           when (event.kind) {
-            AiAgentStreamEvent.Kind.MARKDOWN -> {
-              if (event.text.isNotEmpty()) {
-                val key = event.itemId.ifEmpty { "markdown" }
-                chunks.getOrPut(key) { StringBuilder() }.append(event.text)
-                val snapshot = chunks.values.joinToString("")
-                invokeLater { scheduleAssistantDraft(snapshot) }
-              }
+            AiAgentStreamEvent.Kind.MARKDOWN,
+            AiAgentStreamEvent.Kind.THINKING,
+            AiAgentStreamEvent.Kind.THINKING_LOADING,
+            AiAgentStreamEvent.Kind.TOOL_CALL,
+            AiAgentStreamEvent.Kind.TOOL_RESULT,
+            AiAgentStreamEvent.Kind.TOOL_APPROVAL,
+              -> {
+              content.apply(event)
+              val snapshot = content.messages()
+              invokeLater { scheduleAssistantDraft(snapshot) }
             }
             AiAgentStreamEvent.Kind.ERROR -> invokeLater {
               showAssistantError(event.text.ifEmpty { AiChatSessionsBundle.message("editor.error.request.failed") })
@@ -224,6 +252,9 @@ internal class AiChatSessionPanel(
             else -> Unit
           }
         }
+        content.finish()
+        val snapshot = content.messages()
+        invokeLater { scheduleAssistantDraft(snapshot) }
       }
       catch (error: Throwable) {
         rethrowControlFlowException(error)
@@ -234,6 +265,8 @@ internal class AiChatSessionPanel(
       finally {
         invokeLater {
           flushAssistantDraft()
+          persistMessages()
+          currentTaskId = ""
           busy = false
         }
       }
@@ -244,8 +277,8 @@ internal class AiChatSessionPanel(
     ApplicationManager.getApplication().invokeLater(block)
   }
 
-  private fun scheduleAssistantDraft(text: String) {
-    pendingDraft = text
+  private fun scheduleAssistantDraft(draft: List<AiChatMessage>) {
+    pendingDraft = draft
     if (!streamRenderAlarm.isEmpty) {
       return
     }
@@ -253,32 +286,34 @@ internal class AiChatSessionPanel(
   }
 
   private fun flushAssistantDraft() {
-    val text = pendingDraft ?: return
+    val draft = pendingDraft ?: return
     pendingDraft = null
     streamRenderAlarm.cancelAllRequests()
-    setAssistantDraft(text)
+    setAssistantDraft(draft)
   }
 
-  private fun setAssistantDraft(text: String) {
-    if (assistantDraftIndex >= 0 && assistantDraftIndex < messages.size) {
-      messages[assistantDraftIndex] = AiChatMessage.Text(AiChatAuthor.ASSISTANT, text)
+  private fun setAssistantDraft(draft: List<AiChatMessage>) {
+    if (assistantDraftIndex >= 0) {
+      while (messages.size > assistantDraftIndex) {
+        messages.removeAt(messages.lastIndex)
+      }
     }
-    else {
-      messages.add(AiChatMessage.Text(AiChatAuthor.ASSISTANT, text))
-      assistantDraftIndex = messages.lastIndex
+    if (draft.isEmpty()) {
+      assistantDraftIndex = -1
+      render()
+      return
     }
+    assistantDraftIndex = messages.size
+    messages.addAll(draft)
     render()
   }
 
   private fun showAssistantError(text: String) {
-    setAssistantDraft(text)
+    setAssistantDraft(listOf(AiChatMessage.Text(AiChatAuthor.ASSISTANT, text)))
   }
 
   private fun render() {
-    val lastIndex = messages.lastIndex
-    val last = messages.getOrNull(lastIndex)
-    if (last is AiChatMessage.Text && lastIndex == assistantDraftIndex && stream.componentCount == messages.size) {
-      markdownViews[lastIndex]?.setMarkdown(last.text)
+    if (tryUpdateLiveCards()) {
       streamScroller.requestContentSyncAfterLayout()
       return
     }
@@ -288,9 +323,32 @@ internal class AiChatSessionPanel(
       stream.add(createCard(message, index, live))
     }
     markdownViews.keys.retainAll(live)
+    thinkingCards.keys.retainAll(live)
     stream.revalidate()
     stream.repaint()
     streamScroller.requestContentSyncAfterLayout()
+  }
+
+  private fun tryUpdateLiveCards(): Boolean {
+    if (stream.componentCount != messages.size) {
+      return false
+    }
+    for ((index, message) in messages.withIndex()) {
+      when (message) {
+        is AiChatMessage.Text -> {
+          if (index < assistantDraftIndex) continue
+          val view = markdownViews[index] ?: return false
+          view.setMarkdown(message.text)
+        }
+        is AiChatMessage.Thinking -> {
+          if (index < assistantDraftIndex) continue
+          val card = thinkingCards[index] ?: return false
+          card.update(message)
+        }
+        else -> return false
+      }
+    }
+    return true
   }
 
   private fun createInputPanel(): JComponent {
@@ -320,9 +378,21 @@ internal class AiChatSessionPanel(
 
   private fun createCard(message: AiChatMessage, index: Int, live: MutableSet<Int>): JComponent = when (message) {
     is AiChatMessage.Text -> createTextCard(message, index, live)
+    is AiChatMessage.Thinking -> createThinkingCard(message, index, live)
     is AiChatMessage.FileChange -> createFileChangeCard(message)
     is AiChatMessage.Command -> createCommandCard(message)
     is AiChatMessage.Tool -> createToolCard(message)
+  }
+
+  private fun createThinkingCard(message: AiChatMessage.Thinking, index: Int, live: MutableSet<Int>): JComponent {
+    live.add(index)
+    val card = thinkingCards.getOrPut(index) {
+      ThinkingCard(project, message, disposable).also { created ->
+        created.onHeightChanged { streamScroller.requestContentSyncAfterLayout() }
+      }
+    }
+    card.update(message)
+    return card.component
   }
 
   /** The text of the assistant fills the width of the stream. The text of the user comes in a card. */
@@ -332,7 +402,7 @@ internal class AiChatSessionPanel(
       AiChatMarkdownView(
         project = project,
         initialText = message.text,
-        streaming = index == assistantDraftIndex,
+        streaming = assistantDraftIndex >= 0 && index >= assistantDraftIndex,
       ).also { created ->
         created.onHeightChanged { streamScroller.requestContentSyncAfterLayout() }
       }
@@ -362,24 +432,70 @@ internal class AiChatSessionPanel(
         JBLabel(AiChatSessionsBundle.message("editor.file.edited"), AllIcons.Actions.Edit, SwingConstants.LEFT)
       AiChatFileChangeKind.DELETED ->
         JBLabel(AiChatSessionsBundle.message("editor.file.deleted"), AllIcons.Actions.GC, SwingConstants.LEFT)
+      AiChatFileChangeKind.READ ->
+        JBLabel(AiChatSessionsBundle.message("editor.file.read"), AllIcons.FileTypes.Any_type, SwingConstants.LEFT)
     }
     kindLabel.foreground = NamedColorUtil.getInactiveTextColor()
+    val fileName = fileNameOf(message.path)
     val heading = JPanel(HorizontalLayout(JBUI.scale(6), SwingConstants.CENTER)).apply {
       isOpaque = false
       add(kindLabel)
-      add(JBLabel(message.path).apply { toolTipText = message.path })
-      if (message.kind != AiChatFileChangeKind.DELETED) {
+      add(JBLabel(fileName).apply {
+        toolTipText = message.path
+      })
+      add(createFilePathLink(message.path, message.kind != AiChatFileChangeKind.DELETED))
+      if (message.kind != AiChatFileChangeKind.READ) {
         add(createLinesLabel(AiChatSessionsBundle.message("editor.lines.added", message.addedLines), ADDED_LINES_COLOR))
         add(createLinesLabel(AiChatSessionsBundle.message("editor.lines.removed", message.removedLines), REMOVED_LINES_COLOR))
       }
+      if (message.approvalStatus == AiChatApprovalStatus.PENDING) {
+        add(createApprovalLink(message.approvalId, confirmed = true))
+        add(createApprovalLink(message.approvalId, confirmed = false))
+      }
     }
-    val body = if (message.detail.isNotEmpty()) createOutputArea(message.detail) else null
     return AiChatCollapsibleCard(
       header = heading,
-      body = body,
+      body = null,
       expandAccessibleName = AiChatSessionsBundle.message("editor.tool.expand", message.path),
       collapseAccessibleName = AiChatSessionsBundle.message("editor.tool.collapse", message.path),
     ).component
+  }
+
+  private fun createApprovalLink(approvalId: String, confirmed: Boolean): ActionLink {
+    val text = if (confirmed) {
+      AiChatSessionsBundle.message("editor.tool.approve")
+    }
+    else {
+      AiChatSessionsBundle.message("editor.tool.reject")
+    }
+    return ActionLink(text) {
+      confirmTool(approvalId, confirmed)
+    }.apply {
+      accessibleContext.accessibleName = if (confirmed) {
+        AiChatSessionsBundle.message("editor.tool.approve.accessible.name")
+      }
+      else {
+        AiChatSessionsBundle.message("editor.tool.reject.accessible.name")
+      }
+    }
+  }
+
+  private fun confirmTool(approvalId: String, confirmed: Boolean) {
+    val taskId = currentTaskId
+    if (taskId.isEmpty() || approvalId.isEmpty()) {
+      return
+    }
+    ApplicationManager.getApplication().executeOnPooledThread {
+      try {
+        client.confirmTool(taskId, approvalId, confirmed)
+      }
+      catch (error: Throwable) {
+        rethrowControlFlowException(error)
+        invokeLater {
+          showAssistantError(error.message ?: AiChatSessionsBundle.message("editor.error.request.failed"))
+        }
+      }
+    }
   }
 
   /**
@@ -395,6 +511,11 @@ internal class AiChatSessionPanel(
         foreground = NamedColorUtil.getInactiveTextColor()
         toolTipText = message.commandLine
       })
+      add(JBLabel(statusText(message.status)).apply { font = JBFont.small() })
+      if (message.approvalStatus == AiChatApprovalStatus.PENDING) {
+        add(createApprovalLink(message.approvalId, confirmed = true))
+        add(createApprovalLink(message.approvalId, confirmed = false))
+      }
     }
     val body = if (message.output.isNotEmpty()) createCommandOutput(message.output) else null
     return AiChatCollapsibleCard(
@@ -462,11 +583,108 @@ internal class AiChatSessionPanel(
     font = JBUI.Fonts.create(Font.MONOSPACED, JBFont.small().size)
   }
 
+  private fun createFilePathLink(path: String, locatable: Boolean): JComponent {
+    if (!locatable) {
+      return JBLabel(path).apply { toolTipText = path }
+    }
+    return ActionLink(path) {
+      AiChatFileLocator.locate(project, workingDirectory, path)
+    }.apply {
+      toolTipText = path
+      accessibleContext.accessibleName = AiChatSessionsBundle.message("editor.file.locate.accessible.name", path)
+    }
+  }
+
   private fun createLinesLabel(text: @Nls String, color: Color): JBLabel = JBLabel(text).apply {
     font = JBFont.small()
     foreground = color
   }
 
+}
+
+internal fun fileNameOf(path: String): String {
+  val normalized = AiChatSessionTree.normalizePath(path)
+  if (normalized.isEmpty()) return path
+  return normalized.substringAfterLast('/').ifEmpty { normalized }
+}
+
+private class ThinkingCard(
+  project: Project,
+  initial: AiChatMessage.Thinking,
+  disposable: Disposable?,
+) {
+  private var streaming: Boolean = initial.streaming
+  private var heightCallback: ((Int) -> Unit)? = null
+  private val title = JBLabel(thinkingTitle(initial.streaming), AllIcons.Actions.IntentionBulb, SwingConstants.LEFT).apply {
+    foreground = NamedColorUtil.getInactiveTextColor()
+  }
+  private val markdown = AiChatMarkdownView(project, initial.text, streaming = initial.streaming)
+  private val nestedScroller = AiStreamScroller(
+    content = markdown.component,
+    disposable = disposable,
+    autoScroll = { streaming },
+    containOverscroll = true,
+  )
+  private val body = object : JPanel(BorderLayout()) {
+    init {
+      isOpaque = false
+      border = JBUI.Borders.empty(4, 10, 8, 10)
+      add(nestedScroller.component, BorderLayout.CENTER)
+    }
+
+    override fun getPreferredSize(): Dimension {
+      val contentHeight = markdown.component.preferredSize.height
+      val height = if (contentHeight <= 0) {
+        JBUI.scale(16)
+      }
+      else {
+        contentHeight.coerceIn(JBUI.scale(16), THINKING_BODY_MAX_HEIGHT)
+      }
+      return Dimension(super.getPreferredSize().width.coerceAtLeast(JBUI.scale(120)), height)
+    }
+
+    override fun getMinimumSize(): Dimension = Dimension(0, JBUI.scale(16))
+  }
+  private val card = AiChatCollapsibleCard(
+    header = title,
+    body = body,
+    expandAccessibleName = AiChatSessionsBundle.message("editor.thinking.expand"),
+    collapseAccessibleName = AiChatSessionsBundle.message("editor.thinking.collapse"),
+    initiallyOpen = initial.streaming || initial.text.isNotEmpty(),
+  )
+
+  val component: JComponent = card.component
+
+  init {
+    markdown.onHeightChanged {
+      body.revalidate()
+      nestedScroller.requestContentSyncAfterLayout()
+      heightCallback?.invoke(it)
+    }
+  }
+
+  fun onHeightChanged(callback: (Int) -> Unit) {
+    heightCallback = callback
+  }
+
+  fun update(message: AiChatMessage.Thinking) {
+    streaming = message.streaming
+    title.text = thinkingTitle(message.streaming)
+    markdown.setMarkdown(message.text)
+    card.setOpen(true)
+    body.invalidate()
+    body.revalidate()
+    nestedScroller.requestContentSyncAfterLayout()
+  }
+}
+
+private fun thinkingTitle(streaming: Boolean): @Nls String {
+  return if (streaming) {
+    AiChatSessionsBundle.message("editor.thinking.running")
+  }
+  else {
+    AiChatSessionsBundle.message("editor.thinking.completed")
+  }
 }
 
 /**

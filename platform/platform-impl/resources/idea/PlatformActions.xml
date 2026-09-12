@@ -840,16 +840,12 @@
     <group id="MainToolbarNewUI">
       <group id="MainToolbarLeft" searchable="false">
         <reference ref="main.toolbar.Project"/>
-        <group id="MainToolbarGeneralActionsGroup" searchable="false">
-          <separator/>
-        </group>
+        <group id="MainToolbarGeneralActionsGroup" searchable="false"/>
       </group>
       <group id="MainToolbarCenter" searchable="false">
         <reference ref="main.toolbar.Filename"/>
       </group>
       <group id="MainToolbarRight" searchable="false">
-        <reference ref="main.toolbar.Notifications"/>
-        <reference ref="SearchEverywhere"/>
         <reference ref="SettingsEntryPoint"/>
       </group>
     </group>

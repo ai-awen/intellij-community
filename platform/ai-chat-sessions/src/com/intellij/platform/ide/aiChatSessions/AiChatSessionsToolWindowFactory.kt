@@ -3,7 +3,6 @@ package com.intellij.platform.ide.aiChatSessions
 
 import com.intellij.icons.AllIcons
 import com.intellij.openapi.Disposable
-import com.intellij.openapi.fileEditor.FileEditorManager
 import com.intellij.openapi.project.DumbAware
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.wm.ToolWindow
@@ -12,7 +11,6 @@ import com.intellij.ui.CollectionListModel
 import com.intellij.ui.DoubleClickListener
 import com.intellij.ui.ScrollPaneFactory
 import com.intellij.ui.SimpleListCellRenderer
-import com.intellij.ui.components.JBList
 import com.intellij.ui.content.ContentFactory
 import com.intellij.util.ui.components.BorderLayoutPanel
 import java.awt.event.MouseEvent
@@ -40,7 +38,7 @@ internal class AiChatSessionsToolWindowFactory : ToolWindowFactory, DumbAware {
 private class AiChatSessionsPanel(private val project: Project) : BorderLayoutPanel(), Disposable {
   private val service = AiChatSessionService.getInstance(project)
   private val model = CollectionListModel<AiChatSession>()
-  private val list = JBList(model)
+  private val list = AiChatSessionList(project, model)
   private val serviceListener: () -> Unit = { refresh() }
 
   init {
@@ -58,6 +56,7 @@ private class AiChatSessionsPanel(private val project: Project) : BorderLayoutPa
         return true
       }
     }.installOn(list)
+    installSessionListPopupMenu(list)
 
     addToCenter(ScrollPaneFactory.createScrollPane(list, true))
     refresh()
@@ -65,7 +64,7 @@ private class AiChatSessionsPanel(private val project: Project) : BorderLayoutPa
   }
 
   private fun openSession(session: AiChatSession) {
-    FileEditorManager.getInstance(project).openFile(AiChatSessionFile(session.id, session.title), true)
+    openSession(project, session)
   }
 
   private fun refresh() {

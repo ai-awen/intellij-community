@@ -6,6 +6,7 @@ import com.intellij.testFramework.junit5.fixture.projectFixture
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNotEquals
+import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 
@@ -86,6 +87,29 @@ internal class AiChatSessionServiceTest {
     assertEquals("gpt-4o", service.findById(first.id)?.modelId)
     assertEquals(AiChatPermission.DEFAULT, service.findById(second.id)?.permission)
     assertEquals("claude-3", service.findById(second.id)?.modelId)
+  }
+
+  @Test
+  fun `removeSession drops the session from the list`() {
+    val service = AiChatSessionService.getInstance(project)
+    val first = service.addSession("one")
+    val second = service.addSession("two")
+
+    service.removeSession(first.id)
+
+    assertNull(service.findById(first.id))
+    assertEquals(second, service.findById(second.id))
+    assertEquals(listOf(second.id), service.sessions.map { it.id })
+  }
+
+  @Test
+  fun `removeSession is a no-op for a missing id`() {
+    val service = AiChatSessionService.getInstance(project)
+    val first = service.addSession("one")
+
+    service.removeSession("missing")
+
+    assertEquals(listOf(first.id), service.sessions.map { it.id })
   }
 
   private fun resetDefaults() {

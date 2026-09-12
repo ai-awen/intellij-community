@@ -2483,12 +2483,12 @@
 [group MainToolbarCenter]
   main.toolbar.Filename
 [group MainToolbarGeneralActionsGroup]
-  <separator>
 [group MainToolbarLeft]
   main.toolbar.Project
   MainToolbarVCSGroup
   tasks.switch
   MainToolbarGeneralActionsGroup
+  main.toolbar.aiChatSessions
 [group MainToolbarNewUI]
   MainToolbarLeft
   MainToolbarCenter
@@ -2507,9 +2507,6 @@
   MainToolbarQuickActions.Run
   MainToolbarQuickActions.GeneralLast
 [group MainToolbarRight]
-  ExecutionTargetsToolbarGroup
-  NewUiRunWidget
-  SearchEverywhere
   SettingsEntryPoint
   IdeUpdateToolbarWidget
 [group MarkFileAs]
@@ -2999,6 +2996,7 @@
   Git.Toolbar.ShowMoreActions
 [group SettingsEntryPoint]
 [group SettingsEntryPointGroup]
+  AiAgentSettings
   RunAnything
   <separator>
   ShowProjectStructureSettings
@@ -3347,8 +3345,7 @@
   <separator>
   CreateDesktopEntry
 [group WelcomeScreen.QuickStart]
-  WelcomeScreen.DefaultNewProjectActionGroup
-  WelcomeScreen.OpenProject
+  WelcomeScreen.OpenFolder
   Vcs.VcsClone
   WelcomeScreen.QuickStart.Platform
 [group WelcomeScreen.QuickStart.EmptyState]

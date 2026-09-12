@@ -1,6 +1,7 @@
 // Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license.
 package com.intellij.platform.ide.aiChatSessions
 
+import com.intellij.openapi.application.ApplicationManager
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.ui.DialogPanel
 import com.intellij.openapi.ui.Messages
@@ -72,11 +73,26 @@ internal class AiAgentSettingsPanel(private val project: Project) {
 
   fun reset() {
     val settings = AiAgentSettings.getInstance()
-    form.baseUrl = settings.baseUrl
-    form.apiKey = settings.apiKey
-    form.protocol = settings.protocol
-    resetModels()
-    component.reset()
+    val baseUrl = settings.baseUrl
+    val protocol = settings.protocol
+    val models = settings.models
+    val application = ApplicationManager.getApplication()
+    val fill = { apiKey: String ->
+      form.baseUrl = baseUrl
+      form.apiKey = apiKey
+      form.protocol = protocol
+      modelsModel.removeAll()
+      modelsModel.add(models)
+      component.reset()
+    }
+    if (application.isUnitTestMode) {
+      fill(settings.apiKey)
+      return
+    }
+    application.executeOnPooledThread {
+      val apiKey = settings.apiKey
+      application.invokeLater { fill(apiKey) }
+    }
   }
 
   private fun save() {

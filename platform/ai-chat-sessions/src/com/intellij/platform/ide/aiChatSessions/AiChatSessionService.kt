@@ -1,8 +1,10 @@
 // Copyright 2000-2026 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license.
 package com.intellij.platform.ide.aiChatSessions
 
+import com.intellij.openapi.application.ApplicationManager
 import com.intellij.openapi.components.Service
 import com.intellij.openapi.components.service
+import com.intellij.openapi.fileEditor.FileEditorManager
 import com.intellij.openapi.project.Project
 import org.jetbrains.annotations.Nls
 import java.util.UUID
@@ -11,25 +13,27 @@ import java.util.concurrent.CopyOnWriteArrayList
 /**
  * Holds the AI chat sessions of the project.
  *
- * The store is in memory only. A later change replaces [sessions] with the real session source and keeps the same API,
- * so the tool window and the editor need no change.
+ * The list lives in [AiChatSessionStore]. Each session body lives in [AiChatSessionBodyStore].
  */
 @Service(Service.Level.PROJECT)
-internal class AiChatSessionService {
+internal class AiChatSessionService(private val project: Project) {
+  private val metadata: AiChatSessionStore = AiChatSessionStore.getInstance(project)
+  private val bodies: AiChatSessionBodyStore = AiChatSessionBodyStore(project)
   private val listeners = CopyOnWriteArrayList<() -> Unit>()
 
   @Volatile
-  var sessions: List<AiChatSession> = placeholderSessions()
+  var sessions: List<AiChatSession> = loadSessions()
     private set
 
   fun findById(id: String): AiChatSession? = sessions.find { it.id == id }
 
-  /** Replaces the whole list and tells every listener. */
+  /** Replaces the whole list, writes the store, and tells every listener. */
   fun setSessions(sessions: List<AiChatSession>) {
-    this.sessions = sessions.sortedByDescending { it.updatedAtMillis }
-    for (listener in listeners) {
-      listener()
-    }
+    val previousIds = this.sessions.map { it.id }.toSet()
+    val next = sessions.sortedByDescending { it.updatedAtMillis }
+    this.sessions = next
+    persist(previousIds, next)
+    notifyListeners()
   }
 
   /**
@@ -49,6 +53,42 @@ internal class AiChatSessionService {
     )
     setSessions(sessions + session)
     return session
+  }
+
+  /**
+   * Replaces the messages of the session with [id] and writes the session body.
+   *
+   * A missing session is a no-op. The call does not write during a stream token.
+   */
+  fun replaceMessages(id: String, messages: List<AiChatMessage>) {
+    val existing = findById(id) ?: return
+    if (existing.messages == messages) return
+    setSessions(sessions.map { session ->
+      if (session.id == id) {
+        session.copy(messages = messages.toList(), updatedAtMillis = System.currentTimeMillis())
+      }
+      else {
+        session
+      }
+    })
+  }
+
+  /**
+   * Drops the session with [id] from the list and closes the matching editor tab.
+   *
+   * A missing session is a no-op. Closing the editor tab does not delete the session.
+   */
+  fun removeSession(id: String) {
+    if (findById(id) == null) return
+    setSessions(sessions.filter { it.id != id })
+    val file = AiChatSessionFile(id, "")
+    val application = ApplicationManager.getApplication()
+    if (application.isDispatchThread) {
+      FileEditorManager.getInstance(project).closeFile(file)
+    }
+    else {
+      application.invokeLater { FileEditorManager.getInstance(project).closeFile(file) }
+    }
   }
 
   /**
@@ -84,69 +124,41 @@ internal class AiChatSessionService {
     listeners.remove(listener)
   }
 
+  private fun persist(previousIds: Set<String>, next: List<AiChatSession>) {
+    metadata.replaceAll(next)
+    val nextIds = next.map { it.id }.toSet()
+    for (session in next) {
+      bodies.save(session)
+    }
+    for (id in previousIds - nextIds) {
+      bodies.delete(id)
+    }
+  }
+
+  private fun notifyListeners() {
+    for (listener in listeners) {
+      listener()
+    }
+  }
+
+  private fun loadSessions(): List<AiChatSession> {
+    val loaded = metadata.records().mapNotNull { record ->
+      val id = record.id.orEmpty()
+      if (id.isEmpty()) return@mapNotNull null
+      AiChatSession(
+        id = id,
+        title = record.title.orEmpty(),
+        updatedAtMillis = record.updatedAtMillis,
+        workingDirectory = record.workingDirectory.orEmpty(),
+        messages = bodies.load(id),
+        permission = record.permission,
+        modelId = record.modelId.orEmpty(),
+      )
+    }
+    return loaded.sortedByDescending { it.updatedAtMillis }
+  }
+
   companion object {
     fun getInstance(project: Project): AiChatSessionService = project.service()
-
-    // TODO replace with the real session source
-    @Suppress("HardCodedStringLiteral")
-    private fun placeholderSessions(): List<AiChatSession> = listOf(
-      AiChatSession(
-        id = "sample-1",
-        title = "New chat",
-        updatedAtMillis = 0,
-        workingDirectory = "temp",
-        messages = listOf(
-          AiChatMessage.Text(AiChatAuthor.USER, "Add an end-to-end test for the tools directory."),
-          AiChatMessage.FileChange(
-            kind = AiChatFileChangeKind.CREATED,
-            path = "tools/e2e-test.html",
-            addedLines = 15,
-            removedLines = 0,
-            detail = "<!doctype html>\n<title>e2e</title>\n<canvas></canvas>",
-          ),
-          AiChatMessage.FileChange(
-            kind = AiChatFileChangeKind.EDITED,
-            path = "tools/run-e2e.mjs",
-            addedLines = 133,
-            removedLines = 2,
-            detail = "@@ -1,2 +1,4 @@\n-console.log('old')\n+import { run } from './e2e.mjs'\n+await run()",
-          ),
-          AiChatMessage.Command(
-            commandLine = "node tools/run-e2e.mjs",
-            output = "ok: 5 cards\nwait canvas\nscreenshot: black",
-            status = AiChatToolStatus.COMPLETED,
-          ),
-          AiChatMessage.Tool(
-            name = "web_search",
-            status = AiChatToolStatus.COMPLETED,
-            detail = "query: canvas screenshot black\n1. Check requestAnimationFrame in headless mode.",
-          ),
-          AiChatMessage.Text(
-            AiChatAuthor.ASSISTANT,
-            """
-            The test opens the page, waits for the canvas, and takes a screenshot.
-
-            - The run shows the title and the five cards
-            - The screenshot is still **black**
-
-            ```js
-            function draw() {
-              requestAnimationFrame(draw)
-            }
-            ```
-
-            Next step: check the frame loop at https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame
-            """.trimIndent(),
-          ),
-        ),
-      ),
-      AiChatSession(id = "sample-2", title = "hello", updatedAtMillis = 0, workingDirectory = "temp"),
-      AiChatSession(
-        id = "sample-3",
-        title = "Continue the shooter game",
-        updatedAtMillis = 0,
-        workingDirectory = "temp",
-      ),
-    )
   }
 }

@@ -89,6 +89,11 @@ internal class AiAgentSettings : SimplePersistentStateComponent<AiAgentSettings.
       state.defaultModelId = value.trim()
     }
 
+  /**
+   * The API key in [PasswordSafe].
+   *
+   * Do not read or write this value on the EDT. The password store is a slow operation.
+   */
   var apiKey: String
     get() = PasswordSafe.instance.getPassword(credentialAttributes()).orEmpty()
     set(value) {
