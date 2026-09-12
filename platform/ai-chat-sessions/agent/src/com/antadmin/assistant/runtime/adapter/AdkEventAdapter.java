@@ -15,12 +15,12 @@ import com.google.genai.types.FunctionResponse;
 import com.google.genai.types.GenerateContentResponseUsageMetadata;
 import com.google.genai.types.Part;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 
 /**
- * Translates one ADK event into the assistant protocol frames. The text of one invocation keeps one
- * stable item id, so the client appends the increments to the same transcript item.
+ * Translates ADK events into protocol frames. Each model response has separate text and thinking IDs.
  */
 public final class AdkEventAdapter {
 
@@ -28,6 +28,10 @@ public final class AdkEventAdapter {
   private final String thinkingItemId;
   private final String provider;
   private final String model;
+  private int responseIndex;
+  private boolean responseFinished;
+  private boolean thinkingOpen;
+  private boolean markdownOpen;
 
   public AdkEventAdapter(String invocationId, String provider, String model) {
     this.markdownItemId = "assistant-markdown-" + invocationId;
@@ -44,17 +48,47 @@ public final class AdkEventAdapter {
         partial ? ProtocolConstants.CONTENT_STATUS_RUNNING : ProtocolConstants.CONTENT_STATUS_FINISH;
 
     Content content = event.content().orElse(null);
+    var parts = content == null ? List.<Part>of() : content.parts().orElse(List.of()).stream()
+      .sorted(Comparator.comparing(part -> !part.thought().orElse(false)))
+      .toList();
+    boolean hasModelOutput = parts.stream().anyMatch(part -> !part.text().orElse("").isEmpty()) || !event.functionCalls().isEmpty();
+    boolean hadOpenContent = thinkingOpen || markdownOpen;
+    if (responseFinished && hasModelOutput) {
+      responseIndex++;
+      responseFinished = false;
+    }
     if (content != null) {
-      for (Part part : content.parts().orElse(List.of())) {
+      for (Part part : parts) {
         String text = part.text().orElse("");
         if (!text.isEmpty()) {
           boolean thought = part.thought().orElse(false);
           if (thought) {
-            frames.add(Frames.thinking(thinkingItemId, status, text));
-          } else {
-            frames.add(Frames.markdown(markdownItemId, status, text));
+            frames.add(Frames.thinking(responseItemId(thinkingItemId), status, text));
+            thinkingOpen = partial;
+          }
+          else {
+            if (thinkingOpen) {
+              frames.add(Frames.thinking(responseItemId(thinkingItemId), ProtocolConstants.CONTENT_STATUS_FINISH, ""));
+              thinkingOpen = false;
+            }
+            frames.add(Frames.markdown(responseItemId(markdownItemId), status, text));
+            markdownOpen = partial;
           }
         }
+      }
+    }
+
+    if (!partial) {
+      if (thinkingOpen) {
+        frames.add(Frames.thinking(responseItemId(thinkingItemId), ProtocolConstants.CONTENT_STATUS_FINISH, ""));
+        thinkingOpen = false;
+      }
+      if (markdownOpen) {
+        frames.add(Frames.markdown(responseItemId(markdownItemId), ProtocolConstants.CONTENT_STATUS_FINISH, ""));
+        markdownOpen = false;
+      }
+      if (hasModelOutput || hadOpenContent) {
+        responseFinished = true;
       }
     }
 
@@ -89,6 +123,10 @@ public final class AdkEventAdapter {
       frames.add(Frames.upstreamError(errorMessage));
     }
     return frames;
+  }
+
+  private String responseItemId(String baseId) {
+    return responseIndex == 0 ? baseId : baseId + "-" + responseIndex;
   }
 
   /** Returns one pending approval frame per requested tool confirmation. */

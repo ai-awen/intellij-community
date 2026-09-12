@@ -48,6 +48,7 @@ internal class AiChatStreamContentTest {
       ),
     )
     content.apply(markdown("md-2", "finish", "After"))
+    assertEquals(2, content.messages().size)
     content.apply(
       AiAgentStreamEvent(
         lastId = "2-1",
@@ -104,6 +105,8 @@ internal class AiChatStreamContentTest {
     )
     content.apply(markdown("md-1", "finish", "Result"))
     content.apply(thinking("th-2", "finish", "Review"))
+    assertEquals(2, content.messages().size)
+    content.apply(tool("call-1", AiAgentStreamEvent.Kind.TOOL_RESULT))
 
     assertEquals(
       listOf(AiChatMessage.Thinking::class, AiChatMessage.Command::class, AiChatMessage.Text::class, AiChatMessage.Thinking::class),
@@ -112,7 +115,7 @@ internal class AiChatStreamContentTest {
   }
 
   @Test
-  fun `defers text and tools until thinking finishes`() {
+  fun `waits for thinking before showing text and tools`() {
     val content = AiChatStreamContent()
     content.apply(thinking("th-1", "running", "Plan"))
     content.apply(markdown("md-1", "finish", "Answer"))
@@ -132,6 +135,115 @@ internal class AiChatStreamContentTest {
       listOf(AiChatMessage.Thinking::class, AiChatMessage.Text::class, AiChatMessage.Command::class),
       content.messages().map { it::class },
     )
+  }
+
+  @Test
+  fun `updates hidden cards before showing the next stage`() {
+    val content = AiChatStreamContent()
+    content.apply(thinking("th-1", "running", "Plan"))
+    content.apply(markdown("md-1", "running", "Before"))
+    content.apply(tool("call-1"))
+    content.apply(tool("call-1", AiAgentStreamEvent.Kind.TOOL_RESULT).copy(toolResult = mapOf("stdout" to "/work")))
+    content.apply(markdown("md-2", "finish", "After"))
+    assertEquals(1, content.messages().size)
+
+    content.apply(thinking("th-1", "finish", "Plan complete"))
+    assertEquals(2, content.messages().size)
+    content.apply(markdown("md-1", "finish", "Before the tool"))
+
+    val messages = content.messages()
+    assertEquals(4, messages.size)
+    assertEquals("Before the tool", (messages[1] as AiChatMessage.Text).text)
+    assertEquals("/work", (messages[2] as AiChatMessage.Command).output)
+    assertEquals(AiChatToolStatus.COMPLETED, (messages[2] as AiChatMessage.Command).status)
+    assertEquals("After", (messages[3] as AiChatMessage.Text).text)
+  }
+
+  @Test
+  fun `parallel tools keep call order and expose approvals before all tools finish`() {
+    val content = AiChatStreamContent()
+    content.apply(tool("call-1"))
+    content.apply(tool("call-2"))
+    content.apply(tool("call-2", AiAgentStreamEvent.Kind.TOOL_APPROVAL).copy(status = "pending"))
+    content.apply(thinking("th-2", "finish", "Review"))
+    content.apply(markdown("md-2", "finish", "Answer"))
+    assertEquals(listOf("call-1", "call-2"), content.messages().map { (it as AiChatMessage.Command).toolCallId })
+    assertEquals(AiChatApprovalStatus.PENDING, (content.messages()[1] as AiChatMessage.Command).approvalStatus)
+
+    content.apply(tool("call-2", AiAgentStreamEvent.Kind.TOOL_RESULT))
+    assertEquals(2, content.messages().size)
+    content.apply(tool("call-1", AiAgentStreamEvent.Kind.TOOL_RESULT))
+    assertEquals(
+      listOf(AiChatMessage.Command::class, AiChatMessage.Command::class, AiChatMessage.Thinking::class, AiChatMessage.Text::class),
+      content.messages().map { it::class },
+    )
+  }
+
+  @Test
+  fun `approved tools still block text until the result arrives`() {
+    for (name in listOf("files", "terminal_exec", "lookup")) {
+      val content = AiChatStreamContent()
+      content.apply(tool("call-1").copy(toolName = name))
+      content.apply(markdown("md-1", "finish", "Answer"))
+      content.apply(tool("call-1", AiAgentStreamEvent.Kind.TOOL_APPROVAL).copy(toolName = name, status = "approved"))
+      assertEquals(1, content.messages().size, name)
+      content.apply(tool("call-1", AiAgentStreamEvent.Kind.TOOL_RESULT).copy(toolName = name))
+      assertEquals("Answer", (content.messages()[1] as AiChatMessage.Text).text, name)
+    }
+  }
+
+  @Test
+  fun `waits for each thinking card to finish`() {
+    val content = AiChatStreamContent()
+    content.apply(thinking("th-1", "running", "Plan"))
+    content.apply(thinking("th-2", "running", "Check"))
+    content.apply(markdown("md-1", "finish", "Answer"))
+    content.apply(thinking("th-2", "finish", "Check complete"))
+    assertEquals(1, content.messages().size)
+    content.apply(thinking("th-1", "finish", "Plan complete"))
+    assertEquals(3, content.messages().size)
+  }
+
+  @Test
+  fun `loading finish closes the renamed thinking card`() {
+    val content = AiChatStreamContent()
+    content.apply(thinkingLoading("loading", "start"))
+    content.apply(thinking("th-1", "running", "Plan"))
+    content.apply(markdown("md-1", "finish", "Answer"))
+    content.apply(thinkingLoading("loading", "finish"))
+    assertEquals(2, content.messages().size)
+    assertEquals(false, (content.messages()[0] as AiChatMessage.Thinking).streaming)
+    content.apply(thinking("th-1", "running", "Plan"))
+    assertEquals(2, content.messages().size)
+  }
+
+  @Test
+  fun `finish releases content without individual completion frames`() {
+    val content = AiChatStreamContent()
+    content.apply(thinkingLoading("th-1", "start"))
+    content.apply(markdown("md-1", "running", "Before"))
+    content.apply(tool("call-1"))
+    content.apply(markdown("md-2", "running", "After"))
+    assertEquals(1, content.messages().size)
+    content.apply(AiAgentStreamEvent("9-0", AiAgentStreamEvent.Kind.FINISH))
+    assertEquals(
+      listOf(AiChatMessage.Text::class, AiChatMessage.Command::class, AiChatMessage.Text::class),
+      content.messages().map { it::class },
+    )
+    val messages = content.messages()
+    content.finish()
+    assertEquals(messages, content.messages())
+  }
+
+  @Test
+  fun `error releases content while thinking streams`() {
+    val content = AiChatStreamContent()
+    content.apply(thinking("th-1", "running", "Plan"))
+    content.apply(markdown("md-1", "running", "Partial answer"))
+    content.apply(AiAgentStreamEvent("9-0", AiAgentStreamEvent.Kind.ERROR, text = "Model error"))
+    assertEquals(3, content.messages().size)
+    assertEquals(false, (content.messages()[0] as AiChatMessage.Thinking).streaming)
+    assertEquals("Model error", (content.messages()[2] as AiChatMessage.Text).text)
   }
 
   @Test
@@ -319,6 +431,16 @@ internal class AiChatStreamContentTest {
       itemId = id,
       text = data,
       status = status,
+    )
+  }
+
+  private fun tool(id: String, kind: AiAgentStreamEvent.Kind = AiAgentStreamEvent.Kind.TOOL_CALL): AiAgentStreamEvent {
+    return AiAgentStreamEvent(
+      lastId = "2-0",
+      kind = kind,
+      toolCallId = id,
+      toolName = "terminal_exec",
+      toolArgs = mapOf("command" to "pwd"),
     )
   }
 

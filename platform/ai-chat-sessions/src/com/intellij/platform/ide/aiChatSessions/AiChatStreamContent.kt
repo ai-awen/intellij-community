@@ -4,40 +4,29 @@ package com.intellij.platform.ide.aiChatSessions
 /**
  * Merges one assistant turn from protocol frames.
  *
- * Markdown and thinking stay in separate cards. The merge follows the desktop assistant stream.
+ * Each card keeps its position. Text waits for the preceding thinking, text, and tools to finish.
  */
 internal class AiChatStreamContent {
   private val order = ArrayList<String>()
   private val items = LinkedHashMap<String, Item>()
-  private val deferredEvents = ArrayList<AiAgentStreamEvent>()
-  private var thinkingInProgress = false
+  private val thinkingAliases = HashMap<String, String>()
 
   fun apply(event: AiAgentStreamEvent) {
-    if (thinkingInProgress && event.kind != AiAgentStreamEvent.Kind.THINKING &&
-        event.kind != AiAgentStreamEvent.Kind.THINKING_LOADING) {
-      deferredEvents.add(event)
-      return
-    }
-    applyImmediately(event)
-    if (!thinkingInProgress && deferredEvents.isNotEmpty()) {
-      val events = deferredEvents.toList()
-      deferredEvents.clear()
-      events.forEach(::apply)
-    }
-  }
-
-  private fun applyImmediately(event: AiAgentStreamEvent) {
     when (event.kind) {
       AiAgentStreamEvent.Kind.MARKDOWN -> applyMarkdown(event)
-      AiAgentStreamEvent.Kind.ERROR -> applyMarkdown(event.copy(
-        itemId = "assistant-error-" + event.lastId,
-        text = event.text.ifEmpty { AiChatSessionsBundle.message("editor.error.request.failed") },
-        status = "finish",
-      ))
+      AiAgentStreamEvent.Kind.ERROR -> {
+        finish()
+        applyMarkdown(event.copy(
+          itemId = "assistant-error-" + event.lastId,
+          text = event.text.ifEmpty { AiChatSessionsBundle.message("editor.error.request.failed") },
+          status = "finish",
+        ))
+      }
       AiAgentStreamEvent.Kind.THINKING, AiAgentStreamEvent.Kind.THINKING_LOADING -> applyThinking(event)
       AiAgentStreamEvent.Kind.TOOL_CALL -> applyToolCall(event)
       AiAgentStreamEvent.Kind.TOOL_RESULT -> applyToolResult(event)
       AiAgentStreamEvent.Kind.TOOL_APPROVAL -> applyToolApproval(event)
+      AiAgentStreamEvent.Kind.FINISH -> finish()
       else -> Unit
     }
   }
@@ -50,10 +39,18 @@ internal class AiChatStreamContent {
 
   fun messages(): List<AiChatMessage> {
     val result = ArrayList<AiChatMessage>()
+    var toolsRunning = false
     for (key in order) {
       val item = items[key] ?: continue
-      if (!item.visible()) continue
-      result.add(item.toMessage())
+      val tool = item.kind == FILE || item.kind == COMMAND || item.kind == TOOL
+      if (toolsRunning && !tool) break
+      if (item.visible()) {
+        result.add(item.toMessage())
+      }
+      if (item.streaming) {
+        if (!tool) break
+        toolsRunning = true
+      }
     }
     return result
   }
@@ -95,13 +92,14 @@ internal class AiChatStreamContent {
     val toolCallId = event.toolCallId.ifEmpty { event.itemId }
     if (toolCallId.isEmpty()) return
     val approval = approvalStatusOf(event.status)
+    val running = approval == AiChatApprovalStatus.PENDING || approval == AiChatApprovalStatus.APPROVED
     if (isFilesTool(event.toolName) || items.containsKey(itemKey(toolCallId, FILE))) {
       upsertFile(
         toolCallId = toolCallId,
         args = event.toolArgs,
         result = event.toolResult,
         status = event.status,
-        running = approval == AiChatApprovalStatus.PENDING,
+        running = running,
         approvalId = toolCallId,
         approvalStatus = approval,
       )
@@ -113,13 +111,13 @@ internal class AiChatStreamContent {
         args = event.toolArgs,
         result = event.toolResult,
         status = event.status,
-        running = approval == AiChatApprovalStatus.PENDING,
+        running = running,
         approvalId = toolCallId,
         approvalStatus = approval,
       )
       return
     }
-    upsertTool(toolCallId, event.toolName, event.status, running = approval == AiChatApprovalStatus.PENDING)
+    upsertTool(toolCallId, event.toolName, event.status, running = running)
   }
 
   private fun upsertFile(
@@ -218,14 +216,16 @@ internal class AiChatStreamContent {
   }
 
   private fun applyThinking(event: AiAgentStreamEvent) {
-    thinkingInProgress = !isTerminalStatus(event.status)
     val itemId = thinkingItemId(event.itemId)
     val key = itemKey(itemId, THINKING)
-    if (event.kind == AiAgentStreamEvent.Kind.THINKING_LOADING && event.status == "finish") {
+    if (event.kind == AiAgentStreamEvent.Kind.THINKING_LOADING && isTerminalStatus(event.status)) {
       val existing = items[key]
-      if (existing == null || (existing.kind == THINKING && existing.text.isEmpty() && existing.streaming)) {
+      if (existing == null || existing.text.isEmpty()) {
         items.remove(key)
         order.remove(key)
+      }
+      else {
+        items[key] = existing.copy(status = event.status, streaming = false)
       }
       return
     }
@@ -233,6 +233,7 @@ internal class AiChatStreamContent {
   }
 
   private fun thinkingItemId(itemId: String): String {
+    thinkingAliases[itemId]?.let { return it }
     if (itemId.isNotEmpty()) {
       val currentKey = itemKey(itemId, THINKING)
       if (items.containsKey(currentKey)) {
@@ -243,6 +244,7 @@ internal class AiChatStreamContent {
       }
       if (placeholder != null) {
         val placeholderItem = placeholder.value
+        thinkingAliases[placeholderItem.itemId] = itemId
         items.remove(placeholder.key)
         val index = order.indexOf(placeholder.key)
         if (index >= 0) {

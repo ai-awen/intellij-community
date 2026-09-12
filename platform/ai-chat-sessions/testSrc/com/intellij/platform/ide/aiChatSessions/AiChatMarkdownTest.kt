@@ -86,17 +86,17 @@ internal class AiChatMarkdownTest {
 
   @Test
   fun `language label maps fence aliases`() {
-    assertEquals("JavaScript", AiChatMarkdown.languageLabel("js"))
-    assertEquals("JavaScript", AiChatMarkdown.languageLabel("javascript extra"))
-    assertEquals("Kotlin", AiChatMarkdown.languageLabel("kotlin"))
-    assertEquals("zig", AiChatMarkdown.languageLabel("zig"))
+    assertEquals("JavaScript", AiChatCodeLanguage.label("js"))
+    assertEquals("JavaScript", AiChatCodeLanguage.label("javascript extra"))
+    assertEquals("Kotlin", AiChatCodeLanguage.label("kotlin"))
+    assertEquals("zig", AiChatCodeLanguage.label("zig"))
   }
 
   @Test
   fun `language icon uses the file type for known aliases`() {
-    assertEquals(AllIconsKeys.FileTypes.JavaScript, AiChatMarkdown.languageIconKey("js"))
-    assertEquals(AllIconsKeys.Language.Kotlin, AiChatMarkdown.languageIconKey("kotlin extra"))
-    assertEquals(AllIconsKeys.FileTypes.Text, AiChatMarkdown.languageIconKey(""))
+    assertEquals(AllIconsKeys.FileTypes.JavaScript, AiChatCodeLanguage.iconKey("js"))
+    assertEquals(AllIconsKeys.Language.Kotlin, AiChatCodeLanguage.iconKey("kotlin extra"))
+    assertEquals(AllIconsKeys.FileTypes.Text, AiChatCodeLanguage.iconKey(""))
   }
 
   @Test
